@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>磐云 Studio · UI 原型套件入口</title>
+<script>
+  (function () {
+    var m = { dark: 'dark', obsidian: 'dark', tokyo: 'dark', nord: 'dark', mocha: 'dark', light: 'light', paper: 'light', forest: 'light' };
+    try {
+      var t = window.localStorage.getItem('pancloud-studio-theme') || 'dark';
+      if (!m[t]) t = 'dark';
+      if (t !== 'dark') document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-scheme', m[t]);
+    } catch (e) {
+      document.documentElement.setAttribute('data-scheme', 'dark');
+    }
+  })();
+</script>
+<style>
+:root {
+  --bg-frame: #16181E; --bg-island: #1F222A; --bg-island-alt: #242832; --bg-well: #15181F; --bg-elev: #2B303C;
+  --border-subtle: rgba(255, 255, 255, 0.07); --border-default: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22);
+  --ink-1: #ECEFF5; --ink-2: #BFC7D6; --ink-3: #8D97AB; --ink-4: #687388;
+  --primary: #3574F0; --primary-hi: #6B9DF8; --primary-soft: rgba(53, 116, 240, 0.16); --primary-border: rgba(107, 157, 248, 0.36);
+  --brand-grad: linear-gradient(135deg, #4B85F5, #2563EB); --brand-ink: #FFFFFF;
+  --accent: #D97757; --accent-soft: rgba(217, 119, 87, 0.16); --accent-border: rgba(217, 119, 87, 0.36);
+  --green-text: #7CD9A5; --green-soft: rgba(66, 184, 122, 0.15); --green-border: rgba(66, 184, 122, 0.34);
+  --purple-hi: #C5A6FA; --purple-soft: rgba(164, 126, 240, 0.15); --purple-border: rgba(164, 126, 240, 0.34);
+  --shadow-island: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --font-ui: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, Consolas, monospace;
+}
+:root[data-theme="obsidian"] {
+  --bg-frame: #151412; --bg-island: #21201C; --bg-island-alt: #272521; --bg-well: #161513; --bg-elev: #2D2B26;
+  --ink-1: #F3EFE9; --ink-2: #D4CEC4; --ink-3: #9D968A;
+  --primary: #D97757; --primary-hi: #E79173; --primary-soft: rgba(217, 119, 87, 0.17); --primary-border: rgba(231, 145, 115, 0.38);
+  --brand-grad: linear-gradient(135deg, #E28868, #C96442);
+}
+:root[data-theme="tokyo"] {
+  --bg-frame: #11131E; --bg-island: #1A1E2E; --bg-island-alt: #20253A; --bg-well: #121523; --bg-elev: #272D46;
+  --ink-1: #DCE4F9; --ink-2: #B8C4E3; --ink-3: #8391B8;
+  --primary: #7AA2F7; --primary-hi: #9AB9FA; --primary-soft: rgba(122, 162, 247, 0.16); --primary-border: rgba(122, 162, 247, 0.36);
+  --brand-grad: linear-gradient(135deg, #7AA2F7, #BB9AF7); --brand-ink: #0E1120;
+}
+:root[data-theme="nord"] {
+  --bg-frame: #212630; --bg-island: #2E3440; --bg-island-alt: #343B49; --bg-well: #232833; --bg-elev: #3B4252;
+  --ink-1: #ECEFF4; --ink-2: #D8DEE9; --ink-3: #A3B0C5;
+  --primary: #88C0D0; --primary-hi: #9ED0DF; --primary-soft: rgba(136, 192, 208, 0.17); --primary-border: rgba(136, 192, 208, 0.36);
+  --brand-grad: linear-gradient(135deg, #88C0D0, #5E81AC); --brand-ink: #151B24;
+}
+:root[data-theme="mocha"] {
+  --bg-frame: #11111B; --bg-island: #1E1E2E; --bg-island-alt: #242437; --bg-well: #141421; --bg-elev: #2B2B40;
+  --ink-1: #CDD6F4; --ink-2: #BAC2DE; --ink-3: #9399B2;
+  --primary: #CBA6F7; --primary-hi: #DBC0FA; --primary-soft: rgba(203, 166, 247, 0.17); --primary-border: rgba(203, 166, 247, 0.38);
+  --brand-grad: linear-gradient(135deg, #CBA6F7, #89B4FA); --brand-ink: #141122;
+}
+:root[data-theme="light"] {
+  --bg-frame: #EAEDF3; --bg-island: #FFFFFF; --bg-island-alt: #F7F9FC; --bg-well: #F1F4F9; --bg-elev: #E8EEF7;
+  --border-subtle: rgba(18, 28, 45, 0.08); --border-default: rgba(18, 28, 45, 0.13); --border-strong: rgba(18, 28, 45, 0.22);
+  --ink-1: #161C26; --ink-2: #3A4659; --ink-3: #5D6B82; --ink-4: #7B889E;
+  --primary: #306CE0; --primary-hi: #225AD0; --primary-soft: rgba(48, 108, 224, 0.10); --primary-border: rgba(48, 108, 224, 0.30);
+  --green-text: #147D4F; --purple-hi: #6F45D8;
+  --shadow-island: 0 10px 28px rgba(18, 28, 45, 0.08);
+}
+:root[data-theme="paper"] {
+  --bg-frame: #EAE5DC; --bg-island: #FDFCF9; --bg-island-alt: #F7F4ED; --bg-well: #EFECE4; --bg-elev: #EAE4D8;
+  --border-subtle: rgba(42, 34, 24, 0.09); --border-default: rgba(42, 34, 24, 0.14); --border-strong: rgba(42, 34, 24, 0.24);
+  --ink-1: #231F1A; --ink-2: #4A433B; --ink-3: #6D655B; --ink-4: #8E8579;
+  --primary: #C96442; --primary-hi: #B55433; --primary-soft: rgba(201, 100, 66, 0.12); --primary-border: rgba(201, 100, 66, 0.34);
+  --brand-grad: linear-gradient(135deg, #D97757, #B85231); --green-text: #1B7A4B; --purple-hi: #6F45D8;
+  --shadow-island: 0 10px 28px rgba(42, 34, 24, 0.08);
+}
+:root[data-theme="forest"] {
+  --bg-frame: #E6E3D5; --bg-island: #FBF9F1; --bg-island-alt: #F4F1E6; --bg-well: #ECE9DC; --bg-elev: #E4E1D2;
+  --border-subtle: rgba(32, 46, 36, 0.09); --border-default: rgba(32, 46, 36, 0.14); --border-strong: rgba(32, 46, 36, 0.24);
+  --ink-1: #1E2C23; --ink-2: #3F5145; --ink-3: #5E7064; --ink-4: #7E8E83;
+  --primary: #2F855A; --primary-hi: #24714A; --primary-soft: rgba(47, 133, 90, 0.12); --primary-border: rgba(47, 133, 90, 0.32);
+  --brand-grad: linear-gradient(135deg, #3D9A6C, #24714A); --green-text: #1F7A4D; --purple-hi: #6F45D8;
+  --shadow-island: 0 10px 28px rgba(32, 46, 36, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100dvh; font-family: var(--font-ui); color: var(--ink-1);
+  background: radial-gradient(920px 500px at 15% -8%, var(--primary-soft), transparent 68%), var(--bg-frame);
+  display: flex; align-items: center; justify-content: center; padding: 28px 18px;
+  -webkit-font-smoothing: antialiased;
+}
+.portal { width: min(980px, 100%); display: flex; flex-direction: column; gap: 22px; }
+.hero {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 13px; }
+.badge {
+  width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--brand-grad); color: var(--brand-ink);
+  font-family: var(--font-mono); font-size: 16px; font-weight: 800;
+  box-shadow: 0 8px 22px -6px var(--primary-soft), inset 0 1px 0 rgba(255,255,255,0.28);
+}
+.hero h1 { font-size: 22px; font-weight: 750; letter-spacing: -0.02em; }
+.hero p { margin-top: 3px; font-size: 13px; color: var(--ink-3); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 4px 10px; border-radius: 99px; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  background: var(--bg-island); border: 1px solid var(--border-default); color: var(--ink-2);
+}
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card {
+  position: relative; display: flex; flex-direction: column; gap: 12px; padding: 18px 20px;
+  border-radius: 14px; text-decoration: none; color: inherit;
+  background: var(--bg-island); border: 1px solid var(--border-default); box-shadow: var(--shadow-island);
+  transition: transform 0.16s cubic-bezier(.22, 1, .36, 1), border-color 0.16s, background 0.16s;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--primary-border); background: var(--bg-island-alt); }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-ico {
+  width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center;
+  background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary-hi);
+}
+.card-ico.agent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.card-ico.settings { background: var(--purple-soft); border-color: var(--purple-border); color: var(--purple-hi); }
+.card-ico.mobile { background: var(--green-soft); border-color: var(--green-border); color: var(--green-text); }
+.card-ico svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.kbd {
+  padding: 2px 7px; border-radius: 5px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+  background: var(--bg-well); border: 1px solid var(--border-default); color: var(--ink-3);
+}
+.card h2 { font-size: 16px; font-weight: 700; color: var(--ink-1); }
+.card p { font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
+.card-foot {
+  margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-subtle);
+  display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--ink-4);
+}
+.card-foot b { color: var(--primary-hi); font-weight: 600; }
+
+.foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-top: 4px; font-size: 12px; color: var(--ink-4);
+}
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 19px; }
+}
+</style>
+</head>
+<body>
+<main class="portal">
+  <header class="hero">
+    <div class="brand">
+      <div class="badge">PC</div>
+      <div>
+        <h1>磐云 Studio · UI 原型套件</h1>
+        <p>JetBrains New UI Islands × Claude Code 桌面与移动端一体化交互原型</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip">8 Themes</span>
+      <span class="chip">16 Live Wallpapers</span>
+      <span class="chip">0–36px Frost</span>
+      <span class="chip">10 Holidays</span>
+      <span class="chip">ZH / EN / JA</span>
+    </div>
+  </header>
+
+  <section class="grid">
+    <a class="card" href="./pancloud-console/index.html" data-key="1">
+      <div class="card-top">
+        <span class="card-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>
+        <span class="kbd">1</span>
+      </div>
+      <div>
+        <h2>磐云桌面端云控制台</h2>
+        <p>多可用区实时遥测曲线、12 视图资源台账、告警处置抽屉、集成 panctl 终端与原生响应式移动端适配。</p>
+      </div>
+      <div class="card-foot"><span>pancloud-console/index.html</span><b>进入工作台 →</b></div>
+    </a>
+
+    <a class="card" href="./claude-code-agent/index.html" data-key="2">
+      <div class="card-top">
+        <span class="card-ico agent"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke-width="2.1"/></svg></span>
+        <span class="kbd">2</span>
+      </div>
+      <div>
+        <h2>Claude Code Agent 工作台</h2>
+        <p>深度思考推理链、Bash 交互式权限审批门禁、代码变更 Diff 审阅、MCP 服务开关与移动端抽屉布局。</p>
+      </div>
+      <div class="card-foot"><span>claude-code-agent/index.html</span><b>进入工作台 →</b></div>
+    </a>
+
+    <a class="card" href="./settings/index.html" data-key="3">
+      <div class="card-top">
+        <span class="card-ico settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg></span>
+        <span class="kbd">3</span>
+      </div>
+      <div>
+        <h2>统一偏好设置中心</h2>
+        <p>8 套主题工作室、16 套动态与 AI 风景壁纸、0–100% 磨砂透明 / 0–36px 模糊调节、10 大节日特效与实时预览。</p>
+      </div>
+      <div class="card-foot"><span>settings/index.html</span><b>进入设置中心 →</b></div>
+    </a>
+
+    <a class="card" href="./mobile/index.html" data-key="4">
+      <div class="card-top">
+        <span class="card-ico mobile"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 5.5h3M11.5 18.5h1"/></svg></span>
+        <span class="kbd">4</span>
+      </div>
+      <div>
+        <h2>Mobile Studio 移动端体验台</h2>
+        <p>钛金属 iPhone 15 Pro 真机壳单机沉浸、三屏同览对比墙、375/390/430 视口切换与 5 套一键美学预设。</p>
+      </div>
+      <div class="card-foot"><span>mobile/index.html</span><b>打开体验台 →</b></div>
+    </a>
+  </section>
+
+  <footer class="foot">
+    <span>按数字键 1–4 快速进入对应原型 · 所有外观、壁纸、节日与语言设置跨页面实时同步</span>
+    <span style="font-family:var(--font-mono)">PanCloud Studio UI</span>
+  </footer>
+</main>
+<script>
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var a = document.querySelector('a[data-key="' + e.key + '"]');
+  if (a) window.location.href = a.getAttribute('href');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>磐云 Mobile Studio · 移动端原型体验台</title>
+<script>
+  (function () {
+    var m = { dark: 'dark', obsidian: 'dark', tokyo: 'dark', nord: 'dark', mocha: 'dark', light: 'light', paper: 'light', forest: 'light' };
+    try {
+      var t = window.localStorage.getItem('pancloud-studio-theme') || 'dark';
+      if (!m[t]) t = 'dark';
+      if (t !== 'dark') document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-scheme', m[t]);
+    } catch (e) {
+      document.documentElement.setAttribute('data-scheme', 'dark');
+    }
+  })();
+</script>
+<style>
+:root {
+  --bg-frame: #16181E;
+  --bg-titlebar: #1B1E25;
+  --bg-island: #1F222A;
+  --bg-island-alt: #242832;
+  --bg-well: #15181F;
+  --bg-elev: #2B303C;
+  --bg-elev-hi: #343A49;
+  --border-subtle: rgba(255, 255, 255, 0.065);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.19);
+  --border-island: rgba(255, 255, 255, 0.085);
+  --ink-1: #ECEFF5;
+  --ink-2: #BFC7D6;
+  --ink-3: #8D97AB;
+  --ink-4: #687388;
+  --primary: #3574F0;
+  --primary-hi: #6B9DF8;
+  --primary-soft: rgba(53, 116, 240, 0.16);
+  --primary-border: rgba(107, 157, 248, 0.34);
+  --primary-ink: #FFFFFF;
+  --brand-grad: linear-gradient(135deg, #4B85F5, #2563EB);
+  --brand-ink: #FFFFFF;
+  --green: #42B87A;
+  --green-text: #7CD9A5;
+  --green-soft: rgba(66, 184, 122, 0.14);
+  --green-border: rgba(66, 184, 122, 0.34);
+  --amber: #E5A93B;
+  --amber-text: #F0C46B;
+  --purple-hi: #C5A6FA;
+  --purple-soft: rgba(164, 126, 240, 0.15);
+  --cyan-hi: #6ED6E6;
+  --shadow-island: 0 2px 10px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.56);
+  --phone-bezel-1: #3A3F4B;
+  --phone-bezel-2: #1A1D24;
+  --phone-shadow: 0 34px 78px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --r-xs: 4px; --r-sm: 6px; --r-md: 8px; --r-lg: 11px;
+  --font-ui: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, Consolas, monospace;
+}
+:root[data-theme="obsidian"] {
+  --bg-frame: #151412; --bg-titlebar: #1B1A17; --bg-island: #21201C; --bg-island-alt: #272521;
+  --bg-well: #161513; --bg-elev: #2D2B26; --bg-elev-hi: #36332D;
+  --ink-1: #F3EFE9; --ink-2: #D4CEC4; --ink-3: #9D968A; --ink-4: #767065;
+  --primary: #D97757; --primary-hi: #E79173; --primary-soft: rgba(217, 119, 87, 0.17); --primary-border: rgba(231, 145, 115, 0.38);
+  --brand-grad: linear-gradient(135deg, #E28868, #C96442);
+}
+:root[data-theme="tokyo"] {
+  --bg-frame: #11131E; --bg-titlebar: #161826; --bg-island: #1A1E2E; --bg-island-alt: #20253A;
+  --bg-well: #121523; --bg-elev: #272D46; --bg-elev-hi: #303755;
+  --ink-1: #DCE4F9; --ink-2: #B8C4E3; --ink-3: #8391B8; --ink-4: #606D91;
+  --primary: #7AA2F7; --primary-hi: #9AB9FA; --primary-soft: rgba(122, 162, 247, 0.16); --primary-border: rgba(122, 162, 247, 0.36);
+  --primary-ink: #0F1322; --brand-grad: linear-gradient(135deg, #7AA2F7, #BB9AF7); --brand-ink: #0E1120;
+}
+:root[data-theme="nord"] {
+  --bg-frame: #212630; --bg-titlebar: #262C37; --bg-island: #2E3440; --bg-island-alt: #343B49;
+  --bg-well: #232833; --bg-elev: #3B4252; --bg-elev-hi: #434C5E;
+  --ink-1: #ECEFF4; --ink-2: #D8DEE9; --ink-3: #A3B0C5; --ink-4: #7E8BA3;
+  --primary: #88C0D0; --primary-hi: #9ED0DF; --primary-soft: rgba(136, 192, 208, 0.17); --primary-border: rgba(136, 192, 208, 0.36);
+  --primary-ink: #1B212A; --brand-grad: linear-gradient(135deg, #88C0D0, #5E81AC); --brand-ink: #151B24;
+}
+:root[data-theme="mocha"] {
+  --bg-frame: #11111B; --bg-titlebar: #181825; --bg-island: #1E1E2E; --bg-island-alt: #242437;
+  --bg-well: #141421; --bg-elev: #2B2B40; --bg-elev-hi: #34344D;
+  --ink-1: #CDD6F4; --ink-2: #BAC2DE; --ink-3: #9399B2; --ink-4: #6C7086;
+  --primary: #CBA6F7; --primary-hi: #DBC0FA; --primary-soft: rgba(203, 166, 247, 0.17); --primary-border: rgba(203, 166, 247, 0.38);
+  --primary-ink: #181426; --brand-grad: linear-gradient(135deg, #CBA6F7, #89B4FA); --brand-ink: #141122;
+}
+:root[data-theme="light"] {
+  --bg-frame: #EAEDF3; --bg-titlebar: #F6F8FB; --bg-island: #FFFFFF; --bg-island-alt: #F7F9FC;
+  --bg-well: #F1F4F9; --bg-elev: #E8EEF7; --bg-elev-hi: #DDE6F3;
+  --border-subtle: rgba(18, 28, 45, 0.08); --border-default: rgba(18, 28, 45, 0.13);
+  --border-strong: rgba(18, 28, 45, 0.22); --border-island: rgba(18, 28, 45, 0.09);
+  --ink-1: #161C26; --ink-2: #3A4659; --ink-3: #5D6B82; --ink-4: #7B889E;
+  --primary: #306CE0; --primary-hi: #225AD0; --primary-soft: rgba(48, 108, 224, 0.10); --primary-border: rgba(48, 108, 224, 0.30);
+  --green-text: #147D4F; --green-soft: rgba(24, 152, 92, 0.11); --green-border: rgba(24, 152, 92, 0.30);
+  --shadow-island: 0 2px 10px rgba(18, 28, 45, 0.06);
+  --shadow-popover: 0 14px 36px rgba(18, 28, 45, 0.16);
+  --phone-bezel-1: #576071; --phone-bezel-2: #222732;
+  --phone-shadow: 0 30px 68px -18px rgba(18, 28, 45, 0.34), 0 0 0 1px rgba(18, 28, 45, 0.16);
+}
+:root[data-theme="paper"] {
+  --bg-frame: #EAE5DC; --bg-titlebar: #F6F3EC; --bg-island: #FDFCF9; --bg-island-alt: #F7F4ED;
+  --bg-well: #EFECE4; --bg-elev: #EAE4D8; --bg-elev-hi: #E1DACB;
+  --border-subtle: rgba(42, 34, 24, 0.09); --border-default: rgba(42, 34, 24, 0.14);
+  --border-strong: rgba(42, 34, 24, 0.24); --border-island: rgba(42, 34, 24, 0.10);
+  --ink-1: #231F1A; --ink-2: #4A433B; --ink-3: #6D655B; --ink-4: #8E8579;
+  --primary: #C96442; --primary-hi: #B55433; --primary-soft: rgba(201, 100, 66, 0.12); --primary-border: rgba(201, 100, 66, 0.34);
+  --brand-grad: linear-gradient(135deg, #D97757, #B85231);
+  --green-text: #1B7A4B; --green-soft: rgba(30, 130, 76, 0.11); --green-border: rgba(30, 130, 76, 0.30);
+  --shadow-island: 0 2px 10px rgba(42, 34, 24, 0.06);
+  --shadow-popover: 0 14px 36px rgba(42, 34, 24, 0.16);
+  --phone-bezel-1: #6B6257; --phone-bezel-2: #2C2722;
+  --phone-shadow: 0 30px 68px -18px rgba(42, 34, 24, 0.30), 0 0 0 1px rgba(42, 34, 24, 0.18);
+}
+:root[data-theme="forest"] {
+  --bg-frame: #E6E3D5; --bg-titlebar: #F3F0E4; --bg-island: #FBF9F1; --bg-island-alt: #F4F1E6;
+  --bg-well: #ECE9DC; --bg-elev: #E4E1D2; --bg-elev-hi: #DBD7C5;
+  --border-subtle: rgba(32, 46, 36, 0.09); --border-default: rgba(32, 46, 36, 0.14);
+  --border-strong: rgba(32, 46, 36, 0.24); --border-island: rgba(32, 46, 36, 0.10);
+  --ink-1: #1E2C23; --ink-2: #3F5145; --ink-3: #5E7064; --ink-4: #7E8E83;
+  --primary: #2F855A; --primary-hi: #24714A; --primary-soft: rgba(47, 133, 90, 0.12); --primary-border: rgba(47, 133, 90, 0.32);
+  --brand-grad: linear-gradient(135deg, #3D9A6C, #24714A);
+  --green-text: #1F7A4D; --green-soft: rgba(47, 133, 90, 0.12); --green-border: rgba(47, 133, 90, 0.30);
+  --shadow-island: 0 2px 10px rgba(32, 46, 36, 0.06);
+  --shadow-popover: 0 14px 36px rgba(32, 46, 36, 0.16);
+  --phone-bezel-1: #546458; --phone-bezel-2: #222B24;
+  --phone-shadow: 0 30px 68px -18px rgba(32, 46, 36, 0.30), 0 0 0 1px rgba(32, 46, 36, 0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: var(--font-ui); font-size: 12.5px; color: var(--ink-1);
+  background: var(--bg-frame); -webkit-font-smoothing: antialiased;
+}
+button, a { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { text-decoration: none; }
+.icon { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.mono { font-family: var(--font-mono); }
+
+.mobile-studio {
+  position: relative; z-index: 1;
+  height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+  background: radial-gradient(900px 520px at 18% -10%, var(--primary-soft), transparent 68%), var(--bg-frame);
+}
+html[data-bg-active="on"] .mobile-studio { background: transparent !important; }
+
+/* 1. Top Glass Studio Toolbar */
+.titlebar.mob-stage-bar {
+  position: relative; z-index: 40; flex: 0 0 46px; height: 46px;
+  display: flex; align-items: center; gap: 10px; padding: 0 14px;
+  background: var(--bg-titlebar); border-bottom: 1px solid var(--border-subtle);
+}
+html[data-bg-active="on"] .titlebar.mob-stage-bar {
+  background: color-mix(in srgb, var(--bg-titlebar) 84%, transparent) !important;
+  backdrop-filter: blur(22px) saturate(135%) !important;
+}
+.tb-left, .tb-center, .tb-right { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.tb-center { margin: 0 auto; }
+.tb-right { margin-left: auto; flex: none; }
+
+.brand-pill { display: inline-flex; align-items: center; gap: 8px; }
+.ws-badge {
+  width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center;
+  background: var(--brand-grad); color: var(--brand-ink);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+}
+.brand-copy { display: flex; align-items: baseline; gap: 7px; }
+.brand-copy strong { font-size: 13px; font-weight: 700; color: var(--ink-1); white-space: nowrap; }
+.brand-copy small { font-size: 10.5px; color: var(--ink-2); opacity: 0.86; white-space: nowrap; }
+
+.seg {
+  display: inline-flex; align-items: center; gap: 2px; padding: 2.5px;
+  border-radius: var(--r-sm); background: var(--bg-well); border: 1px solid var(--border-default);
+}
+.seg button {
+  display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px;
+  border-radius: calc(var(--r-sm) - 2px); font-size: 11px; font-weight: 500;
+  color: var(--ink-3); white-space: nowrap; transition: background 0.14s, color 0.14s;
+}
+.seg button:hover { color: var(--ink-1); background: var(--bg-elev); }
+.seg button.active {
+  background: var(--primary); color: var(--primary-ink); font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.24);
+}
+.seg button .icon { width: 12.5px; height: 12.5px; }
+
+.cross-link {
+  display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px;
+  border-radius: var(--r-sm); border: 1px solid var(--border-subtle); background: var(--bg-island-alt);
+  font-size: 11px; font-weight: 500; color: var(--ink-2); white-space: nowrap;
+  transition: border-color 0.12s, background 0.12s, color 0.12s;
+}
+.cross-link:hover { border-color: var(--primary-border); background: var(--primary-soft); color: var(--primary-hi); }
+.cross-link .icon { width: 12.5px; height: 12.5px; }
+
+/* 2. Stage Workspace */
+.stage-body {
+  flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+  gap: 28px; padding: 14px 20px; overflow: hidden; position: relative;
+}
+.mobile-studio.mode-full .stage-body { padding: 0; gap: 0; }
+.mobile-studio.mode-wall .stage-body { gap: 18px; padding: 12px 18px; }
+.mobile-studio.mode-wall .mob-side-panel,
+.mobile-studio.mode-full .mob-side-panel { display: none; }
+.mobile-studio.mode-wall #dev-seg,
+.mobile-studio.mode-wall #app-seg,
+.mobile-studio.mode-full #dev-seg { display: none; }
+
+/* Sculpted Titanium iPhone 15 Pro Device Shell */
+.phone-slot {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  flex: none; transform-origin: center center; transition: transform 0.2s ease;
+}
+.phone-label {
+  display: none; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 99px;
+  background: var(--bg-island); border: 1px solid var(--border-default);
+  font-size: 11px; font-weight: 600; color: var(--ink-1); box-shadow: var(--shadow-island);
+}
+.phone-label small { font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-4); font-weight: 500; }
+.mobile-studio.mode-wall .phone-label { display: inline-flex; }
+
+.phone-frame {
+  position: relative;
+  padding: 11px;
+  border-radius: 50px;
+  background: linear-gradient(145deg, var(--phone-bezel-1) 0%, var(--phone-bezel-2) 48%, #0E1016 100%);
+  box-shadow: var(--phone-shadow);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+}
+.phone-frame::before {
+  content: ""; position: absolute; left: -3px; top: 124px; width: 3px; height: 48px;
+  border-radius: 2px 0 0 2px; background: var(--phone-bezel-1);
+}
+.phone-frame::after {
+  content: ""; position: absolute; right: -3px; top: 150px; width: 3px; height: 68px;
+  border-radius: 0 2px 2px 0; background: var(--phone-bezel-1);
+}
+.phone-screen {
+  position: relative; overflow: hidden; border-radius: 40px;
+  background: var(--bg-frame); display: flex; flex-direction: column;
+  width: 390px; height: 808px;
+  border: 1px solid rgba(0, 0, 0, 0.45);
+}
+
+/* Realistic iOS Status Bar + Dynamic Island */
+.ios-bar {
+  position: relative; flex: 0 0 34px; height: 34px; padding: 0 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg-titlebar); color: var(--ink-1);
+  font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em;
+  user-select: none; z-index: 5;
+}
+.dynamic-island {
+  position: absolute; left: 50%; top: 7px; transform: translateX(-50%);
+  width: 96px; height: 22px; border-radius: 99px; background: #07080B;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 7px;
+}
+.di-lens {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3B60A8 0%, #10172A 58%, #040508 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.ios-icons { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; }
+.ios-bat {
+  width: 20px; height: 10px; border-radius: 3px; border: 1.3px solid currentColor; padding: 1.5px;
+  display: flex; align-items: center; position: relative;
+}
+.ios-bat::after { content: ""; position: absolute; right: -3px; top: 2.5px; width: 1.8px; height: 3.5px; border-radius: 0 1px 1px 0; background: currentColor; }
+.ios-bat i { display: block; width: 100%; height: 100%; border-radius: 1px; background: var(--green); }
+
+.phone-iframe {
+  flex: 1; min-height: 0; width: 100%; border: 0; display: block; background: transparent;
+}
+.ios-home {
+  flex: 0 0 14px; height: 14px; display: grid; place-items: center;
+  background: var(--bg-titlebar);
+}
+.ios-home i { display: block; width: 118px; height: 4px; border-radius: 99px; background: var(--ink-4); opacity: 0.6; }
+
+/* Fullscreen mode strips bezel completely */
+.mobile-studio.mode-full .phone-slot { width: 100%; height: 100%; transform: none !important; }
+.mobile-studio.mode-full .phone-frame {
+  width: 100%; height: 100%; padding: 0; border-radius: 0; border: 0; box-shadow: none; background: transparent;
+}
+.mobile-studio.mode-full .phone-frame::before,
+.mobile-studio.mode-full .phone-frame::after,
+.mobile-studio.mode-full .ios-bar,
+.mobile-studio.mode-full .ios-home { display: none; }
+.mobile-studio.mode-full .phone-screen {
+  width: 100% !important; height: 100% !important; border-radius: 0; border: 0;
+}
+
+/* 3-Phone Wall Stage */
+.wall-wrap { display: none; align-items: center; justify-content: center; gap: 22px; width: 100%; height: 100%; }
+.mobile-studio.mode-wall .single-slot { display: none; }
+.mobile-studio.mode-wall .wall-wrap { display: flex; }
+
+/* Right Companion Controls Panel (Single Mode Desktop >= 1040px) */
+.mob-side-panel {
+  width: 312px; flex: none; display: flex; flex-direction: column; gap: 12px;
+  max-height: calc(100dvh - 80px); overflow-y: auto; scrollbar-width: thin;
+}
+.mob-side-card {
+  background: var(--bg-island); border: 1px solid var(--border-island); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-island); overflow: hidden;
+}
+html[data-bg-active="on"] .mob-side-card {
+  background: color-mix(in srgb, var(--bg-island) 84%, transparent) !important;
+  backdrop-filter: blur(22px) saturate(138%) !important;
+}
+.msc-head {
+  padding: 9px 12px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-island-alt);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.msc-head strong { font-size: 12px; font-weight: 600; color: var(--ink-1); }
+.msc-head small { font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-3); }
+.msc-body { padding: 9px; display: flex; flex-direction: column; gap: 6px; }
+
+.app-jump {
+  width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px;
+  border-radius: var(--r-md); background: var(--bg-well); border: 1px solid var(--border-subtle);
+  text-align: left; transition: border-color 0.14s, background 0.14s, transform 0.12s;
+}
+.app-jump:hover { border-color: var(--border-strong); background: var(--bg-elev); transform: translateY(-1px); }
+.app-jump.active {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 22%, var(--bg-island));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.aj-ico {
+  width: 32px; height: 32px; border-radius: 8px; flex: none; display: grid; place-items: center;
+  background: var(--bg-island); border: 1px solid var(--border-default); color: var(--primary-hi);
+}
+.app-jump.active .aj-ico { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.aj-copy { flex: 1; min-width: 0; }
+.aj-copy strong { display: block; font-size: 12px; font-weight: 600; color: var(--ink-1); }
+.aj-copy span { display: block; font-size: 10px; color: var(--ink-2); opacity: 0.85; margin-top: 1px; }
+
+.preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.preset-btn {
+  display: flex; flex-direction: column; gap: 3px; padding: 8px 9px; text-align: left;
+  border-radius: var(--r-sm); background: var(--bg-well); border: 1px solid var(--border-subtle);
+  transition: border-color 0.14s, background 0.14s;
+}
+.preset-btn:hover, .preset-btn.active {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 24%, var(--bg-island));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.preset-btn.full { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+.preset-btn strong { font-size: 11px; font-weight: 600; color: var(--ink-1); display: flex; align-items: center; gap: 5px; }
+.preset-btn span { font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-2); opacity: 0.82; }
+.p-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+
+.sync-note {
+  padding: 9px 11px; border-radius: var(--r-md); background: var(--green-soft);
+  border: 1px solid var(--green-border); font-size: 10.5px; color: var(--ink-2); line-height: 1.45;
+}
+.sync-note strong { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--green-text); margin-bottom: 3px; }
+.sync-note i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+@media (max-width: 1040px) {
+  .mob-side-panel, .brand-copy small { display: none; }
+}
+/* Real Mobile Device Auto-Edge-to-Edge Shell (<= 860px) */
+@media (max-width: 860px) {
+  .titlebar.mob-stage-bar { height: 42px; flex-basis: 42px; padding: 0 8px; gap: 6px; }
+  .brand-copy, #mode-seg, #dev-seg, #open-desktop-link, .mob-side-panel { display: none !important; }
+  .tb-center { margin: 0; flex: 1; }
+  #app-seg { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+  #app-seg button { justify-content: center; padding: 0 4px; font-size: 10.5px; }
+  .stage-body { padding: 0 !important; }
+  .single-slot { width: 100%; height: 100%; transform: none !important; }
+  .phone-frame {
+    width: 100%; height: 100%; padding: 0; border-radius: 0; border: 0; box-shadow: none; background: transparent;
+  }
+  .phone-frame::before, .phone-frame::after, .ios-bar, .ios-home { display: none; }
+  .phone-screen { width: 100% !important; height: 100% !important; border-radius: 0; border: 0; }
+}
+</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-claude" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke-width="2.1"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 5.5h3M11.5 18.5h1"/></symbol>
+  <symbol id="i-cols" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="16" rx="1.2"/><rect x="16" y="4" width="5" height="16" rx="1.2"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14 20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+
+<div class="mobile-studio mode-single" id="studio">
+  <header class="titlebar mob-stage-bar">
+    <div class="tb-left">
+      <div class="brand-pill">
+        <span class="ws-badge">PC</span>
+        <div class="brand-copy">
+          <strong>磐云 Mobile Studio</strong>
+          <small>移动端原型体验台</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="tb-center">
+      <div class="seg" id="app-seg" role="tablist" aria-label="切换工作台">
+        <button class="active" type="button" data-app="pancloud"><svg class="icon"><use href="#i-grid"/></svg><span>磐云控制台</span></button>
+        <button type="button" data-app="agent"><svg class="icon"><use href="#i-claude"/></svg><span>Claude Code Agent</span></button>
+        <button type="button" data-app="settings"><svg class="icon"><use href="#i-gear"/></svg><span>偏好设置</span></button>
+      </div>
+
+      <div class="seg" id="mode-seg" role="group" aria-label="视图模式">
+        <button class="active" type="button" data-mode="single"><svg class="icon"><use href="#i-phone"/></svg><span>单机沉浸</span></button>
+        <button type="button" data-mode="wall"><svg class="icon"><use href="#i-cols"/></svg><span>三屏同览</span></button>
+        <button type="button" data-mode="full"><svg class="icon"><use href="#i-expand"/></svg><span>全屏画布</span></button>
+      </div>
+    </div>
+
+    <div class="tb-right">
+      <div class="seg" id="dev-seg" role="group" aria-label="机型视口">
+        <button type="button" data-dev="375">375</button>
+        <button class="active" type="button" data-dev="390">390</button>
+        <button type="button" data-dev="430">430</button>
+      </div>
+      <a class="cross-link" id="open-desktop-link" href="../pancloud-console/index.html">
+        <span>打开桌面版</span>
+        <svg class="icon"><use href="#i-external"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="stage-body" id="stage-body">
+    <!-- Mode 1 / 3: Single Interactive Titanium Phone -->
+    <div class="phone-slot single-slot" id="single-slot">
+      <div class="phone-frame">
+        <div class="phone-screen" id="single-screen">
+          <div class="ios-bar" data-no-i18n="true">
+            <span id="ios-clock">10:45</span>
+            <div class="dynamic-island"><span class="di-lens"></span></div>
+            <div class="ios-icons"><span>5G</span><span class="ios-bat"><i></i></span></div>
+          </div>
+          <iframe class="phone-iframe" id="single-iframe" src="../pancloud-console/index.html" title="PanCloud Mobile Preview"></iframe>
+          <div class="ios-home"><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode 2: 3-Phone Live Showcase Wall (All 3 Apps Synced Side-by-Side) -->
+    <div class="wall-wrap" id="wall-wrap">
+      <div class="phone-slot wall-slot">
+        <div class="phone-label"><span>磐云控制台</span><small>390×844</small></div>
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="ios-bar" data-no-i18n="true"><span>10:45</span><div class="dynamic-island"><span class="di-lens"></span></div><div class="ios-icons"><span>5G</span><span class="ios-bat"><i></i></span></div></div>
+            <iframe class="phone-iframe" data-wall-src="../pancloud-console/index.html" title="PanCloud Console Mobile"></iframe>
+            <div class="ios-home"><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-slot wall-slot">
+        <div class="phone-label"><span>Claude Code Agent</span><small>390×844</small></div>
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="ios-bar" data-no-i18n="true"><span>10:45</span><div class="dynamic-island"><span class="di-lens"></span></div><div class="ios-icons"><span>5G</span><span class="ios-bat"><i></i></span></div></div>
+            <iframe class="phone-iframe" data-wall-src="../claude-code-agent/index.html" title="Claude Code Agent Mobile"></iframe>
+            <div class="ios-home"><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-slot wall-slot">
+        <div class="phone-label"><span>偏好设置</span><small>390×844</small></div>
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="ios-bar" data-no-i18n="true"><span>10:45</span><div class="dynamic-island"><span class="di-lens"></span></div><div class="ios-icons"><span>5G</span><span class="ios-bat"><i></i></span></div></div>
+            <iframe class="phone-iframe" data-wall-src="../settings/index.html" title="Settings Studio Mobile"></iframe>
+            <div class="ios-home"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Companion Desktop Quick Inspector -->
+    <aside class="mob-side-panel">
+      <section class="mob-side-card">
+        <header class="msc-head">
+          <strong>应用快捷跳转</strong>
+          <small>3 MOBILE APPS</small>
+        </header>
+        <div class="msc-body" id="app-jump-list">
+          <button class="app-jump active" type="button" data-app="pancloud">
+            <span class="aj-ico"><svg class="icon"><use href="#i-grid"/></svg></span>
+            <span class="aj-copy"><strong>磐云控制台</strong><span>128 节点 · 6 活动告警</span></span>
+          </button>
+          <button class="app-jump" type="button" data-app="agent">
+            <span class="aj-ico"><svg class="icon"><use href="#i-claude"/></svg></span>
+            <span class="aj-copy"><strong>Claude Code Agent</strong><span>Sonnet 4.6 · 3 处 Diff 待审</span></span>
+          </button>
+          <button class="app-jump" type="button" data-app="settings">
+            <span class="aj-ico"><svg class="icon"><use href="#i-gear"/></svg></span>
+            <span class="aj-copy"><strong>偏好设置</strong><span>8 主题 · 16 壁纸 · 3 语言</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="mob-side-card">
+        <header class="msc-head">
+          <strong>快捷场景预设</strong>
+          <small>1-TAP SYNC</small>
+        </header>
+        <div class="msc-body">
+          <div class="preset-grid" id="preset-grid">
+            <button class="preset-btn" type="button" data-scene="clear">
+              <strong><i class="p-dot" style="background:#3FC4D8"></i><span>极光清透 0px</span></strong>
+              <span>Aurora · 24% · 0px</span>
+            </button>
+            <button class="preset-btn" type="button" data-scene="frost">
+              <strong><i class="p-dot" style="background:#7AA2F7"></i><span>重度缎面 32px</span></strong>
+              <span>Floating · 34% · 32px</span>
+            </button>
+            <button class="preset-btn" type="button" data-scene="paper">
+              <strong><i class="p-dot" style="background:#C96442"></i><span>亮色暖纸主题</span></strong>
+              <span>Warm Paper · Bamboo</span>
+            </button>
+            <button class="preset-btn" type="button" data-scene="fest">
+              <strong><i class="p-dot" style="background:#F0C46B"></i><span>雪夜圣诞盛典</span></strong>
+              <span>Tokyo · Christmas FX</span>
+            </button>
+            <button class="preset-btn full" type="button" data-scene="reset">
+              <strong><i class="p-dot" style="background:#42B87A"></i><span>恢复纯净默认</span></strong>
+              <span>Islands Dark · Solid</span>
+            </button>
+          </div>
+          <div class="sync-note">
+            <strong><i></i><span>实时状态同步</span></strong>
+            <span>点击机身内任意控件均可真实交互，设置修改将跨机即时同步。</span>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var APP_URLS = {
+    pancloud: '../pancloud-console/index.html',
+    agent:    '../claude-code-agent/index.html',
+    settings: '../settings/index.html'
+  };
+  var DEVICES = {
+    '375': { w: 375, h: 774 },
+    '390': { w: 390, h: 808 },
+    '430': { w: 430, h: 868 }
+  };
+  var THEME_SCHEME = { dark: 'dark', obsidian: 'dark', tokyo: 'dark', nord: 'dark', mocha: 'dark', light: 'light', paper: 'light', forest: 'light' };
+
+  var curApp = 'pancloud', curMode = 'single', curDev = '390', wallLoaded = false;
+  var lastSnapshot = '';
+
+  function readQueryApp() {
+    try {
+      var p = new URLSearchParams(window.location.search).get('app');
+      if (p && APP_URLS[p]) return p;
+    } catch (e) {}
+    return 'pancloud';
+  }
+
+  function applyStageTheme() {
+    try {
+      var t = window.localStorage.getItem('pancloud-studio-theme') || 'dark';
+      if (!THEME_SCHEME[t]) t = 'dark';
+      if (t === 'dark') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-scheme', THEME_SCHEME[t]);
+    } catch (e) {}
+  }
+
+  function broadcastSync() {
+    applyStageTheme();
+    if (window.PanCloudBackground) window.PanCloudBackground.refresh();
+    if (window.PanCloudFestival) window.PanCloudFestival.refresh();
+    document.querySelectorAll('iframe.phone-iframe').forEach(function (fr) {
+      try { if (fr.contentWindow) fr.contentWindow.postMessage({ type: 'studio-sync' }, '*'); } catch (e) {}
+    });
+  }
+
+  function setApp(appId) {
+    if (!APP_URLS[appId]) return;
+    curApp = appId;
+    if ($('single-iframe').getAttribute('data-app-loaded') !== appId) {
+      $('single-iframe').setAttribute('data-app-loaded', appId);
+      $('single-iframe').src = APP_URLS[appId];
+    }
+    $('open-desktop-link').href = APP_URLS[appId];
+    document.querySelectorAll('#app-seg [data-app], #app-jump-list [data-app]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-app') === appId);
+    });
+  }
+
+  function layoutStage() {
+    var body = $('stage-body');
+    if (!body) return;
+    var bh = body.clientHeight - 24;
+    var bw = body.clientWidth - 36;
+    if (curMode === 'single' && window.innerWidth > 860) {
+      var d = DEVICES[curDev] || DEVICES['390'];
+      var scr = $('single-screen');
+      scr.style.width = d.w + 'px';
+      scr.style.height = d.h + 'px';
+      var fw = d.w + 24, fh = d.h + 24;
+      var availW = window.innerWidth > 1040 ? (bw - 340) : bw;
+      var scale = Math.min(1, bh / fh, availW / fw);
+      $('single-slot').style.transform = 'scale(' + Math.max(0.55, scale).toFixed(3) + ')';
+    } else if (curMode === 'wall') {
+      var slots = document.querySelectorAll('.wall-slot');
+      var fw3 = 414, fh3 = 864;
+      var scaleW = Math.min(1, bh / fh3, (bw - 44) / (fw3 * 3));
+      var sc = Math.max(0.45, scaleW).toFixed(3);
+      slots.forEach(function (s) {
+        s.style.transform = 'scale(' + sc + ')';
+        s.style.margin = '0 ' + Math.round((fw3 * (parseFloat(sc) - 1)) / 2) + 'px';
+      });
+    } else {
+      $('single-slot').style.transform = '';
+    }
+  }
+
+  function setMode(mode) {
+    curMode = mode;
+    var st = $('studio');
+    st.classList.remove('mode-single', 'mode-wall', 'mode-full');
+    st.classList.add('mode-' + mode);
+    document.querySelectorAll('#mode-seg [data-mode]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+    });
+    if (mode === 'wall' && !wallLoaded) {
+      wallLoaded = true;
+      document.querySelectorAll('[data-wall-src]').forEach(function (fr) {
+        fr.src = fr.getAttribute('data-wall-src');
+      });
+    }
+    window.requestAnimationFrame(layoutStage);
+  }
+
+  function setDevice(dev) {
+    if (!DEVICES[dev]) return;
+    curDev = dev;
+    document.querySelectorAll('#dev-seg [data-dev]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-dev') === dev);
+    });
+    layoutStage();
+  }
+
+  function applyScene(id) {
+    var prefs = {};
+    try { prefs = JSON.parse(window.localStorage.getItem('pancloud-studio-prefs') || '{}'); } catch (e) {}
+    if (id === 'clear') {
+      prefs.theme = 'dark'; prefs.bgEnabled = true; prefs.bgPreset = 'aurora-fjord'; prefs.bgLive = true;
+      prefs.bgGlass = 24; prefs.bgGlassBlur = 0; prefs.bgUiOpacity = 28; prefs.bgBlur = 0; prefs.bgDim = 10;
+      prefs.festivalEnabled = false;
+    } else if (id === 'frost') {
+      prefs.theme = 'dark'; prefs.bgEnabled = true; prefs.bgPreset = 'floating-isles'; prefs.bgLive = true;
+      prefs.bgGlass = 34; prefs.bgGlassBlur = 32; prefs.bgUiOpacity = 36; prefs.bgBlur = 2; prefs.bgDim = 14;
+      prefs.festivalEnabled = false;
+    } else if (id === 'paper') {
+      prefs.theme = 'paper'; prefs.bgEnabled = true; prefs.bgPreset = 'misty-bamboo'; prefs.bgLive = true;
+      prefs.bgGlass = 72; prefs.bgGlassBlur = 18; prefs.bgUiOpacity = 76; prefs.bgBlur = 4; prefs.bgDim = 14;
+      prefs.festivalEnabled = false;
+    } else if (id === 'fest') {
+      prefs.theme = 'tokyo'; prefs.bgEnabled = true; prefs.bgPreset = 'crystal-glacier'; prefs.bgLive = true;
+      prefs.bgGlass = 46; prefs.bgGlassBlur = 22; prefs.bgUiOpacity = 50; prefs.bgBlur = 2; prefs.bgDim = 16;
+      prefs.festivalEnabled = true; prefs.festivalMode = 'manual'; prefs.festivalManual = 'christmas'; prefs.festivalIntensity = 'festive';
+    } else {
+      prefs.theme = 'dark'; prefs.bgEnabled = false; prefs.bgPreset = 'floating-isles'; prefs.bgLive = true;
+      prefs.bgGlass = 86; prefs.bgGlassBlur = 16; prefs.bgUiOpacity = 86; prefs.bgBlur = 4; prefs.bgDim = 18;
+      prefs.festivalEnabled = false;
+    }
+    try {
+      window.localStorage.setItem('pancloud-studio-theme', prefs.theme);
+      window.localStorage.setItem('pancloud-studio-prefs', JSON.stringify(prefs));
+    } catch (e) {}
+    document.querySelectorAll('#preset-grid [data-scene]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-scene') === id);
+    });
+    snapshotState();
+    broadcastSync();
+  }
+
+  function snapshotState() {
+    try {
+      lastSnapshot = [
+        window.localStorage.getItem('pancloud-studio-theme') || '',
+        window.localStorage.getItem('pancloud-studio-lang') || '',
+        window.localStorage.getItem('pancloud-studio-prefs') || ''
+      ].join('|');
+    } catch (e) {}
+  }
+
+  /* Live cross-iframe localStorage bridge (works seamlessly even on file://) */
+  window.setInterval(function () {
+    var prev = lastSnapshot;
+    snapshotState();
+    if (prev && prev !== lastSnapshot) broadcastSync();
+  }, 380);
+
+  $('app-seg').addEventListener('click', function (e) { var b = e.target.closest('[data-app]'); if (b) setApp(b.getAttribute('data-app')); });
+  $('app-jump-list').addEventListener('click', function (e) { var b = e.target.closest('[data-app]'); if (b) setApp(b.getAttribute('data-app')); });
+  $('mode-seg').addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (b) setMode(b.getAttribute('data-mode')); });
+  $('dev-seg').addEventListener('click', function (e) { var b = e.target.closest('[data-dev]'); if (b) setDevice(b.getAttribute('data-dev')); });
+  $('preset-grid').addEventListener('click', function (e) { var b = e.target.closest('[data-scene]'); if (b) applyScene(b.getAttribute('data-scene')); });
+  window.addEventListener('resize', layoutStage);
+  window.addEventListener('storage', broadcastSync);
+
+  snapshotState();
+  setApp(readQueryApp());
+  layoutStage();
+  window.addEventListener('DOMContentLoaded', function () {
+    if (window.StudioI18n) window.StudioI18n.onChange(function () { snapshotState(); broadcastSync(); });
+  });
+})();
+</script>
+<script src="../i18n.js"></script>
+<script src="../background-fx.js"></script>
+<script src="../festival-fx.js"></script>
+</body>
+</html>

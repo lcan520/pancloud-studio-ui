@@ -1,0 +1,12 @@
+# Historical local preview screenshots
+preview.png
+preview@2x.png
+preview-*.png
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
