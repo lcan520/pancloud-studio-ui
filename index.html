@@ -1,230 +1,366 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>磐云 Studio · UI 原型套件入口</title>
-<script>
-  (function () {
-    var m = { dark: 'dark', obsidian: 'dark', tokyo: 'dark', nord: 'dark', mocha: 'dark', light: 'light', paper: 'light', forest: 'light' };
-    try {
-      var t = window.localStorage.getItem('pancloud-studio-theme') || 'dark';
-      if (!m[t]) t = 'dark';
-      if (t !== 'dark') document.documentElement.setAttribute('data-theme', t);
-      document.documentElement.setAttribute('data-scheme', m[t]);
-    } catch (e) {
-      document.documentElement.setAttribute('data-scheme', 'dark');
-    }
-  })();
-</script>
-<style>
-:root {
-  --bg-frame: #16181E; --bg-island: #1F222A; --bg-island-alt: #242832; --bg-well: #15181F; --bg-elev: #2B303C;
-  --border-subtle: rgba(255, 255, 255, 0.07); --border-default: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22);
-  --ink-1: #ECEFF5; --ink-2: #BFC7D6; --ink-3: #8D97AB; --ink-4: #687388;
-  --primary: #3574F0; --primary-hi: #6B9DF8; --primary-soft: rgba(53, 116, 240, 0.16); --primary-border: rgba(107, 157, 248, 0.36);
-  --brand-grad: linear-gradient(135deg, #4B85F5, #2563EB); --brand-ink: #FFFFFF;
-  --accent: #D97757; --accent-soft: rgba(217, 119, 87, 0.16); --accent-border: rgba(217, 119, 87, 0.36);
-  --green-text: #7CD9A5; --green-soft: rgba(66, 184, 122, 0.15); --green-border: rgba(66, 184, 122, 0.34);
-  --purple-hi: #C5A6FA; --purple-soft: rgba(164, 126, 240, 0.15); --purple-border: rgba(164, 126, 240, 0.34);
-  --shadow-island: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --font-ui: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, Consolas, monospace;
-}
-:root[data-theme="obsidian"] {
-  --bg-frame: #151412; --bg-island: #21201C; --bg-island-alt: #272521; --bg-well: #161513; --bg-elev: #2D2B26;
-  --ink-1: #F3EFE9; --ink-2: #D4CEC4; --ink-3: #9D968A;
-  --primary: #D97757; --primary-hi: #E79173; --primary-soft: rgba(217, 119, 87, 0.17); --primary-border: rgba(231, 145, 115, 0.38);
-  --brand-grad: linear-gradient(135deg, #E28868, #C96442);
-}
-:root[data-theme="tokyo"] {
-  --bg-frame: #11131E; --bg-island: #1A1E2E; --bg-island-alt: #20253A; --bg-well: #121523; --bg-elev: #272D46;
-  --ink-1: #DCE4F9; --ink-2: #B8C4E3; --ink-3: #8391B8;
-  --primary: #7AA2F7; --primary-hi: #9AB9FA; --primary-soft: rgba(122, 162, 247, 0.16); --primary-border: rgba(122, 162, 247, 0.36);
-  --brand-grad: linear-gradient(135deg, #7AA2F7, #BB9AF7); --brand-ink: #0E1120;
-}
-:root[data-theme="nord"] {
-  --bg-frame: #212630; --bg-island: #2E3440; --bg-island-alt: #343B49; --bg-well: #232833; --bg-elev: #3B4252;
-  --ink-1: #ECEFF4; --ink-2: #D8DEE9; --ink-3: #A3B0C5;
-  --primary: #88C0D0; --primary-hi: #9ED0DF; --primary-soft: rgba(136, 192, 208, 0.17); --primary-border: rgba(136, 192, 208, 0.36);
-  --brand-grad: linear-gradient(135deg, #88C0D0, #5E81AC); --brand-ink: #151B24;
-}
-:root[data-theme="mocha"] {
-  --bg-frame: #11111B; --bg-island: #1E1E2E; --bg-island-alt: #242437; --bg-well: #141421; --bg-elev: #2B2B40;
-  --ink-1: #CDD6F4; --ink-2: #BAC2DE; --ink-3: #9399B2;
-  --primary: #CBA6F7; --primary-hi: #DBC0FA; --primary-soft: rgba(203, 166, 247, 0.17); --primary-border: rgba(203, 166, 247, 0.38);
-  --brand-grad: linear-gradient(135deg, #CBA6F7, #89B4FA); --brand-ink: #141122;
-}
-:root[data-theme="light"] {
-  --bg-frame: #EAEDF3; --bg-island: #FFFFFF; --bg-island-alt: #F7F9FC; --bg-well: #F1F4F9; --bg-elev: #E8EEF7;
-  --border-subtle: rgba(18, 28, 45, 0.08); --border-default: rgba(18, 28, 45, 0.13); --border-strong: rgba(18, 28, 45, 0.22);
-  --ink-1: #161C26; --ink-2: #3A4659; --ink-3: #5D6B82; --ink-4: #7B889E;
-  --primary: #306CE0; --primary-hi: #225AD0; --primary-soft: rgba(48, 108, 224, 0.10); --primary-border: rgba(48, 108, 224, 0.30);
-  --green-text: #147D4F; --purple-hi: #6F45D8;
-  --shadow-island: 0 10px 28px rgba(18, 28, 45, 0.08);
-}
-:root[data-theme="paper"] {
-  --bg-frame: #EAE5DC; --bg-island: #FDFCF9; --bg-island-alt: #F7F4ED; --bg-well: #EFECE4; --bg-elev: #EAE4D8;
-  --border-subtle: rgba(42, 34, 24, 0.09); --border-default: rgba(42, 34, 24, 0.14); --border-strong: rgba(42, 34, 24, 0.24);
-  --ink-1: #231F1A; --ink-2: #4A433B; --ink-3: #6D655B; --ink-4: #8E8579;
-  --primary: #C96442; --primary-hi: #B55433; --primary-soft: rgba(201, 100, 66, 0.12); --primary-border: rgba(201, 100, 66, 0.34);
-  --brand-grad: linear-gradient(135deg, #D97757, #B85231); --green-text: #1B7A4B; --purple-hi: #6F45D8;
-  --shadow-island: 0 10px 28px rgba(42, 34, 24, 0.08);
-}
-:root[data-theme="forest"] {
-  --bg-frame: #E6E3D5; --bg-island: #FBF9F1; --bg-island-alt: #F4F1E6; --bg-well: #ECE9DC; --bg-elev: #E4E1D2;
-  --border-subtle: rgba(32, 46, 36, 0.09); --border-default: rgba(32, 46, 36, 0.14); --border-strong: rgba(32, 46, 36, 0.24);
-  --ink-1: #1E2C23; --ink-2: #3F5145; --ink-3: #5E7064; --ink-4: #7E8E83;
-  --primary: #2F855A; --primary-hi: #24714A; --primary-soft: rgba(47, 133, 90, 0.12); --primary-border: rgba(47, 133, 90, 0.32);
-  --brand-grad: linear-gradient(135deg, #3D9A6C, #24714A); --green-text: #1F7A4D; --purple-hi: #6F45D8;
-  --shadow-island: 0 10px 28px rgba(32, 46, 36, 0.08);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  min-height: 100dvh; font-family: var(--font-ui); color: var(--ink-1);
-  background: radial-gradient(920px 500px at 15% -8%, var(--primary-soft), transparent 68%), var(--bg-frame);
-  display: flex; align-items: center; justify-content: center; padding: 28px 18px;
-  -webkit-font-smoothing: antialiased;
-}
-.portal { width: min(980px, 100%); display: flex; flex-direction: column; gap: 22px; }
-.hero {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-}
-.brand { display: flex; align-items: center; gap: 13px; }
-.badge {
-  width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center;
-  background: var(--brand-grad); color: var(--brand-ink);
-  font-family: var(--font-mono); font-size: 16px; font-weight: 800;
-  box-shadow: 0 8px 22px -6px var(--primary-soft), inset 0 1px 0 rgba(255,255,255,0.28);
-}
-.hero h1 { font-size: 22px; font-weight: 750; letter-spacing: -0.02em; }
-.hero p { margin-top: 3px; font-size: 13px; color: var(--ink-3); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip {
-  padding: 4px 10px; border-radius: 99px; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-  background: var(--bg-island); border: 1px solid var(--border-default); color: var(--ink-2);
-}
-
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.card {
-  position: relative; display: flex; flex-direction: column; gap: 12px; padding: 18px 20px;
-  border-radius: 14px; text-decoration: none; color: inherit;
-  background: var(--bg-island); border: 1px solid var(--border-default); box-shadow: var(--shadow-island);
-  transition: transform 0.16s cubic-bezier(.22, 1, .36, 1), border-color 0.16s, background 0.16s;
-}
-.card:hover { transform: translateY(-3px); border-color: var(--primary-border); background: var(--bg-island-alt); }
-.card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.card-ico {
-  width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center;
-  background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary-hi);
-}
-.card-ico.agent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
-.card-ico.settings { background: var(--purple-soft); border-color: var(--purple-border); color: var(--purple-hi); }
-.card-ico.mobile { background: var(--green-soft); border-color: var(--green-border); color: var(--green-text); }
-.card-ico svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.kbd {
-  padding: 2px 7px; border-radius: 5px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
-  background: var(--bg-well); border: 1px solid var(--border-default); color: var(--ink-3);
-}
-.card h2 { font-size: 16px; font-weight: 700; color: var(--ink-1); }
-.card p { font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
-.card-foot {
-  margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-subtle);
-  display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--ink-4);
-}
-.card-foot b { color: var(--primary-hi); font-weight: 600; }
-
-.foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  padding-top: 4px; font-size: 12px; color: var(--ink-4);
-}
-@media (max-width: 720px) {
-  .grid { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 19px; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>原型工作台 · PanCloud Studio</title>
+  <link rel="icon" href="./assets/pancloud.svg">
+  <script src="./studio.js"></script>
+  <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./workbench.css">
+  <link rel="stylesheet" href="./portal.css">
+  <script defer src="./i18n.js"></script>
+  <script defer src="./portal.js"></script>
 </head>
-<body>
-<main class="portal">
-  <header class="hero">
-    <div class="brand">
-      <div class="badge">PC</div>
-      <div>
-        <h1>磐云 Studio · UI 原型套件</h1>
-        <p>JetBrains New UI Islands × Claude Code 桌面与移动端一体化交互原型</p>
+<body class="portal">
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M6.5 8v4m11 0v4"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.6 7.4M3 6v5h5"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zm10-10 4 4"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="6.7" height="6.7" rx="1.4"/><rect x="13.8" y="3.5" width="6.7" height="6.7" rx="1.4"/>
+      <rect x="3.5" y="13.8" width="6.7" height="6.7" rx="1.4"/><rect x="13.8" y="13.8" width="6.7" height="6.7" rx="1.4"/>
+    </symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8.5 5.5H21M8.5 12H21M8.5 18.5H21M3 5.5h1M3 12h1m-1 6.5h1"/></symbol>
+    <symbol id="library" viewBox="0 0 24 24"><path d="M4 4h5v16H4zM10 4h4v16h-4zM15.5 5l3.5-1 3 15-3.5 1z"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2.8"/><path d="M5.5 9h.1m3.1 0h.1m3.1 0h.1m3.1 0h.1m3.1 0h.1M5.5 12h.1m3.1 0h.1m3.1 0h.1m3.1 0h.1m3.1 0h.1M8 15.3h8"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10.1 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4.5 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="palette" viewBox="0 0 24 24">
+      <path d="M12 2.6a9.4 9.4 0 1 0 0 18.8c2.1 0 2.9-1.4 2-3-.9-1.7-.1-3.1 1.9-3.1h1.9c2.5 0 3.7-1.9 3.7-4.3 0-4.6-4-8.4-9.5-8.4Z"/>
+      <path d="M6.6 12h.1M9 7.6h.1m4.4-.5h.1m3.4 3h.1" stroke-width="2.6"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M3 20v-2a4 4 0 014-4h5a4 4 0 014 4v2M16 4a4 4 0 010 7.5M18 14a4 4 0 013 4v2"/><circle cx="9.5" cy="7.5" r="4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M14 13.5a6 6 0 1 0-3.5-3.5L3 17.5V21h4v-3h3v-2.5Z"/><circle cx="16" cy="8" r="1"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a5 5 0 015-5h6a5 5 0 015 5v2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 5 8 9 10 4-2 9-5 9-10V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-console" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.1M7 17.5h.1M14 6.5h3M14 17.5h3"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m10.1 2-.6 2.2-1.9.9-2.1-.8-2.2 2.3.8 2.1-.9 1.9L1 11v3l2.3.6.8 1.9-.7 2 2.2 2.2 2-.9 2 .9.5 2.3h3.6l.6-2.2 2-.9 2 .8 2.3-2.2-.9-2.1.9-1.9L23 14v-3l-2.3-.7-.8-1.9.8-2-2.3-2.2-2 .9-2-.9-.5-2.2Z"/><circle cx="12" cy="12.5" r="3.5"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4.5 16 3-8H22"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3zM12 9v5m0 3v.1"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1-1.6-9.8A7 7 0 0 1 19 10.5a4.3 4.3 0 0 1-.3 8.5Z"/></symbol>
+    <symbol id="i-diff" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6m-3-3v6m-3 5h6"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 14a4 4 0 0 1-4 4h-7l-7 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M8 2v5m8-5v5M5 7h14v3a7 7 0 0 1-14 0Zm7 10v5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 5-4 2 2 5-5 5 5"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V4h16v3m-8-3v16M8 20h8"/></symbol>
+    <symbol id="i-panes" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-fold" viewBox="0 0 24 24"><path d="m7 3 5 5 5-5M7 21l5-5 5 5M4 12h16"/></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><path d="m3 6 2 2 3-4M12 6h9M3 15l2 2 3-4m4 2h9"/></symbol>
+  </svg>
+
+  <header class="titlebar">
+    <div class="tb-left">
+      <button class="icon-action" type="button" id="mobile-menu" aria-label="项目导航" aria-controls="projects" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-panes"/></svg></button>
+      <a class="studio-home" href="#workspace" aria-label="返回原型工作台">PanCloud Studio</a>
+      <span class="project-name"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>pancloud-studio-ui</span>
+    </div>
+    <div class="tb-center">
+      <div class="quick-search" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+        <input type="search" id="filter" aria-label="搜索原型" aria-keyshortcuts="Control+k Meta+k" placeholder="搜索原型…" autocomplete="off" spellcheck="false" aria-controls="apps">
+        <kbd><span data-modifier>Ctrl</span> K</kbd>
+        <button aria-label="清除搜索" id="clear-filter" hidden><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
       </div>
     </div>
-    <div class="chips">
-      <span class="chip">8 Themes</span>
-      <span class="chip">16 Live Wallpapers</span>
-      <span class="chip">0–36px Frost</span>
-      <span class="chip">10 Holidays</span>
-      <span class="chip">ZH / EN / JA</span>
+    <div class="tb-right">
+      <button class="icon-action" id="mobile-search" type="button" aria-label="搜索原型"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></button>
+      <button class="icon-action" id="scheme-toggle" aria-label="切换到浅色模式" title="切换到浅色模式"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg></button>
+      <a class="icon-action" href="./settings/index.html" title="偏好设置" aria-label="偏好设置"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></a>
     </div>
   </header>
+  <div class="workbench">
+    <aside class="stripe" aria-label="工具栏">
+      <div class="stripe-group">
+        <button class="stripe-btn active" id="project-toggle" title="项目导航 (Alt+1)" aria-label="项目导航" aria-controls="projects" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></button>
+        <a class="stripe-btn" href="#design" title="设计规范" aria-label="设计规范"><svg class="icon" aria-hidden="true"><use href="#library"/></svg></a>
+        <div class="stripe-sep"></div>
+        <a class="stripe-btn" href="./pancloud-console/index.html" title="磐云控制台" aria-label="磐云控制台"><svg class="icon" aria-hidden="true"><use href="#i-console"/></svg></a>
+        <a class="stripe-btn" href="./claude-code-agent/index.html" title="Claude Code Agent" aria-label="Claude Code Agent"><svg class="icon" aria-hidden="true"><use href="#i-agent"/></svg></a>
+        <a class="stripe-btn" href="./mobile/index.html" title="移动体验台" aria-label="移动体验台"><svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg></a>
+      </div>
+      <div class="stripe-group">
+        <button class="stripe-btn" id="shortcuts" aria-label="键盘快捷键" title="键盘快捷键" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#keyboard"/></svg></button>
+        <a class="stripe-btn" href="./settings/index.html#appearance" title="外观与主题" aria-label="外观与主题"><svg class="icon" aria-hidden="true"><use href="#palette"/></svg></a>
+      </div>
+    </aside>
+    <div class="panel-shade" hidden></div>
+    <aside class="island" id="projects" aria-label="项目导航">
+      <header class="panel-title">
+        <h2>项目</h2>
+        <button class="icon-action" id="fold-all" title="折叠全部分组" aria-label="折叠全部分组"><svg class="icon" aria-hidden="true"><use href="#i-fold"/></svg></button>
+        <button class="icon-action" id="close-projects" title="隐藏导航窗口" aria-label="隐藏导航窗口"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      </header>
+      <div class="project-scroll">
+        <a href="#workspace" class="project-entry"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>工作台</a>
+        <a href="#design" class="project-entry"><svg class="icon" aria-hidden="true"><use href="#library"/></svg>设计规范</a>
+        <div class="tree-label">应用</div>
+        <div id="tree">
+          <details class="project console" data-project="console" open>
+            <summary><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><svg class="icon" aria-hidden="true"><use href="#i-console"/></svg><span>磐云控制台</span></summary>
+            <div class="nested">
+              <a href="./pancloud-console/index.html"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span>资源总览</span></a>
+              <a href="./pancloud-console/index.html#monitor"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><span>实时监控</span></a>
+              <a href="./pancloud-console/index.html#instances"><svg class="icon" aria-hidden="true"><use href="#i-console"/></svg><span>计算实例</span></a>
+              <a href="./pancloud-console/index.html#alerts"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>监控告警</span></a>
+              <a href="./pancloud-console/index.html#replay"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><span>告警回放</span></a>
+              <a href="./pancloud-console/index.html#compare"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg><span>实例对比</span></a>
+              <a href="./pancloud-console/index.html#cost"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg><span>成本分析</span></a>
+              <details class="platform-links">
+                <summary><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><span>账号与团队</span></summary>
+                <a href="./pancloud-console/index.html#users"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>用户管理</span></a>
+                <a href="./pancloud-console/index.html#roles"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span>角色与权限</span></a>
+                <a href="./pancloud-console/index.html#profile"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg><span>个人中心</span></a>
+                <a href="./pancloud-console/index.html#security"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>账号安全</span></a>
+              </details>
+              <details class="platform-links">
+                <summary><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><span>平台资源与治理</span></summary>
+                <a href="./pancloud-console/index.html#storage"><svg class="icon" aria-hidden="true"><use href="#i-console"/></svg><span>存储与快照</span></a>
+                <a href="./pancloud-console/index.html#network"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><span>网络与负载</span></a>
+                <a href="./pancloud-console/index.html#images"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>镜像仓库</span></a>
+                <a href="./pancloud-console/index.html#scheduler"><svg class="icon" aria-hidden="true"><use href="#i-checklist"/></svg><span>任务调度</span></a>
+                <a href="./pancloud-console/index.html#automation"><svg class="icon" aria-hidden="true"><use href="#i-agent"/></svg><span>自动化运维</span></a>
+                <a href="./pancloud-console/index.html#logs"><svg class="icon" aria-hidden="true"><use href="#i-text"/></svg><span>日志检索</span></a>
+                <a href="./pancloud-console/index.html#audit"><svg class="icon" aria-hidden="true"><use href="#i-diff"/></svg><span>配额与审计</span></a>
+                <a href="./pancloud-console/index.html#tickets"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span>工单中心</span></a>
+              </details>
+            </div>
+          </details>
+          <details class="project agent" data-project="agent" open>
+            <summary><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><svg class="icon" aria-hidden="true"><use href="#i-agent"/></svg><span>Claude Code Agent</span></summary>
+            <div class="nested">
+              <a href="./claude-code-agent/index.html"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span>会话</span></a>
+              <a href="./claude-code-agent/index.html#diff"><svg class="icon" aria-hidden="true"><use href="#i-diff"/></svg><span>变更审阅</span></a>
+              <a href="./claude-code-agent/index.html#plan"><svg class="icon" aria-hidden="true"><use href="#i-checklist"/></svg><span>执行计划</span></a>
+              <a href="./claude-code-agent/index.html#mcp"><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg><span>MCP 工具</span></a>
+            </div>
+          </details>
+          <details class="project settings" data-project="settings" open>
+            <summary><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>偏好设置</span></summary>
+            <div class="nested">
+              <a href="./settings/index.html#appearance"><svg class="icon" aria-hidden="true"><use href="#palette"/></svg><span>外观与主题</span></a>
+              <a href="./settings/index.html#background"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>桌面背景与壁纸</span></a>
+              <a href="./settings/index.html#typography"><svg class="icon" aria-hidden="true"><use href="#i-text"/></svg><span>界面密度与排版</span></a>
+              <a href="./settings/index.html#shortcuts"><svg class="icon" aria-hidden="true"><use href="#keyboard"/></svg><span>键盘快捷键</span></a>
+            </div>
+          </details>
+          <details class="project mobile" data-project="mobile" open>
+            <summary><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg><span>移动体验台</span></summary>
+            <div class="nested">
+              <a href="./mobile/index.html"><svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg><span>单屏预览</span></a>
+              <a class="desktop-link" href="./mobile/index.html?mode=wall"><svg class="icon" aria-hidden="true"><use href="#i-panes"/></svg><span>三屏对比</span></a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </aside>
+    <div id="splitter" class="resizer-v" role="separator" aria-label="调节项目栏宽度" aria-orientation="vertical" tabindex="0" aria-valuemin="196" aria-valuemax="340" aria-valuenow="232"></div>
 
-  <section class="grid">
-    <a class="card" href="./pancloud-console/index.html" data-key="1">
-      <div class="card-top">
-        <span class="card-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>
-        <span class="kbd">1</span>
-      </div>
-      <div>
-        <h2>磐云桌面端云控制台</h2>
-        <p>多可用区实时遥测曲线、12 视图资源台账、告警处置抽屉、集成 panctl 终端与原生响应式移动端适配。</p>
-      </div>
-      <div class="card-foot"><span>pancloud-console/index.html</span><b>进入工作台 →</b></div>
-    </a>
+    <main class="island">
+      <header class="editor-strip">
+        <nav aria-label="主导航">
+          <a href="#workspace" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>工作台</a>
+          <a href="#design"><svg class="icon" aria-hidden="true"><use href="#library"/></svg>设计规范</a>
+        </nav>
+        <button class="icon-action" id="expand" title="展开工作区" aria-label="展开工作区" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-maximize"/></svg></button>
+      </header>
+      <div class="editor-scroll">
+        <div class="editor-content">
+          <section id="workspace-view" aria-labelledby="workspace-heading">
+            <div class="page-heading">
+              <h1 id="workspace-heading">应用</h1>
+              <div class="studio-segment" role="group" aria-label="显示方式">
+                <button data-layout="grid" aria-pressed="true" aria-label="网格视图" title="网格视图"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg></button>
+                <button data-layout="list" aria-pressed="false" aria-label="列表视图" title="列表视图"><svg class="icon" aria-hidden="true"><use href="#list"/></svg></button>
+              </div>
+            </div>
+            <div id="page-hits" hidden></div>
+            <div id="apps" class="apps">
+              <a class="app-card console" href="./pancloud-console/index.html" data-key="1" aria-keyshortcuts="1">
+                <img class="instrument" src="./assets/compute.svg" alt="">
+                <div class="app-head">
+                  <svg class="icon" aria-hidden="true"><use href="#i-console"/></svg>
+                  <div class="app-copy"><h2>磐云控制台</h2><p>查看集群负载，管理实例和告警</p></div>
+                </div>
+                <div class="app-foot">
+                  <span>进入控制台<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+                  <kbd>1</kbd>
+                </div>
+              </a>
+              <a class="app-card agent" href="./claude-code-agent/index.html" data-key="2" aria-keyshortcuts="2">
+                <img class="instrument" src="./assets/terminal.svg" alt="">
+                <div class="app-head">
+                  <svg class="icon" aria-hidden="true"><use href="#i-agent"/></svg>
+                  <div class="app-copy"><h2>Claude Code Agent</h2><p>编写代码、审阅变更并运行测试</p></div>
+                </div>
+                <div class="app-foot">
+                  <span>打开工作台<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+                  <kbd>2</kbd>
+                </div>
+              </a>
+              <a class="app-card settings" href="./settings/index.html" data-key="3" aria-keyshortcuts="3">
+                <img class="instrument" src="./assets/mixer.svg" alt="">
+                <div class="app-head">
+                  <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>
+                  <div class="app-copy"><h2>偏好设置</h2><p>主题、壁纸和编辑器布局</p></div>
+                </div>
+                <div class="app-foot">
+                  <span>打开设置<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+                  <kbd>3</kbd>
+                </div>
+              </a>
+              <a class="app-card mobile" href="./mobile/index.html" data-key="4" aria-keyshortcuts="4">
+                <img class="instrument" src="./assets/devices.svg" alt="">
+                <div class="app-head">
+                  <svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg>
+                  <div class="app-copy"><h2>移动体验台</h2><p>切换屏幕尺寸，对比移动端界面</p></div>
+                </div>
+                <div class="app-foot">
+                  <span>预览移动端<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+                  <kbd>4</kbd>
+                </div>
+              </a>
+            </div>
+            <div id="no-results" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+              <h2>没有匹配的原型</h2>
+              <button type="button" class="studio-button" id="reset-results">清除搜索</button>
+            </div>
+            <div aria-live="polite" class="sr-only" id="result-count"></div>
+            <section class="favorites" aria-labelledby="favorites-heading">
+              <header>
+                <h2 id="favorites-heading">常用页面</h2>
+                <button id="edit-links" type="button" aria-haspopup="dialog">
+                  <svg class="icon" aria-hidden="true"><use href="#edit"/></svg>自定义
+                </button>
+              </header>
+              <div id="favorites-list"></div>
+              <button id="add-link" hidden type="button">选择常用页面</button>
+            </section>
+          </section>
 
-    <a class="card" href="./claude-code-agent/index.html" data-key="2">
-      <div class="card-top">
-        <span class="card-ico agent"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke-width="2.1"/></svg></span>
-        <span class="kbd">2</span>
+          <section id="design-view" aria-labelledby="design-heading" hidden>
+            <div class="page-heading">
+              <h1 id="design-heading">设计规范</h1>
+              <button class="studio-button primary" id="copy-css"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>复制 CSS 变量</button>
+            </div>
+            <div class="design-grid">
+              <section class="spec-panel color-panel">
+                <header><h2>界面色板</h2><span>点击色块复制色值</span></header>
+                <div id="tokens"></div>
+              </section>
+              <section class="spec-panel">
+                <header><h2>文字层级</h2><a href="./settings/index.html#typography">排版设置<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a></header>
+                <dl class="spec-list typography">
+                  <div><dt style="font-size:var(--type-display)">页面标题</dt><dd></dd></div>
+                  <div><dt style="font-size:var(--type-title)">模块标题</dt><dd></dd></div>
+                  <div><dt style="font-size:var(--type-heading)">分组标题</dt><dd></dd></div>
+                  <div><dt style="font-size:var(--type-body)">正文与操作</dt><dd></dd></div>
+                  <div><dt style="font-size:var(--type-caption)">辅助信息</dt><dd></dd></div>
+                </dl>
+              </section>
+              <section class="spec-panel">
+                <header><h2>间距与圆角</h2><span>基础单位 4 px</span></header>
+                <div class="measurements" id="spaces"></div>
+                <div class="measurements" id="radii"></div>
+              </section>
+              <section class="spec-panel component-panel">
+                <header><h2>通用控件</h2><span>更改同步至各工作台</span></header>
+                <div class="control-examples">
+                  <div>
+                    <span>界面密度</span>
+                    <div class="studio-segment" role="group" aria-label="界面密度">
+                      <button data-density="compact">紧凑</button>
+                      <button data-density="comfortable">标准</button>
+                      <button data-density="spacious">舒展</button>
+                    </div>
+                  </div>
+                  <div>
+                    <span id="motion-label">减少动态效果</span>
+                    <button class="studio-switch" id="reduce" role="switch" aria-labelledby="motion-label" aria-checked="false"></button>
+                  </div>
+                  <div>
+                    <span>操作按钮</span>
+                    <div class="actions">
+                      <button class="studio-button" id="show-shortcuts">快捷键</button>
+                      <a class="studio-button primary" href="./settings/index.html">偏好设置<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                    </div>
+                  </div>
+                </div>
+                <dl class="frame-sizes" aria-live="polite">
+                  <div><dt>顶栏高度</dt><dd data-size="--titlebar-h"></dd></div>
+                  <div><dt>工具带宽度</dt><dd data-size="--stripe-w"></dd></div>
+                  <div><dt>控件高度</dt><dd data-size="--control-h"></dd></div>
+                  <div><dt>状态栏高度</dt><dd data-size="--statusbar-h"></dd></div>
+                </dl>
+              </section>
+            </div>
+          </section>
+          <aside class="theme-dock" aria-label="快速切换主题">
+            <div class="theme-label">
+              <svg class="icon" aria-hidden="true"><use href="#palette"/></svg>
+              <h2>界面主题</h2>
+            </div>
+            <div id="swatches" role="group" aria-label="快速切换主题"></div>
+            <span id="theme-name" aria-live="polite"></span>
+            <a href="./settings/index.html#appearance">自定义外观<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
+          </aside>
+        </div>
       </div>
-      <div>
-        <h2>Claude Code Agent 工作台</h2>
-        <p>深度思考推理链、Bash 交互式权限审批门禁、代码变更 Diff 审阅、MCP 服务开关与移动端抽屉布局。</p>
-      </div>
-      <div class="card-foot"><span>claude-code-agent/index.html</span><b>进入工作台 →</b></div>
-    </a>
-
-    <a class="card" href="./settings/index.html" data-key="3">
-      <div class="card-top">
-        <span class="card-ico settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg></span>
-        <span class="kbd">3</span>
-      </div>
-      <div>
-        <h2>统一偏好设置中心</h2>
-        <p>8 套主题工作室、16 套动态与 AI 风景壁纸、0–100% 磨砂透明 / 0–36px 模糊调节、10 大节日特效与实时预览。</p>
-      </div>
-      <div class="card-foot"><span>settings/index.html</span><b>进入设置中心 →</b></div>
-    </a>
-
-    <a class="card" href="./mobile/index.html" data-key="4">
-      <div class="card-top">
-        <span class="card-ico mobile"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 5.5h3M11.5 18.5h1"/></svg></span>
-        <span class="kbd">4</span>
-      </div>
-      <div>
-        <h2>Mobile Studio 移动端体验台</h2>
-        <p>钛金属 iPhone 15 Pro 真机壳单机沉浸、三屏同览对比墙、375/390/430 视口切换与 5 套一键美学预设。</p>
-      </div>
-      <div class="card-foot"><span>mobile/index.html</span><b>打开体验台 →</b></div>
-    </a>
-  </section>
-
-  <footer class="foot">
-    <span>按数字键 1–4 快速进入对应原型 · 所有外观、壁纸、节日与语言设置跨页面实时同步</span>
-    <span style="font-family:var(--font-mono)">PanCloud Studio UI</span>
+    </main>
+  </div>
+  <footer class="statusbar">
+    <span class="path"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>PanCloud Studio<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg><span id="status-view">工作台</span></span>
+    <span class="status-spacer"></span>
+    <a href="./settings/index.html#typography" id="status-density"></a>
+    <span class="mono" id="status-font"></span>
+    <span class="mono">UTF-8</span>
+    <span class="mono">v4.9.0</span>
   </footer>
-</main>
-<script>
-document.addEventListener('keydown', function (e) {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  var a = document.querySelector('a[data-key="' + e.key + '"]');
-  if (a) window.location.href = a.getAttribute('href');
-});
-</script>
+
+  <dialog id="links-dialog" aria-labelledby="links-title">
+    <form method="dialog" id="links-form">
+      <header>
+        <h2 id="links-title">选择常用页面</h2>
+        <button class="icon-action" type="button" id="close-links" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </header>
+      <div id="link-options"></div>
+      <footer>
+        <button class="studio-button" type="button" id="reset-links">恢复默认</button>
+        <button class="studio-button" type="button" id="cancel-links">取消</button>
+        <button class="studio-button primary" type="submit">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="shortcut-dialog" aria-labelledby="shortcuts-heading">
+    <header>
+      <h2 id="shortcuts-heading">键盘快捷键</h2>
+      <form method="dialog"><button class="icon-action" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+    </header>
+    <dl class="spec-list">
+      <div><dt>搜索原型</dt><dd><kbd data-modifier>Ctrl</kbd> <kbd>K</kbd></dd></div>
+      <div><dt>打开对应原型</dt><dd><kbd>1</kbd> – <kbd>4</kbd></dd></div>
+      <div><dt>打开首个搜索结果</dt><dd><kbd>Enter</kbd></dd></div>
+      <div><dt>切换项目导航</dt><dd><kbd>Alt</kbd> <kbd>1</kbd></dd></div>
+      <div><dt>偏好设置</dt><dd><kbd data-modifier>Ctrl</kbd> <kbd>,</kbd></dd></div>
+      <div><dt>查看快捷键</dt><dd><kbd>?</kbd></dd></div>
+      <div><dt>退出搜索或关闭弹窗</dt><dd><kbd>Esc</kbd></dd></div>
+    </dl>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
 </body>
 </html>

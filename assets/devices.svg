@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="140" viewBox="0 0 230 140" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#275a5f"/><stop offset="1" stop-color="#162c3a"/></linearGradient>
+    <linearGradient id="edge"><stop stop-color="#316b69"/><stop offset=".92" stop-color="#a3eddc"/><stop offset="1" stop-color="#489b8a"/></linearGradient>
+    <g id="phone">
+      <rect x="6" width="58" height="108" rx="9" fill="url(#edge)" stroke="#99dcca"/>
+      <rect width="58" height="108" rx="8" fill="url(#screen)" stroke="#abeedd" stroke-width="1.5"/>
+      <path d="M23 8h13m-15 92h16" stroke="#8bd6cc" stroke-width="2.5"/>
+      <path d="M61 28v12m0 8v8" stroke="#214844" stroke-width="2"/>
+    </g>
+  </defs>
+  <g stroke="#63c6b6" opacity=".7">
+    <path d="M0 70h40l110 52 68-33M32 26l96 48 74-36v70M102 140l114-55" stroke-dasharray="3 4"/>
+    <path d="M28 26h10m-5-5v10m164 81h10m-5-5v10M0 117h39l112-53 49 23h30"/>
+    <circle cx="39" cy="117" r="3" fill="#2d897f"/>
+  </g>
+  <g transform="matrix(.94 .42 0 .9 131 5)">
+    <use href="#phone"/>
+    <rect x="8" y="19" width="42" height="29" rx="3" fill="#5ac5ae"/>
+    <path d="M8 59h42M8 70h28M8 81h32" stroke="#5e968e" stroke-width="4"/>
+    <path d="m25 27 10 6-10 7Z" fill="#d6fff5"/>
+  </g>
+  <g transform="matrix(.94 -.42 0 .94 65 35)">
+    <use href="#phone"/>
+    <path d="M8 20h20M8 29h34" stroke="#83dfc9" stroke-width="4"/>
+    <path d="M7 64V43h44v21H7Z" fill="#17343b"/>
+    <path d="m7 60 9-9 9 4 10-12 6 6 10-7" stroke="#7fffe2" stroke-width="2"/>
+    <path d="M9 77h40M9 86h40" stroke="#408879" stroke-width="5"/>
+    <path d="M9 77h29M9 86h13" stroke="#91edd1" stroke-width="5"/>
+  </g>
+</svg>

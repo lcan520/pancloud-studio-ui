@@ -19,6 +19,556 @@
      English (en-US) Complete Exact Dictionary
      ------------------------------------------------------------------------ */
   var EXACT_EN = {
+    '实例对比': 'Compare instances',
+    '告警回放': 'Alert replay',
+    '回放': 'Replay',
+    '核心温度': 'Core temperature',
+    '训练池负载稳定': 'Training pool load stable',
+    '训练批次开始': 'Training batch started',
+    '温度越过阈值': 'Temperature crossed threshold',
+    '触发功率保护': 'Power limit activated',
+    '存储使用率': 'Storage usage',
+    '增量快照开始': 'Incremental snapshot started',
+    '写入速率上升': 'Write throughput rising',
+    '快照合并': 'Snapshots merged',
+    '上游 P99': 'Upstream P99',
+    '请求延迟稳定': 'Request latency stable',
+    '连接池使用率上升': 'Connection pool usage rising',
+    '延迟越过阈值': 'Latency crossed threshold',
+    '平均 CPU': 'Average CPU',
+    '请求量稳定': 'Request volume stable',
+    '流量高峰开始': 'Traffic surge started',
+    'CPU 越过阈值': 'CPU crossed threshold',
+    '证书剩余天数': 'Certificate validity',
+    '证书有效': 'Certificate valid',
+    '进入续签窗口': 'Renewal window opened',
+    '剩余 15 天': '15 days left',
+    '内存碎片率': 'Fragmentation ratio',
+    '内存分配稳定': 'Allocations stable',
+    '批量键过期': 'Keys expired in bulk',
+    '内存碎片增加': 'Fragmentation increased',
+    '选择采样时刻': 'Select sample time',
+    '已选实例': 'Selected',
+    '筛选外': 'Outside filter',
+    '清空选择': 'Clear selection',
+    '确认切换': 'Confirm changes',
+    '维护状态已更新': 'Maintenance status updated',
+    '选择对比实例': 'Choose instances to compare',
+    '没有匹配的实例': 'No matching instances',
+    '开始对比': 'Compare',
+    '移除标记': 'Remove marker',
+    '处置归档': 'Resolve & archive',
+    '选择告警': 'Select incident',
+    '已归档': 'Archived',
+    '阈值': 'Threshold',
+    '最低值': 'Minimum',
+    '播放': 'Play',
+    '暂停': 'Pause',
+    '上一个事件': 'Previous event',
+    '下一个事件': 'Next event',
+    '模拟采样': 'Simulated data',
+    '标记': 'Mark',
+    '关键事件': 'Key events',
+    'T 为触发时刻': 'T = trigger time',
+    '排查线索': 'Investigation',
+    '对比同池实例': 'Compare pool members',
+    '排查标记': 'Markers',
+    '复制摘要': 'Copy summary',
+    '记录这个时刻的发现…': 'Note what happened at this point…',
+    '标记内容': 'Marker note',
+    '添加标记': 'Add marker',
+    '查看工单': 'View ticket',
+    '运行时长': 'Uptime',
+    '选择实例': 'Select instances',
+    '指标差值': 'Metric differences',
+    'pp 表示百分点': 'pp = percentage points',
+    '基准': 'Baseline',
+    '仅看差异': 'Differences only',
+    '采样时刻': 'Sample',
+    '设为基准': 'Set as baseline',
+    '勾选 2 至 4 台实例，对比负载、延迟与费用': 'Select 2–4 instances to compare load, latency and cost.',
+    '回看触发前的指标变化，记录排查过程': 'Review metrics before an alert and record your findings.',
+    '暂无归档告警': 'No archived alerts',
+    /* PanCloud Studio */
+    '选择主题后，控制台和 Agent 会同步更新。': 'The selected theme applies to both the console and Agent.',
+    '界面偏好': 'Interface',
+    '所有工作台共用同一种语言。': 'Applies to all workbenches.',
+    '调整工具栏、表格行高和面板间距。': 'Adjust toolbar height, table rows and panel spacing.',
+    '控件圆角': 'Corner radius',
+    '设置面板、按钮和标签的圆角大小。': 'Set the corner radius of panels, buttons and tabs.',
+    '界面字号': 'Font size',
+    '调整正文和表格文字的大小。': 'Resize text in paragraphs and tables.',
+    '等宽字体': 'Monospace font',
+    '用于代码、命令和监控数据。': 'Used for code, commands and metrics.',
+    '面板阴影': 'Panel shadows',
+    '为工作区面板添加轻微阴影。': 'Add a subtle shadow to workbench panels.',
+    '关闭面板和弹窗的过渡动画。': 'Disable transitions for panels and dialogs.',
+    '上下文窗口': 'Context window',
+    '提交前检查': 'Pre-commit checks',
+    '安全审查摘要': 'Security review',
+
+    /* PanCloud Studio */
+    '查看集群负载，管理实例和告警': 'View cluster load, instances and alerts',
+    '编写代码、审阅变更并运行测试': 'Write code, review changes and run tests',
+    '主题、壁纸和编辑器布局': 'Themes, wallpapers and editor layout',
+    '切换屏幕尺寸，对比移动端界面': 'Compare mobile layouts at different sizes',
+    '常用页面': 'Favorites',
+    '选择常用页面': 'Choose favorite pages',
+    '保存': 'Save',
+
+    /* PanCloud Studio */
+    '苏州 1': 'Suzhou 1',
+    '北京 2': 'Beijing 2',
+    '深圳 1': 'Shenzhen 1',
+
+    /* PanCloud Studio */
+    '账号与团队': 'Account & team',
+    '账号菜单': 'Account menu',
+    '用户管理': 'Users',
+    '角色与权限': 'Roles & permissions',
+    '账号安全': 'Account security',
+    '个人中心': 'My profile',
+    '用户': 'User',
+    '部门': 'Team',
+    '角色': 'Role',
+    '二步验证': 'Two-step login',
+    '最近登录': 'Last sign-in',
+    '全部用户': 'All users',
+    '待加入': 'Invited',
+    '全部部门': 'All teams',
+    '全部角色': 'All roles',
+    '选择本页成员': 'Select all on this page',
+    '搜索成员': 'Find members',
+    '搜索姓名、邮箱或用户 ID': 'Search by name, email or user ID',
+    '重置筛选': 'Reset filters',
+    '没有匹配的成员': 'No matching members',
+    '邀请成员': 'Invite member',
+    '编辑成员': 'Edit member',
+    '成员详情': 'Member details',
+    '邀请时间': 'Invited on',
+    '显示名称': 'Display name',
+    '工作邮箱': 'Work email',
+    '所属部门': 'Team',
+    '姓名或昵称': 'Name or nickname',
+    '职位': 'Job title',
+    '选填': 'Optional',
+    '当前角色': 'Current role',
+    '加入时间': 'Joined',
+    '用户 ID': 'User ID',
+    '在线': 'Online',
+    '我': 'Me',
+    '昨天': 'Yesterday',
+    '已开启': 'On',
+    '未开启': 'Off',
+    '取消选择': 'Clear',
+    '已选择': 'Selected',
+    '上一页': 'Previous page',
+    '下一页': 'Next page',
+    '批量分配角色': 'Assign role',
+    '目标角色': 'New role',
+    '确认分配': 'Assign',
+    '停用成员': 'Disable member',
+    '启用成员': 'Enable member',
+    '撤销邀请': 'Revoke invite',
+    '邀请仅供演示，不会发送邮件。': 'Demo invitation. No email will be sent.',
+    '停用后将保留角色和资料，成员无法访问工作台。': 'This member will lose access to the workspace. Their role and profile will be preserved.',
+    '恢复该成员的工作台访问权限。': 'Restore workspace access for this member.',
+    '撤销后将从待加入列表移除该成员。': 'This member will be removed from pending invitations.',
+    '保存更改': 'Save changes',
+    '创建邀请': 'Create invitation',
+    '此邮箱已在成员列表中': 'This email is already on the team.',
+    '已创建邀请': 'Invitation created',
+    '已更新成员': 'Member updated',
+    '已更新个人资料': 'Profile updated',
+    '已撤销邀请': 'Invitation revoked',
+    '已启用成员': 'Member enabled',
+    '已停用成员': 'Member disabled',
+    '已分配角色': 'Role assigned',
+    '角色列表': 'Roles',
+    '查看成员': 'View members',
+    '查看详情': 'View details',
+    '已分配成员': 'Assigned members',
+    '系统内置': 'Built-in',
+    '权限明细': 'Permissions',
+    '资源范围': 'Resource',
+    '监控与告警': 'Monitoring & alerts',
+    '任务与自动化': 'Jobs & automation',
+    '成员与权限': 'Members & permissions',
+    '成本与账单': 'Costs & billing',
+    '无权限': 'None',
+    '只读': 'Read only',
+    '管理': 'Manage',
+    '平台管理员': 'Admin',
+    '运维工程师': 'Operator',
+    '开发者': 'Developer',
+    '只读成员': 'Viewer',
+    '成本分析师': 'Cost analyst',
+    '管理全部资源、团队和工作台配置': 'Manage all resources, teams and workspace settings',
+    '管理云资源、监控告警和运维任务': 'Manage cloud resources, alerts and operations',
+    '开发和调试应用，查看运行状态': 'Develop and debug apps and check their status',
+    '查看资源状态和监控数据': 'View resource status and monitoring data',
+    '分析资源用量与账单，管理预算': 'Analyze usage and bills and manage budgets',
+    '新建角色': 'New role',
+    '复制角色': 'Duplicate role',
+    '编辑权限': 'Edit permissions',
+    '角色名称': 'Role name',
+    '角色说明': 'Description',
+    '创建角色': 'Create role',
+    '已更新权限': 'Permissions updated',
+    '已创建角色': 'Role created',
+    '个人资料': 'Profile details',
+    '编辑资料': 'Edit profile',
+    '复制用户 ID': 'Copy user ID',
+    '复制邮箱': 'Copy email',
+    '查看权限': 'View permissions',
+    '通知偏好': 'Notifications',
+    '资源告警': 'Resource alerts',
+    '资源异常与容量预警': 'Service issues and capacity warnings',
+    '工单动态': 'Ticket updates',
+    '审批结果与处理进度': 'Approvals and ticket progress',
+    '用量周报': 'Weekly usage report',
+    '每周一接收资源用量摘要': 'Get a usage summary every Monday',
+    '已更新通知偏好': 'Notification settings updated',
+    '近期动态': 'Recent activity',
+    '登录控制台': 'Signed in to the console',
+    '通过工单审批': 'Approved a ticket',
+    '更新个人资料': 'Updated profile',
+    '工作台外观': 'Workspace appearance',
+    '头像颜色': 'Avatar color',
+    '蓝色': 'Blue',
+    '紫色': 'Purple',
+    '绿色': 'Green',
+    '橙色': 'Orange',
+    '青色': 'Cyan',
+    '玫红': 'Rose',
+    '安全设置': 'Security settings',
+    '安全动态': 'Security activity',
+    '登录设备': 'Signed-in devices',
+    '登录成功': 'Signed in',
+    '当前设备': 'This device',
+    '登录提醒': 'Sign-in alerts',
+    '新设备登录时发送提醒': 'Notify me when a new device signs in',
+    '已更新登录提醒': 'Sign-in alerts updated',
+    '二步验证已开启': 'Two-step verification is on',
+    '二步验证未开启': 'Two-step verification is off',
+    '身份验证器已绑定': 'Authenticator app connected',
+    '尚未绑定身份验证器': 'No authenticator app connected',
+    '开启': 'Enable',
+    '关闭二步验证': 'Turn off verification',
+    '开启二步验证': 'Turn on verification',
+    '已关闭二步验证': 'Two-step verification disabled',
+    '已开启二步验证': 'Two-step verification enabled',
+    '仅演示账号安全操作，不影响真实设备或验证方式。': 'This demo leaves your real devices and verification settings unchanged.',
+    '退出登录': 'Sign out',
+    '退出其他设备': 'Sign out other devices',
+    '仅结束选中设备的模拟会话，当前设备保持登录。': 'End the selected demo sessions. This device stays signed in.',
+    '确认退出': 'Confirm sign-out',
+    '已退出设备': 'Device signed out',
+    '苏州': 'Suzhou',
+    '上海': 'Shanghai',
+    '今天 09:42': 'Today 09:42',
+    '今天 09:12': 'Today 09:12',
+    '昨天 18:30': 'Yesterday 18:30',
+    '昨天 16:38': 'Yesterday 16:38',
+    '平台工程组': 'Platform',
+    '算法训练组': 'ML training',
+    '安全合规组': 'Security',
+    '产品设计组': 'Design',
+    '数据平台组': 'Data',
+    '财务运营组': 'Finance',
+    '平台负责人': 'Platform lead',
+    '算法工程师': 'ML engineer',
+    '安全负责人': 'Security lead',
+    '交互设计师': 'Interaction designer',
+    '数据工程师': 'Data engineer',
+    '系统工程师': 'Systems engineer',
+    '产品经理': 'Product manager',
+    '审计员': 'Auditor',
+    '开发工程师': 'Software engineer',
+    '苏晴': 'Su Qing',
+    '沈知远': 'Shen Zhiyuan',
+    '顾予安': 'Gu Yuan',
+    '唐可': 'Tang Ke',
+    '江澄': 'Jiang Cheng',
+    '黎夏': 'Li Xia',
+    '陆遥': 'Lu Yao',
+    '秦川': 'Qin Chuan',
+    '沈嘉': 'Shen Jia',
+    '宋雨': 'Song Yu',
+
+    /* PanCloud Studio */
+    '已结单': 'Closed',
+
+    /* PanCloud Studio */
+    '变更文件': 'Changed files',
+    '提交说明': 'Commit message',
+    '请先选择文件': 'Select at least one file',
+    '请填写提交说明': 'Enter a commit message',
+    '仅模拟提交，不会写入仓库': 'Simulation only. No repository changes.',
+    '提交记录': 'Commit history',
+    '已模拟提交': 'Simulated commit complete',
+    '确认提交': 'Simulate commit',
+    '简述本次变更': 'Summarize these changes',
+    '暂无待提交的变更': 'No pending changes',
+    '已接受当前变更': 'Changes accepted',
+    '审阅当前会话的代码变更': 'Review changes in this session',
+    '无破坏性 API 变更，180s 冷却锁与单峰值抖动边界均已覆盖测试。': 'API compatibility, cooldown and spike handling are covered.',
+
+    /* PanCloud Studio */
+    '存储卷': 'Volumes',
+    '新建存储卷': 'New volume',
+    '网关': 'Gateways',
+    '镜像': 'Images',
+    '作业': 'Jobs',
+    '新建作业': 'New job',
+    '运维剧本': 'Runbooks',
+    '日志': 'Logs',
+    '审计事件': 'Audit events',
+    '工单': 'Tickets',
+    '新建工单': 'New ticket',
+    '人工操作': 'User actions',
+    '系统事件': 'System events',
+    '低': 'Low',
+    '待复查': 'Needs review',
+    '已通过': 'Passed',
+    '已停用': 'Disabled',
+    '已驳回': 'Rejected',
+    '已用容量': 'Used space',
+    '快照数量': 'Snapshots',
+    '请求速率': 'Request rate',
+    '健康后端': 'Healthy backends',
+    '全部作业': 'Total jobs',
+    '全部工单': 'Total tickets',
+    '日志分布': 'Log volume',
+    '容量分布': 'Capacity usage',
+    '存储类型': 'Storage class',
+    '挂载节点': 'Mounted on',
+    '剩余容量': 'Free space',
+    '快照记录': 'Snapshots',
+    '暂无快照': 'No snapshots yet',
+    '扩容': 'Expand',
+    '创建快照': 'Create snapshot',
+    '超时': 'Timeout',
+    '后端健康检查': 'Backend health',
+    '执行检查': 'Run check',
+    '提交工单': 'Open ticket',
+    '镜像大小': 'Image size',
+    '签名状态': 'Signature',
+    '镜像拉取地址': 'Image URI',
+    '复制地址': 'Copy URI',
+    '重新扫描': 'Rescan',
+    '作业进度': 'Job progress',
+    '重试次数': 'Retries',
+    '作业阶段': 'Job stages',
+    '入队': 'Queued',
+    '分配资源': 'Allocate resources',
+    '执行作业': 'Run job',
+    '完成': 'Complete',
+    '复制作业': 'Duplicate',
+    '暂停作业': 'Pause',
+    '恢复作业': 'Resume',
+    '开始执行': 'Start',
+    '执行步骤': 'Steps',
+    '检查触发条件': 'Check trigger',
+    '读取资源状态': 'Read resource state',
+    '执行剧本': 'Run playbook',
+    '校验结果': 'Verify results',
+    '停用': 'Disable',
+    '启用': 'Enable',
+    '模拟执行': 'Dry run',
+    '申请说明': 'Request details',
+    '驳回': 'Reject',
+    '通过审批': 'Approve',
+    '添加备注': 'Add note',
+    '关闭工单': 'Close ticket',
+    '重新打开': 'Reopen',
+    '耗时': 'Duration',
+    '日志原文': 'Message',
+    '调用链': 'Trace',
+    '复制日志': 'Copy log',
+    '事件 ID': 'Event ID',
+    '环境': 'Environment',
+    '区域': 'Region',
+    '事件详情': 'Event details',
+    '查看资源': 'View resource',
+    '处理记录': 'Activity',
+    '操作记录': 'Activity',
+    '返回列表': 'Back to list',
+    '资源列表': 'Resource list',
+    '搜索服务、消息或追踪 ID': 'Service, message or trace ID',
+    '搜索名称、编号或关键词': 'Search by name, ID or keyword',
+    '筛选列表': 'Filter list',
+    '详情': 'Details',
+    '没有匹配的记录': 'No matching records',
+    '暂无详情': 'No details available',
+    '请填写必填项': 'Fill in the required fields',
+    '名称已存在': 'This name is already in use',
+    '卷名称': 'Volume name',
+    '容量 (TB)': 'Capacity (TB)',
+    '创建': 'Create',
+    '已创建存储卷': 'Volume created',
+    '作业名称': 'Job name',
+    '资源数量': 'Units',
+    '加入队列': 'Enqueue',
+    '已加入队列': 'Job queued',
+    '工单标题': 'Subject',
+    '提交申请': 'Submit request',
+    '申请配额': 'Request quota',
+    '当前容量': 'Current capacity',
+    '增加容量 (TB)': 'Additional storage (TB)',
+    '确认扩容': 'Confirm expansion',
+    '扩容完成': 'Volume expanded',
+    '快照名称': 'Snapshot name',
+    '保留时间': 'Retention',
+    '已创建快照': 'Snapshot created',
+    '健康检查完成': 'Health check complete',
+    '镜像扫描完成': 'Image scan complete',
+    '模拟执行通过': 'Dry run passed',
+    '已添加备注': 'Note added',
+    '已重新打开': 'Reopened',
+    '驳回原因': 'Reason for rejection',
+    '审批意见': 'Review comment',
+    '处理说明': 'Notes',
+    '同意': 'Approved',
+    '周航': 'Zhou Hang',
+    '许宁': 'Xu Ning',
+    '陈默': 'Chen Mo',
+    '李桐': 'Li Tong',
+    '陆明': 'Lu Ming',
+    '更新生产网关限流策略': 'Update production gateway rate limits',
+    '苏州-B 机柜散热风扇巡检': 'Inspect Suzhou-B rack cooling fans',
+    '为推理服务挂载共享卷': 'Mount a shared volume for inference',
+    '调整日志归档周期': 'Adjust log retention',
+    '变更窗口 CHG-261222 证书续签': 'Renew certificate during CHG-261222',
+    '训练任务预计持续 7 天，申请将 GPU 配额从 64 卡提升至 80 卡。': 'Training will run for 7 days. Please raise the GPU quota from 64 to 80 cards.',
+    '晚高峰前将流量分配到备用网关，观察 P99 延迟。': 'Route traffic to the standby gateway before peak hours and monitor P99 latency.',
+    'B04 机柜温度偏高，请安排现场巡检。': 'Rack B04 is running hot. Schedule an on-site inspection.',
+    '需要共享只读模型目录。': 'A shared, read-only model directory is required.',
+    '保留最近 14 天的热数据。': 'Retain the last 14 days of hot data.',
+    '生产证书续签已完成。': 'Production certificate renewed.',
+
+    /* PanCloud Studio */
+    '顶栏高度': 'Toolbar height',
+    '工具带宽度': 'Tool stripe width',
+    '控件高度': 'Control height',
+    '状态栏高度': 'Status bar height',
+
+    /* PanCloud Studio */
+    '搜索命令': 'Search commands',
+    '选择全部实例': 'Select all instances',
+    '更多操作': 'More actions',
+
+    /* PanCloud Studio */
+    '搜索实例、告警或操作…': 'Search instances, alerts or actions…',
+
+    /* PanCloud Studio */
+    '选择模型': 'Select model',
+    '深度思考': 'Thinking',
+    '✦ 深度思考': '✦ Thinking',
+    '选择命令': 'Choose command',
+    '输入任务': 'Describe a task',
+    '输入任务，按 / 选择命令，按 @ 引用文件…': 'Describe a task, use / for commands or @ for files…',
+    '允许执行': 'Allow',
+
+    /* PanCloud Studio */
+    '项目导航': 'Project navigation',
+    '项目': 'Project',
+    '工具栏': 'Toolbar',
+    '展开全部分组': 'Expand all groups',
+    '调节项目栏宽度': 'Resize project panel',
+    '展开工作区': 'Expand editor',
+    '显示项目导航': 'Show project panel',
+    '切换项目导航': 'Toggle project panel',
+    '外观与主题': 'Appearance',
+    '变更审阅': 'Review changes',
+    '管理云资源、监控集群负载和告警': 'Manage cloud resources, cluster load and alerts',
+    '与 AI 协作编程、审阅变更和管理工具': 'Code with AI, review changes and manage tools',
+    '调整主题、壁纸和工作台布局': 'Customize themes, wallpapers and layout',
+    '切换设备尺寸，并排对比移动端界面': 'Compare apps across mobile screen sizes',
+
+    /* PanCloud Studio */
+    '单屏预览': 'One device',
+    '三屏对比': 'Compare',
+    '预览应用': 'Preview app',
+    '设置': 'Settings',
+    '屏幕宽度': 'Screen width',
+    '128 个节点 · 6 条告警': '128 nodes · 6 alerts',
+    'Sonnet 4.6 · 3 处变更待审': 'Sonnet 4.6 · 3 changes to review',
+    '8 款主题 · 16 张壁纸 · 3 种语言': '8 themes · 16 wallpapers · 3 languages',
+    '外观场景': 'Appearance',
+    '恢复默认外观': 'Restore defaults',
+    '浮空群岛': 'Floating islands',
+    '暖纸竹林': 'Bamboo paper',
+    '圣诞雪夜': 'Snowy Christmas',
+    '切换场景会同步更改各工作台的主题、壁纸和节日特效。': 'Scenes change the theme, wallpaper and seasonal effects across all apps.',
+    '视图模式': 'Preview mode',
+
+    /* PanCloud Studio */
+    '原型工作台 · PanCloud Studio': 'Prototype workspace · PanCloud Studio',
+    '设计规范 · PanCloud Studio': 'Design system · PanCloud Studio',
+    '磐云控制台 · PanCloud Studio': 'Console · PanCloud Studio',
+    '偏好设置 · PanCloud Studio': 'Preferences · PanCloud Studio',
+    '移动体验台 · PanCloud Studio': 'Mobile preview · PanCloud Studio',
+    '返回原型工作台': 'Back to workspace',
+    '主导航': 'Main navigation',
+    '设计规范': 'Design system',
+    '键盘快捷键': 'Keyboard shortcuts',
+    '切换到深色模式': 'Switch to dark mode',
+    '切换到浅色模式': 'Switch to light mode',
+    '切换界面语言': 'Change language',
+    '原型工作台': 'Prototypes',
+    '搜索原型': 'Search prototypes',
+    '搜索原型…': 'Search prototypes…',
+    '显示方式': 'View options',
+    '网格视图': 'Grid view',
+    '列表视图': 'List view',
+    '管理云资源与实例，实时监控集群负载和告警。': 'Manage instances, track cluster load and respond to alerts.',
+    '进入控制台': 'Open console',
+    '与 AI 协作编程，审阅代码变更并管理工具权限。': 'Code with AI, review changes and manage tool permissions.',
+    '打开工作台': 'Open agent',
+    '调整主题、壁纸和界面密度，实时预览各端外观。': 'Preview themes, wallpapers and spacing across apps.',
+    '打开设置': 'Open settings',
+    '移动体验台': 'Mobile preview',
+    '切换手机尺寸，并排对比三个应用的移动端体验。': 'Switch screen sizes and compare three apps side by side.',
+    '预览移动端': 'Preview mobile',
+    '搜索结果': 'Results',
+    '没有匹配的原型': 'No matching prototypes',
+    '复制 CSS 变量': 'Copy CSS variables',
+    '界面色板': 'Color palette',
+    '点击色块复制色值': 'Select a color to copy its value',
+    '文字层级': 'Type scale',
+    '排版设置': 'Typography',
+    '页面标题': 'Page title',
+    '模块标题': 'Section title',
+    '分组标题': 'Group title',
+    '正文与操作': 'Body and actions',
+    '辅助信息': 'Caption',
+    '间距与圆角': 'Spacing and radii',
+    '基础单位 4 px': '4 px base unit',
+    '通用控件': 'Components',
+    '更改同步至各工作台': 'Changes sync across apps',
+    '减少动态效果': 'Reduce motion',
+    '操作按钮': 'Actions',
+    '快速切换主题': 'Quick theme switcher',
+    '界面主题': 'Theme',
+    '自定义外观': 'Customize appearance',
+    '打开对应原型': 'Open a prototype',
+    '打开首个搜索结果': 'Open first result',
+    '查看快捷键': 'Show shortcuts',
+    '退出搜索或关闭弹窗': 'Exit search or close dialog',
+    '选择并复制': 'Select and copy',
+    '主色': 'Primary',
+    '主要文字': 'Text',
+    '次要文字': 'Secondary',
+    '页面底色': 'Canvas',
+    '面板底色': 'Surface',
+    '成功': 'Success',
+    '警告': 'Warning',
+    '危险': 'Danger',
+    '已复制到剪贴板': 'Copied to clipboard',
+    '云雾白 · 晴空蓝': 'Cloud white · Sky blue',
+    '深空灰 · 钴蓝': 'Space gray · Cobalt',
+
     /* Shared Suite & Themes */
     '磐云 PANCLOUD Desktop Console · IDEA Workbench': 'PANCLOUD Desktop Console · IDEA Workbench',
     '磐云 Studio · 桌面偏好设置中心': 'PANCLOUD Studio · Desktop Preferences',
@@ -83,7 +633,7 @@
     '切换云工作空间与区域': 'Switch Cloud Workspace & Region',
     '切换运行环境分支': 'Switch Environment Branch',
     '控制面连接与探针状态': 'Control Plane Health & Probes',
-    '立即执行遥测同步 (Run Telemetry Sync)': 'Run Telemetry Sync Now',
+    '同步遥测数据': 'Sync telemetry',
     '值班管理员菜单': 'On-Call Admin Menu',
     '收起资源树': 'Toggle Explorer Tree',
     '切换底部终端': 'Toggle Bottom Terminal',
@@ -642,7 +1192,7 @@
     '根因已定位为 GN8 训练池高峰过热降频，建议在独立 Claude Code 工作台合并 rebalancer.ts 的 180s 防抖补丁，或直接点击右侧「智能调度」执行热迁移。': 'Root cause: GN8 thermal throttling at peak. Merge the 180s cooldown patch in Claude Code or click Smart Scheduler to live-migrate.',
 
     /* Claude Code Agent Workbench */
-    '搜索会话、文件或 /命令…': 'Search /commands…',
+    '搜索会话、文件或 /命令…': 'Search chats, files or commands…',
     '当前隔离 Git Worktree': 'Isolated Git Worktree',
     '返回磐云桌面端控制台': 'Back to PanCloud Console',
     '收起左侧栏': 'Toggle Left Sidebar',
@@ -811,7 +1361,7 @@
     '搜索设置项': 'Search settings',
     '搜索设置：主题、密度、字号、MCP、快捷键…': 'Search theme, language, MCP…',
     '清除搜索': 'Clear search',
-    '返回磐云云控制台并应用当前设置': 'Return to PanCloud Console with settings applied',
+    '返回磐云控制台并应用当前设置': 'Return to PanCloud Console with settings applied',
     '打开 Claude Code Agent 工作台': 'Open Claude Code Agent Workbench',
     '折叠/展开左侧设置树': 'Toggle Left Settings Tree',
     '折叠/展开实时预览窗格': 'Toggle Live Preview Island',
@@ -863,7 +1413,7 @@
     '标准 10px': 'Standard 10px',
     '柔润 14px': 'Soft 14px',
     '基准界面字号': 'Base Font Size',
-    '全局缩放正文与表格字号（11.5px – 14.0px），等宽数字保持对齐。': 'Scale UI & table text globally (11.5px – 14.0px) with tabular numeral alignment.',
+    '全局缩放正文与表格字号（11.5px – 16.0px），等宽数字保持对齐。': 'Scale UI & table text globally (11.5px – 16.0px) with tabular numeral alignment.',
     '减小字号': 'Decrease font size',
     '增大字号': 'Increase font size',
     '代码与遥测等宽字体': 'Monospace Font',
@@ -945,6 +1495,7 @@
     '快速跳转工作台': 'Jump to App',
     '新建': 'New',
     '搜索设置…': 'Search settings…',
+    '搜索…': 'Search…',
     '控制顶栏、导航树与主浮岛容器的磨砂透光率（0%–100%）。': 'Controls translucency of titlebar, sidebar, and floating islands (0%–100%).',
     '所有组件 UI 不透明度': 'Component UI Opacity',
     '卡片 / 按钮 / 输入框': 'Cards / Buttons / Inputs',
@@ -985,7 +1536,7 @@
     '预设密度方案': 'Density Blueprints',
     '点击切换行高与卡片呼吸感': 'Click to adjust row height & spacing',
     '紧凑巡检': 'Compact Ops',
-    '同屏多展示 25% 实例与监控日志行': 'Fits +25% more nodes & log rows on screen',
+    '缩小间距，同屏查看更多实例和日志': 'Tighter spacing shows more instances and log entries',
     'IDEA 标准': 'IDEA Standard',
     'JetBrains New UI 黄金信息密度平衡': 'Balanced JetBrains New UI information density',
     '舒展阅读': 'Spacious Read',
@@ -1375,6 +1926,559 @@
      Japanese (ja-JP) Complete Exact Dictionary & Patterns (Appended Below)
      ------------------------------------------------------------------------ */
   var EXACT_JA = {
+    '实例对比': 'インスタンス比較',
+    '告警回放': 'アラート再生',
+    '回放': '再生',
+    '核心温度': 'コア温度',
+    '训练池负载稳定': '学習プールの負荷が安定',
+    '训练批次开始': '学習バッチ開始',
+    '温度越过阈值': '温度がしきい値を超過',
+    '触发功率保护': '電力制限が作動',
+    '存储使用率': 'ストレージ使用率',
+    '增量快照开始': '増分スナップショット開始',
+    '写入速率上升': '書き込み速度が上昇',
+    '快照合并': 'スナップショットを統合',
+    '上游 P99': '上流 P99',
+    '请求延迟稳定': 'リクエスト遅延が安定',
+    '连接池使用率上升': '接続プール使用率が上昇',
+    '延迟越过阈值': '遅延がしきい値を超過',
+    '平均 CPU': '平均 CPU',
+    '请求量稳定': 'リクエスト数が安定',
+    '流量高峰开始': 'トラフィックのピーク開始',
+    'CPU 越过阈值': 'CPU がしきい値を超過',
+    '证书剩余天数': '証明書の残り日数',
+    '证书有效': '証明書は有効',
+    '进入续签窗口': '更新期間に移行',
+    '剩余 15 天': '残り 15 日',
+    '内存碎片率': 'メモリ断片化率',
+    '内存分配稳定': 'メモリ割り当てが安定',
+    '批量键过期': 'キーが一括失効',
+    '内存碎片增加': 'メモリ断片化が進行',
+    '选择采样时刻': 'サンプル時刻を選択',
+    '已选实例': '選択済み',
+    '筛选外': 'フィルター対象外',
+    '清空选择': '選択を解除',
+    '确认切换': '変更を確認',
+    '维护状态已更新': 'メンテナンス状態を更新しました',
+    '选择对比实例': '比較するインスタンスを選択',
+    '没有匹配的实例': '一致するインスタンスはありません',
+    '开始对比': '比較を開始',
+    '移除标记': 'マーカーを削除',
+    '处置归档': '解決して保管',
+    '选择告警': 'アラートを選択',
+    '已归档': 'アーカイブ済み',
+    '阈值': 'しきい値',
+    '最低值': '最小値',
+    '播放': '再生',
+    '暂停': '一時停止',
+    '上一个事件': '前のイベント',
+    '下一个事件': '次のイベント',
+    '模拟采样': '模擬データ',
+    '标记': 'マーク',
+    '关键事件': '主なイベント',
+    'T 为触发时刻': 'T は発生時刻',
+    '排查线索': '調査の手がかり',
+    '对比同池实例': '同じプール内で比較',
+    '排查标记': '調査マーカー',
+    '复制摘要': '概要をコピー',
+    '记录这个时刻的发现…': 'この時刻の気づきを記録…',
+    '标记内容': 'マーカーの内容',
+    '添加标记': 'マーカーを追加',
+    '查看工单': 'チケットを表示',
+    '运行时长': '稼働時間',
+    '选择实例': 'インスタンス選択',
+    '指标差值': '指標の差',
+    'pp 表示百分点': 'pp はパーセントポイント',
+    '基准': '基準',
+    '仅看差异': '差分のみ',
+    '采样时刻': 'サンプル時刻',
+    '设为基准': '基準に設定',
+    '勾选 2 至 4 台实例，对比负载、延迟与费用': '2～4 台を選択し、負荷、遅延、料金を比較します。',
+    '回看触发前的指标变化，记录排查过程': 'アラート発生前の指標を確認し、調査内容を記録します。',
+    '暂无归档告警': 'アーカイブされたアラートはありません',
+    /* PanCloud Studio */
+    '选择主题后，控制台和 Agent 会同步更新。': '選んだテーマをコンソールと Agent に反映します。',
+    '界面偏好': 'インターフェース',
+    '所有工作台共用同一种语言。': 'すべてのワークベンチで同じ言語を使用します。',
+    '调整工具栏、表格行高和面板间距。': 'ツールバー、行の高さ、パネルの間隔を調整します。',
+    '控件圆角': '角の丸み',
+    '设置面板、按钮和标签的圆角大小。': 'パネル、ボタン、タブの角の丸みを設定します。',
+    '界面字号': 'フォントサイズ',
+    '调整正文和表格文字的大小。': '本文と表の文字サイズを調整します。',
+    '等宽字体': '等幅フォント',
+    '用于代码、命令和监控数据。': 'コード、コマンド、メトリクスに適用します。',
+    '面板阴影': 'パネルの影',
+    '为工作区面板添加轻微阴影。': 'パネルに薄い影を付けます。',
+    '关闭面板和弹窗的过渡动画。': 'パネルとダイアログの切替アニメーションを無効にします。',
+    '上下文窗口': 'コンテキスト',
+    '提交前检查': 'コミット前のチェック',
+    '安全审查摘要': 'セキュリティレビュー',
+
+    /* PanCloud Studio */
+    '查看集群负载，管理实例和告警': 'クラスターの負荷、インスタンス、アラートを管理',
+    '编写代码、审阅变更并运行测试': 'コーディング、変更のレビュー、テスト',
+    '主题、壁纸和编辑器布局': 'テーマ、壁紙、エディターの配置',
+    '切换屏幕尺寸，对比移动端界面': '画面サイズを変えてモバイル表示を比較',
+    '常用页面': 'お気に入り',
+    '选择常用页面': 'お気に入りを選択',
+    '保存': '保存',
+
+    /* PanCloud Studio */
+    '搜索…': '検索…',
+
+    /* PanCloud Studio */
+    '苏州 1': '蘇州 1',
+    '北京 2': '北京 2',
+    '深圳 1': '深圳 1',
+
+    /* PanCloud Studio */
+    '账号与团队': 'アカウントとチーム',
+    '账号菜单': 'アカウントメニュー',
+    '用户管理': 'ユーザー管理',
+    '角色与权限': 'ロールと権限',
+    '账号安全': 'セキュリティ',
+    '个人中心': 'マイページ',
+    '用户': 'ユーザー',
+    '部门': '部署',
+    '角色': 'ロール',
+    '二步验证': '2 段階認証',
+    '最近登录': '最終ログイン',
+    '全部用户': 'すべて',
+    '待加入': '招待中',
+    '全部部门': '全部署',
+    '全部角色': '全ロール',
+    '选择本页成员': 'このページをすべて選択',
+    '搜索成员': 'メンバー検索',
+    '搜索姓名、邮箱或用户 ID': '名前・メール・ユーザー ID で検索',
+    '重置筛选': '条件をクリア',
+    '没有匹配的成员': '該当するメンバーがいません',
+    '邀请成员': 'メンバー招待',
+    '编辑成员': 'メンバー編集',
+    '成员详情': 'メンバー詳細',
+    '邀请时间': '招待日',
+    '显示名称': '表示名',
+    '工作邮箱': '勤務先メール',
+    '所属部门': '部署',
+    '姓名或昵称': '名前またはニックネーム',
+    '职位': '役職',
+    '选填': '任意',
+    '当前角色': '現在のロール',
+    '加入时间': '参加日',
+    '用户 ID': 'ユーザー ID',
+    '在线': 'オンライン',
+    '我': '自分',
+    '昨天': '昨日',
+    '已开启': '有効',
+    '未开启': '無効',
+    '取消选择': '選択を解除',
+    '已选择': '選択中',
+    '上一页': '前のページ',
+    '下一页': '次のページ',
+    '批量分配角色': '一括割り当て',
+    '目标角色': '割り当て先',
+    '确认分配': '割り当てる',
+    '停用成员': '無効にする',
+    '启用成员': '有効にする',
+    '撤销邀请': '招待を取り消す',
+    '邀请仅供演示，不会发送邮件。': 'デモ用の招待です。メールは送信されません。',
+    '停用后将保留角色和资料，成员无法访问工作台。': 'ワークスペースへのアクセスを停止します。ロールとプロフィールは保持されます。',
+    '恢复该成员的工作台访问权限。': 'ワークスペースへのアクセスを再開します。',
+    '撤销后将从待加入列表移除该成员。': '招待中の一覧からこのメンバーを削除します。',
+    '保存更改': '変更を保存',
+    '创建邀请': '招待を作成',
+    '此邮箱已在成员列表中': 'このメールアドレスは登録済みです',
+    '已创建邀请': '招待を作成しました',
+    '已更新成员': 'メンバーを更新しました',
+    '已更新个人资料': 'プロフィールを更新しました',
+    '已撤销邀请': '招待を取り消しました',
+    '已启用成员': '有効にしました',
+    '已停用成员': '無効にしました',
+    '已分配角色': 'ロールを割り当てました',
+    '角色列表': 'ロール一覧',
+    '查看成员': 'メンバーを見る',
+    '查看详情': '詳細を表示',
+    '已分配成员': '割り当て済み',
+    '系统内置': '組み込み',
+    '权限明细': '権限の詳細',
+    '资源范围': 'リソース',
+    '监控与告警': '監視とアラート',
+    '任务与自动化': 'ジョブと自動化',
+    '成员与权限': 'メンバーと権限',
+    '成本与账单': 'コストと請求',
+    '无权限': 'なし',
+    '只读': '閲覧のみ',
+    '管理': '管理',
+    '平台管理员': '管理者',
+    '运维工程师': '運用担当',
+    '开发者': '開発者',
+    '只读成员': '閲覧者',
+    '成本分析师': 'コスト分析担当',
+    '管理全部资源、团队和工作台配置': 'すべてのリソース、チームとワークスペース設定を管理',
+    '管理云资源、监控告警和运维任务': 'クラウドリソース、アラートと運用タスクを管理',
+    '开发和调试应用，查看运行状态': 'アプリの開発、デバッグと稼働状況の確認',
+    '查看资源状态和监控数据': 'リソースの状態と監視データを閲覧',
+    '分析资源用量与账单，管理预算': 'リソース使用量と請求の分析、予算の管理',
+    '新建角色': '新規ロール',
+    '复制角色': 'ロールを複製',
+    '编辑权限': '権限を編集',
+    '角色名称': 'ロール名',
+    '角色说明': 'ロールの説明',
+    '创建角色': 'ロールを作成',
+    '已更新权限': '権限を更新しました',
+    '已创建角色': 'ロールを作成しました',
+    '个人资料': 'プロフィール',
+    '编辑资料': '編集',
+    '复制用户 ID': 'ユーザー ID をコピー',
+    '复制邮箱': 'メールアドレスをコピー',
+    '查看权限': '権限を表示',
+    '通知偏好': '通知設定',
+    '资源告警': 'リソースアラート',
+    '资源异常与容量预警': 'リソースの異常と容量警告',
+    '工单动态': 'チケットの更新',
+    '审批结果与处理进度': '承認結果と対応状況',
+    '用量周报': '週間レポート',
+    '每周一接收资源用量摘要': '毎週月曜日に使用量の概要を受け取る',
+    '已更新通知偏好': '通知設定を更新しました',
+    '近期动态': '最近の操作',
+    '登录控制台': 'コンソールにログイン',
+    '通过工单审批': 'チケットを承認',
+    '更新个人资料': 'プロフィールを更新',
+    '工作台外观': 'ワークスペースの外観',
+    '头像颜色': 'アイコンの色',
+    '蓝色': 'ブルー',
+    '紫色': 'パープル',
+    '绿色': 'グリーン',
+    '橙色': 'オレンジ',
+    '青色': 'シアン',
+    '玫红': 'ローズ',
+    '安全设置': 'セキュリティ設定',
+    '安全动态': 'セキュリティ履歴',
+    '登录设备': 'ログイン端末',
+    '登录成功': 'ログイン成功',
+    '当前设备': 'この端末',
+    '登录提醒': 'ログイン通知',
+    '新设备登录时发送提醒': '新しい端末からログインした時に通知',
+    '已更新登录提醒': 'ログイン通知を更新しました',
+    '二步验证已开启': '2 段階認証は有効です',
+    '二步验证未开启': '2 段階認証は無効です',
+    '身份验证器已绑定': '認証アプリは連携済みです',
+    '尚未绑定身份验证器': '認証アプリが未連携です',
+    '开启': '有効にする',
+    '关闭二步验证': '2 段階認証をオフ',
+    '开启二步验证': '2 段階認証をオン',
+    '已关闭二步验证': '2 段階認証を無効にしました',
+    '已开启二步验证': '2 段階認証を有効にしました',
+    '仅演示账号安全操作，不影响真实设备或验证方式。': 'デモ用の操作です。実際の端末や認証方法には影響しません。',
+    '退出登录': 'ログアウト',
+    '退出其他设备': '他の端末からログアウト',
+    '仅结束选中设备的模拟会话，当前设备保持登录。': '選択した端末のデモセッションのみ終了します。この端末はログインを維持します。',
+    '确认退出': 'ログアウトする',
+    '已退出设备': 'ログアウトしました',
+    '苏州': '蘇州',
+    '上海': '上海',
+    '今天 09:42': '今日 09:42',
+    '今天 09:12': '今日 09:12',
+    '昨天 18:30': '昨日 18:30',
+    '昨天 16:38': '昨日 16:38',
+    '平台工程组': '基盤開発',
+    '算法训练组': '機械学習',
+    '安全合规组': 'セキュリティ',
+    '产品设计组': '製品設計',
+    '数据平台组': 'データ基盤',
+    '财务运营组': '財務運用',
+    '平台负责人': '基盤責任者',
+    '算法工程师': '機械学習エンジニア',
+    '安全负责人': 'セキュリティ責任者',
+    '交互设计师': 'UI デザイナー',
+    '数据工程师': 'データエンジニア',
+    '系统工程师': 'システムエンジニア',
+    '产品经理': 'プロダクトマネージャー',
+    '审计员': '監査担当',
+    '开发工程师': 'ソフトウェアエンジニア',
+    '苏晴': '蘇 晴',
+    '沈知远': '沈 知遠',
+    '顾予安': '顧 予安',
+    '唐可': '唐 可',
+    '江澄': '江 澄',
+    '黎夏': '黎 夏',
+    '陆遥': '陸 遥',
+    '秦川': '秦 川',
+    '沈嘉': '沈 嘉',
+    '宋雨': '宋 雨',
+
+    /* PanCloud Studio */
+    '已结单': '完了',
+
+    /* PanCloud Studio */
+    '变更文件': '変更ファイル',
+    '提交说明': 'コミットメッセージ',
+    '请先选择文件': 'ファイルを選択してください',
+    '请填写提交说明': 'コミットメッセージを入力してください',
+    '仅模拟提交，不会写入仓库': 'シミュレーションのみ。リポジトリは変更されません。',
+    '提交记录': 'コミット履歴',
+    '已模拟提交': 'コミットをシミュレートしました',
+    '确认提交': 'コミットを確認',
+    '简述本次变更': '変更内容を入力',
+    '暂无待提交的变更': '未コミットの変更はありません',
+    '已接受当前变更': '変更を反映しました',
+    '审阅当前会话的代码变更': 'このセッションの変更を確認',
+    '无破坏性 API 变更，180s 冷却锁与单峰值抖动边界均已覆盖测试。': 'API 互換性、クールダウンと急上昇のテストを確認。',
+
+    /* PanCloud Studio */
+    '存储卷': 'ボリューム',
+    '新建存储卷': 'ボリューム作成',
+    '网关': 'ゲートウェイ',
+    '镜像': 'イメージ',
+    '作业': 'ジョブ',
+    '新建作业': '新規ジョブ',
+    '运维剧本': 'ランブック',
+    '日志': 'ログ',
+    '审计事件': '監査イベント',
+    '工单': 'チケット',
+    '新建工单': '新規チケット',
+    '人工操作': '手動操作',
+    '系统事件': 'システム操作',
+    '低': '低',
+    '待复查': '要確認',
+    '已通过': '承認済み',
+    '已停用': '無効',
+    '已驳回': '却下',
+    '已用容量': '使用容量',
+    '快照数量': 'スナップショット',
+    '请求速率': 'リクエスト数',
+    '健康后端': '正常なバックエンド',
+    '全部作业': '全ジョブ',
+    '全部工单': '全チケット',
+    '日志分布': 'ログ分布',
+    '容量分布': '容量使用率',
+    '存储类型': 'ストレージ種別',
+    '挂载节点': '接続先',
+    '剩余容量': '空き容量',
+    '快照记录': 'スナップショット履歴',
+    '暂无快照': 'スナップショットなし',
+    '扩容': '容量拡張',
+    '创建快照': 'スナップショット作成',
+    '超时': 'タイムアウト',
+    '后端健康检查': 'バックエンドの状態',
+    '执行检查': 'チェック実行',
+    '提交工单': '起票',
+    '镜像大小': 'イメージサイズ',
+    '签名状态': '署名',
+    '镜像拉取地址': 'イメージ URI',
+    '复制地址': 'URI をコピー',
+    '重新扫描': '再スキャン',
+    '作业进度': 'ジョブの進捗',
+    '重试次数': '再試行回数',
+    '作业阶段': 'ジョブの段階',
+    '入队': 'キュー登録',
+    '分配资源': 'リソース割り当て',
+    '执行作业': 'ジョブ実行',
+    '完成': '完了',
+    '复制作业': 'ジョブを複製',
+    '暂停作业': '一時停止',
+    '恢复作业': '再開',
+    '开始执行': '実行開始',
+    '执行步骤': '実行手順',
+    '检查触发条件': '発動条件を確認',
+    '读取资源状态': 'リソースの状態を取得',
+    '执行剧本': 'ランブック実行',
+    '校验结果': '結果を検証',
+    '停用': '無効化',
+    '启用': '有効化',
+    '模拟执行': 'テスト実行',
+    '申请说明': '申請内容',
+    '驳回': '却下',
+    '通过审批': '承認',
+    '添加备注': 'メモを追加',
+    '关闭工单': '完了',
+    '重新打开': '再開',
+    '耗时': '所要時間',
+    '日志原文': 'ログ本文',
+    '调用链': 'トレース',
+    '复制日志': 'ログをコピー',
+    '事件 ID': 'イベント ID',
+    '环境': '環境',
+    '区域': 'リージョン',
+    '事件详情': 'イベント詳細',
+    '查看资源': 'リソースを表示',
+    '处理记录': '処理履歴',
+    '操作记录': '操作履歴',
+    '返回列表': '一覧に戻る',
+    '资源列表': 'リソース一覧',
+    '搜索服务、消息或追踪 ID': 'サービス、メッセージ、トレース ID',
+    '搜索名称、编号或关键词': '名前、ID、キーワードで検索',
+    '筛选列表': '一覧を絞り込む',
+    '详情': '詳細',
+    '没有匹配的记录': '一致するレコードなし',
+    '暂无详情': '詳細なし',
+    '请填写必填项': '必須項目を入力してください',
+    '名称已存在': 'この名前は使用中です',
+    '卷名称': 'ボリューム名',
+    '容量 (TB)': '容量 (TB)',
+    '创建': '作成',
+    '已创建存储卷': 'ボリューム作成済み',
+    '作业名称': 'ジョブ名',
+    '资源数量': 'リソース数',
+    '加入队列': 'キューに追加',
+    '已加入队列': 'キューに追加済み',
+    '工单标题': '件名',
+    '提交申请': '申請',
+    '申请配额': 'クォータ申請',
+    '当前容量': '現在の容量',
+    '增加容量 (TB)': '追加容量 (TB)',
+    '确认扩容': '拡張を確定',
+    '扩容完成': '拡張完了',
+    '快照名称': 'スナップショット名',
+    '保留时间': '保持期間',
+    '已创建快照': 'スナップショット作成済み',
+    '健康检查完成': 'ヘルスチェック完了',
+    '镜像扫描完成': 'スキャン完了',
+    '模拟执行通过': 'テスト実行成功',
+    '已添加备注': 'メモを追加しました',
+    '已重新打开': '再開済み',
+    '驳回原因': '却下理由',
+    '审批意见': '承認コメント',
+    '处理说明': '処理メモ',
+    '同意': '承認します',
+    '周航': '周 航',
+    '许宁': '許 寧',
+    '陈默': '陳 黙',
+    '李桐': '李 桐',
+    '陆明': '陸 明',
+    '更新生产网关限流策略': '本番ゲートウェイのレート制限を更新',
+    '苏州-B 机柜散热风扇巡检': '蘇州 B ラックの冷却ファン点検',
+    '为推理服务挂载共享卷': '推論用の共有ボリュームをマウント',
+    '调整日志归档周期': 'ログ保管期間の調整',
+    '变更窗口 CHG-261222 证书续签': 'CHG-261222 での証明書更新',
+    '训练任务预计持续 7 天，申请将 GPU 配额从 64 卡提升至 80 卡。': '学習期間は 7 日間の予定です。GPU 枠を 64 枚から 80 枚に増やしてください。',
+    '晚高峰前将流量分配到备用网关，观察 P99 延迟。': 'ピーク前に予備ゲートウェイへ分散し、P99 遅延を監視します。',
+    'B04 机柜温度偏高，请安排现场巡检。': 'B04 ラックが高温です。現地点検を手配してください。',
+    '需要共享只读模型目录。': '読み取り専用の共有モデルディレクトリが必要です。',
+    '保留最近 14 天的热数据。': '直近 14 日のホットデータを保持します。',
+    '生产证书续签已完成。': '本番証明書の更新が完了しました。',
+
+    /* PanCloud Studio */
+    '顶栏高度': '上部バーの高さ',
+    '工具带宽度': 'ツールストライプの幅',
+    '控件高度': 'コントロールの高さ',
+    '状态栏高度': 'ステータスバーの高さ',
+
+    /* PanCloud Studio */
+    '搜索命令': 'コマンドを検索',
+    '选择全部实例': 'すべてのインスタンスを選択',
+    '更多操作': 'その他の操作',
+
+    /* PanCloud Studio */
+    '搜索实例、告警或操作…': 'インスタンス、アラート、操作を検索…',
+
+    /* PanCloud Studio */
+    '选择模型': 'モデルを選択',
+    '深度思考': '深い思考',
+    '✦ 深度思考': '✦ 深い思考',
+    '选择命令': 'コマンドを選択',
+    '输入任务': 'タスクを入力',
+    '输入任务，按 / 选择命令，按 @ 引用文件…': 'タスクを入力。/ でコマンド、@ でファイルを選択…',
+    '允许执行': '実行を許可',
+
+    /* PanCloud Studio */
+    '项目导航': 'プロジェクトのナビゲーション',
+    '项目': 'プロジェクト',
+    '工具栏': 'ツールバー',
+    '展开全部分组': 'すべてのグループを展開',
+    '调节项目栏宽度': 'プロジェクトの幅を調整',
+    '展开工作区': 'エディターを最大化',
+    '显示项目导航': 'プロジェクトを表示',
+    '切换项目导航': 'プロジェクトを切り替え',
+    '外观与主题': '外観とテーマ',
+    '变更审阅': '変更のレビュー',
+    '管理云资源、监控集群负载和告警': 'クラウドリソースの管理と負荷・アラートの監視',
+    '与 AI 协作编程、审阅变更和管理工具': 'AI とのコーディング、変更のレビューとツール管理',
+    '调整主题、壁纸和工作台布局': 'テーマ、壁紙、レイアウトの設定',
+    '切换设备尺寸，并排对比移动端界面': '端末サイズを変えてモバイル画面を比較',
+
+    /* PanCloud Studio */
+    '单屏预览': '単一画面',
+    '三屏对比': '3 画面比較',
+    '预览应用': 'プレビューするアプリ',
+    '设置': '設定',
+    '屏幕宽度': '画面の幅',
+    '128 个节点 · 6 条告警': 'ノード 128 台 · アラート 6 件',
+    'Sonnet 4.6 · 3 处变更待审': 'Sonnet 4.6 · レビュー待ち 3 件',
+    '8 款主题 · 16 张壁纸 · 3 种语言': 'テーマ 8 · 壁紙 16 · 言語 3',
+    '外观场景': '外観のプリセット',
+    '恢复默认外观': '標準に戻す',
+    '浮空群岛': '空に浮かぶ島々',
+    '暖纸竹林': '和紙と竹林',
+    '圣诞雪夜': '雪のクリスマス',
+    '切换场景会同步更改各工作台的主题、壁纸和节日特效。': 'テーマ、壁紙、季節の演出がすべての画面に反映されます。',
+    '视图模式': '表示モード',
+
+    /* PanCloud Studio */
+    '原型工作台 · PanCloud Studio': 'プロトタイプ一覧 · PanCloud Studio',
+    '设计规范 · PanCloud Studio': 'デザインシステム · PanCloud Studio',
+    '磐云控制台 · PanCloud Studio': 'コンソール · PanCloud Studio',
+    '偏好设置 · PanCloud Studio': '環境設定 · PanCloud Studio',
+    '移动体验台 · PanCloud Studio': 'モバイルプレビュー · PanCloud Studio',
+    '返回原型工作台': 'ワークスペースに戻る',
+    '主导航': 'メインナビゲーション',
+    '设计规范': 'デザインシステム',
+    '键盘快捷键': 'キーボードショートカット',
+    '切换到深色模式': 'ダークモードに切り替え',
+    '切换到浅色模式': 'ライトモードに切り替え',
+    '切换界面语言': '表示言語を切り替え',
+    '原型工作台': 'プロトタイプ一覧',
+    '搜索原型': 'プロトタイプを検索',
+    '搜索原型…': 'プロトタイプを検索…',
+    '显示方式': '表示形式',
+    '网格视图': 'グリッド表示',
+    '列表视图': 'リスト表示',
+    '管理云资源与实例，实时监控集群负载和告警。': 'インスタンスを管理し、負荷とアラートをリアルタイムで監視。',
+    '进入控制台': 'コンソールを開く',
+    '与 AI 协作编程，审阅代码变更并管理工具权限。': 'AI とコードを書き、変更やツールの権限を確認。',
+    '打开工作台': 'エージェントを開く',
+    '调整主题、壁纸和界面密度，实时预览各端外观。': 'テーマや壁紙、表示密度を調整し、各画面で確認。',
+    '打开设置': '設定を開く',
+    '移动体验台': 'モバイルプレビュー',
+    '切换手机尺寸，并排对比三个应用的移动端体验。': '画面サイズを切り替え、3 つのアプリを並べて比較。',
+    '预览移动端': 'モバイルで確認',
+    '搜索结果': '検索結果',
+    '没有匹配的原型': '一致するプロトタイプがありません',
+    '复制 CSS 变量': 'CSS 変数をコピー',
+    '界面色板': 'カラーパレット',
+    '点击色块复制色值': '色を選択して値をコピー',
+    '文字层级': '文字サイズ',
+    '排版设置': '文字設定',
+    '页面标题': 'ページ見出し',
+    '模块标题': 'セクション見出し',
+    '分组标题': 'グループ見出し',
+    '正文与操作': '本文とボタン',
+    '辅助信息': '補足情報',
+    '间距与圆角': '余白と角丸',
+    '基础单位 4 px': '基本単位 4 px',
+    '通用控件': '共通コンポーネント',
+    '更改同步至各工作台': 'すべての画面に反映',
+    '减少动态效果': '視差効果を減らす',
+    '操作按钮': '操作',
+    '快速切换主题': 'テーマの切り替え',
+    '界面主题': 'テーマ',
+    '自定义外观': '外観をカスタマイズ',
+    '打开对应原型': '各プロトタイプを開く',
+    '打开首个搜索结果': '先頭の検索結果を開く',
+    '查看快捷键': 'ショートカットを表示',
+    '退出搜索或关闭弹窗': '検索の終了・ダイアログを閉じる',
+    '选择并复制': '選択してコピー',
+    '主色': 'メイン',
+    '主要文字': '本文',
+    '次要文字': '補足',
+    '页面底色': '背景',
+    '面板底色': 'パネル',
+    '成功': '成功',
+    '警告': '警告',
+    '危险': '危険',
+    '已复制到剪贴板': 'クリップボードにコピーしました',
+    '云雾白 · 晴空蓝': '雲の白と空の青',
+    '深空灰 · 钴蓝': 'スペースグレーとコバルト',
+
     /* Shared Suite & Themes */
     '磐云 PANCLOUD Desktop Console · IDEA Workbench': 'PANCLOUD デスクトップコンソール · IDEA Workbench',
     '磐云 Studio · 桌面偏好设置中心': 'PANCLOUD Studio · 環境設定センター',
@@ -1439,7 +2543,7 @@
     '切换云工作空间与区域': 'クラウドリージョン切替',
     '切换运行环境分支': '環境ブランチ切替',
     '控制面连接与探针状态': 'コントロールプレーン状態',
-    '立即执行遥测同步 (Run Telemetry Sync)': '今すぐテレメトリ同期',
+    '同步遥测数据': '今すぐテレメトリ同期',
     '值班管理员菜单': 'オンコール管理者メニュー',
     '收起资源树': 'ナビツリー開閉',
     '切换底部终端': '下部ターミナル開閉',
@@ -1993,7 +3097,7 @@
     '已加载桌面工作台配置 · IDEA Islands 布局': 'デスクトップ設定を読込済 · IDEA Islands レイアウト',
 
     /* Claude Code Agent Workbench */
-    '搜索会话、文件或 /命令…': '検索・/コマンド…',
+    '搜索会话、文件或 /命令…': '会話・ファイル・コマンドを検索…',
     '当前隔离 Git Worktree': '分離 Git Worktree',
     '返回磐云桌面端控制台': 'PanCloud コンソールへ戻る',
     '收起左侧栏': '左サイドバー開閉',
@@ -2129,7 +3233,7 @@
     '搜索设置项': '設定を検索',
     '搜索设置：主题、密度、字号、MCP、快捷键…': 'テーマ・言語・密度・MCP を検索…',
     '清除搜索': '検索をクリア',
-    '返回磐云云控制台并应用当前设置': '設定を反映して PanCloud コンソールへ戻る',
+    '返回磐云控制台并应用当前设置': '設定を反映して PanCloud コンソールへ戻る',
     '打开 Claude Code Agent 工作台': 'Claude Code Agent を開く',
     '折叠/展开左侧设置树': '左ナビツリー開閉',
     '折叠/展开实时预览窗格': '右プレビュー開閉',
@@ -2181,7 +3285,7 @@
     '标准 10px': '標準 10px',
     '柔润 14px': 'ソフト 14px',
     '基准界面字号': '基本フォントサイズ',
-    '全局缩放正文与表格字号（11.5px – 14.0px），等宽数字保持对齐。': '本文とテーブル文字を 11.5px–14.0px で一括調整（等幅数字の桁揃え維持）。',
+    '全局缩放正文与表格字号（11.5px – 16.0px），等宽数字保持对齐。': '本文とテーブル文字を 11.5px–16.0px で一括調整（等幅数字の桁揃え維持）。',
     '减小字号': '文字縮小',
     '增大字号': '文字拡大',
     '代码与遥测等宽字体': '等幅コードフォント',
@@ -2302,7 +3406,7 @@
     '预设密度方案': '密度プリセット',
     '点击切换行高与卡片呼吸感': '行高と余白リズムを切替',
     '紧凑巡检': '高密度監視',
-    '同屏多展示 25% 实例与监控日志行': '1画面のノード・ログ表示量を +25% 拡大',
+    '缩小间距，同屏查看更多实例和日志': '間隔を詰めてより多くのインスタンスとログを表示',
     'IDEA 标准': 'IDEA 標準',
     'JetBrains New UI 黄金信息密度平衡': 'JetBrains New UI の黄金バランス',
     '舒展阅读': 'ゆったり閲覧',
@@ -2990,89 +4094,32 @@
   var langBtn = null;
   var langPop = null;
 
-  function injectStyle() {
-    if (document.getElementById('studio-i18n-style')) return;
-    var st = document.createElement('style');
-    st.id = 'studio-i18n-style';
-    st.textContent =
-      /* Locale-aware font refinement & titlebar breathing room for en-US / ja-JP */
-      ':root[data-lang="ja-JP"]{--font-ui:"Inter","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;}' +
-      'html[data-lang="en-US"] .search-everywhere{width:244px;}' +
-      'html[data-lang="en-US"] .cmd-bar{width:170px;}' +
-      'html[data-lang="en-US"] .search-box{width:296px;}' +
-      'html[data-lang="ja-JP"] .search-everywhere{width:264px;}' +
-      'html[data-lang="ja-JP"] .cmd-bar{width:162px;}' +
-      'html[data-lang="ja-JP"] .search-box{width:316px;}' +
-      'html[data-lang="en-US"] .agent-app .titlebar,html[data-lang="ja-JP"] .agent-app .titlebar{gap:6px;padding:0 8px;}' +
-      'html[data-lang="en-US"] .agent-app .tb-right,html[data-lang="ja-JP"] .agent-app .tb-right{gap:5px;}' +
-      'html[data-lang="en-US"] .agent-app .branch-pill .wt-tag,html[data-lang="ja-JP"] .agent-app .branch-pill .wt-tag{display:none;}' +
-      'html[data-lang="en-US"] .sync-chip,html[data-lang="ja-JP"] .sync-chip{font-size:10px;padding:0 7px;}' +
-      'html[data-lang="en-US"] .kpi-sub,html[data-lang="ja-JP"] .kpi-sub{font-size:10px;gap:5px;}' +
-      'html[data-lang="en-US"] .status-badge,html[data-lang="ja-JP"] .status-badge{padding:1px 6px;white-space:nowrap;}' +
-
-      /* Unified Desktop Titlebar Language Pill */
-      '.lang-pill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 7px;border-radius:var(--r-sm,6px);' +
-      'background:var(--bg-well);border:1px solid var(--border-subtle);color:var(--ink-2);font-size:11px;font-weight:500;' +
-      'white-space:nowrap;cursor:pointer;transition:border-color .12s,background .12s,color .12s;}' +
-      '.lang-pill:hover,.lang-pill[aria-expanded="true"]{border-color:var(--border-strong);background:var(--bg-elev);color:var(--ink-1);}' +
-      '.lang-pill svg.lg-ico{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--primary-hi,var(--accent-hi));flex:none;}' +
-      '.lang-pill svg.lg-chev{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--ink-4);flex:none;transition:transform .14s;}' +
-      '.lang-pill[aria-expanded="true"] svg.lg-chev{transform:rotate(180deg);color:var(--primary-hi,var(--accent-hi));}' +
-
-      /* Desktop Popover for Language Switcher */
-      '.lang-pop{position:fixed;z-index:125;min-width:236px;padding:5px;border-radius:var(--r-md,8px);' +
-      'background:var(--bg-island);border:1px solid var(--border-strong);box-shadow:var(--shadow-popover);display:none;}' +
-      '.lang-pop.open{display:block;animation:lp-in .11s ease;}' +
-      '@keyframes lp-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}' +
-      '.lp-head{padding:4px 8px 5px;border-bottom:1px solid var(--border-subtle);margin-bottom:4px;font-family:var(--font-mono);font-size:9.5px;color:var(--ink-4);display:flex;justify-content:space-between;letter-spacing:.03em;}' +
-      '.lp-opt{width:100%;display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:var(--r-sm,6px);text-align:left;color:var(--ink-2);cursor:pointer;border:0;background:none;font:inherit;transition:background .1s,color .1s;}' +
-      '.lp-opt:hover{background:var(--bg-elev);color:var(--ink-1);}' +
-      '.lp-opt.active{background:var(--primary-soft,var(--accent-soft));color:var(--ink-1);}' +
-      '.lp-badge{min-width:26px;height:21px;padding:0 5px;border-radius:4px;display:grid;place-items:center;background:var(--bg-well);border:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--primary-hi,var(--accent-hi));flex:none;}' +
-      '.lp-copy{flex:1;min-width:0;}' +
-      '.lp-copy strong{display:block;font-size:11.5px;font-weight:600;color:var(--ink-1);line-height:1.25;}' +
-      '.lp-copy span{display:block;font-size:10px;color:var(--ink-4);line-height:1.25;margin-top:1px;}' +
-      '.lp-chk{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--primary-hi,var(--accent-hi));opacity:0;}' +
-      '.lp-opt.active .lp-chk{opacity:1;}' +
-      '.lp-foot{margin-top:4px;padding:5px 8px 2px;border-top:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--ink-4);}' +
-      '@media(max-width:768px){.lang-pill{height:28px;padding:0 6px;gap:3.5px;font-size:10.5px;}.lang-pill svg.lg-chev{display:none;}.lang-pop{max-width:calc(100vw - 16px)!important;}}';
-    document.head.appendChild(st);
-  }
-
-  function closeLangPop() {
-    if (langPop) langPop.classList.remove('open');
-    if (langBtn) langBtn.setAttribute('aria-expanded', 'false');
+  function closeLangPop(restoreFocus) {
+    if (!langPop || !langPop.classList.contains('open')) return;
+    langPop.classList.remove('open');
+    langBtn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) langBtn.focus({ preventScroll: true });
   }
 
   function renderLangPop() {
-    if (!langPop) return;
-    var hdrTitle = currentLocale === 'en-US' ? 'DISPLAY LANGUAGE' : currentLocale === 'ja-JP' ? '表示言語 · LANGUAGE' : '界面语言 · LANGUAGE';
-    var hdrCount = currentLocale === 'en-US' ? '3 Locales' : currentLocale === 'ja-JP' ? '3 言語' : '3 语言';
-    var footSync = currentLocale === 'en-US' ? 'Synced across all 3 pages' : currentLocale === 'ja-JP' ? '3画面リアルタイム同期' : '跨三端实时同步';
-    var isSettings = !!document.getElementById('theme-grid');
-    var footLink = isSettings
-      ? '<span style="font-family:var(--font-mono)">i18n v1.0</span>'
-      : '<a href="../settings/index.html" style="color:var(--primary-hi,var(--accent-hi));font-weight:600;text-decoration:none">' + (currentLocale === 'en-US' ? 'Preferences →' : currentLocale === 'ja-JP' ? '詳細設定 →' : '完整设置 →') + '</a>';
-
-    langPop.innerHTML =
-      '<div class="lp-head"><span>' + hdrTitle + '</span><span>' + hdrCount + '</span></div>' +
-      LOCALES.map(function (l) {
-        return '<button class="lp-opt' + (currentLocale === l.id ? ' active' : '') + '" type="button" data-pick-lang="' + l.id + '">' +
-          '<span class="lp-badge">' + l.badge + '</span>' +
-          '<span class="lp-copy"><strong>' + l.name + '</strong><span>' + l.sub + '</span></span>' +
-          '<span class="lp-chk">✓</span></button>';
-      }).join('') +
-      '<div class="lp-foot"><span>' + footSync + '</span>' + footLink + '</div>';
+    langPop.setAttribute('aria-label', tr(currentLocale, '界面语言'));
+    langPop.innerHTML = LOCALES.map(function (l) {
+      var active = currentLocale === l.id;
+      return '<button class="lp-opt" role="option" type="button" data-pick-lang="' + l.id +
+        '" aria-selected="' + active + '" tabindex="-1" lang="' + l.id + '">' +
+        '<span class="lp-badge" aria-hidden="true">' + l.badge + '</span>' + l.name +
+        '<span class="lp-chk" aria-hidden="true">✓</span></button>';
+    }).join('');
   }
 
   function updateLangPillUI() {
     var meta = LOCALE_MAP[currentLocale] || LOCALES[0];
     if (langBtn) {
-      var lbl = langBtn.querySelector('.lg-lbl');
-      if (lbl) lbl.textContent = meta.short;
-      langBtn.setAttribute('data-tip', currentLocale === 'en-US' ? 'Switch Display Language (3 Locales)' : currentLocale === 'ja-JP' ? '表示言語を切替 (3 言語)' : '切换界面语言 (简体中文 / EN / 日本語)');
+      langBtn.querySelector('.lg-lbl').textContent = meta.short;
+      langBtn.setAttribute('aria-label', tr(currentLocale, '界面语言') + ' · ' + meta.name);
+      langBtn.title = tr(currentLocale, '切换界面语言');
     }
-    if (langPop && langPop.classList.contains('open')) renderLangPop();
+    closeLangPop();
   }
 
   function mountSwitcher() {
@@ -3086,17 +4133,16 @@
     langBtn.type = 'button';
     langBtn.setAttribute('data-no-i18n', 'true');
     langBtn.setAttribute('aria-haspopup', 'listbox');
+    langBtn.setAttribute('aria-controls', 'studio-lang-pop');
     langBtn.setAttribute('aria-expanded', 'false');
     langBtn.innerHTML =
       '<svg class="lg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>' +
       '<span class="lg-lbl">' + (LOCALE_MAP[currentLocale] || LOCALES[0]).short + '</span>' +
       '<svg class="lg-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
 
-    var themeToggle = tbRight.querySelector('#theme-toggle');
-    var firstCross = tbRight.querySelector('.cross-link');
-    if (themeToggle) tbRight.insertBefore(langBtn, themeToggle);
-    else if (firstCross) tbRight.insertBefore(langBtn, firstCross);
-    else tbRight.insertBefore(langBtn, tbRight.firstChild);
+    // Keep keyboard focus order in sync with the visible toolbar, including the phone launcher.
+    var nextControl = tbRight.querySelector('#mobile-search, #theme-toggle, #scheme-toggle, .cross-link');
+    tbRight.insertBefore(langBtn, nextControl);
 
     langPop = document.createElement('div');
     langPop.id = 'studio-lang-pop';
@@ -3106,7 +4152,6 @@
     document.body.appendChild(langPop);
 
     langBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
       var tip = document.getElementById('desk-tip');
       if (tip) tip.classList.remove('visible');
       if (langPop.classList.contains('open')) { closeLangPop(); return; }
@@ -3118,23 +4163,48 @@
       var left = Math.max(10, Math.min(r.right - pw, window.innerWidth - pw - 10));
       langPop.style.left = left + 'px';
       langPop.style.top = (r.bottom + 6) + 'px';
+      langPop.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+    });
+    langBtn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        langBtn.click();
+      }
     });
 
     langPop.addEventListener('click', function (e) {
       var opt = e.target.closest('[data-pick-lang]');
       if (!opt) return;
       var code = opt.getAttribute('data-pick-lang');
-      closeLangPop();
+      closeLangPop(true);
       setLocale(code, true);
     });
 
-    document.addEventListener('click', function (e) {
-      if (langPop && langPop.classList.contains('open') && !langPop.contains(e.target) && e.target !== langBtn && !langBtn.contains(e.target)) {
-        closeLangPop();
+    function dismiss(e) {
+      if (!langPop.contains(e.target) && !langBtn.contains(e.target)) closeLangPop();
+    }
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    window.addEventListener('resize', function () { closeLangPop(); });
+    langPop.addEventListener('keydown', function (e) {
+      var options = Array.from(langPop.children);
+      var index = options.indexOf(document.activeElement);
+      switch (e.key) {
+        case 'Escape':
+        case 'Tab':
+          closeLangPop(true);
+          if (e.key === 'Escape') e.preventDefault();
+          e.stopPropagation();
+          return;
+        case 'ArrowDown': index++; break;
+        case 'ArrowUp': index--; break;
+        case 'Home': index = 0; break;
+        case 'End': index = options.length - 1; break;
+        default: return;
       }
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeLangPop();
+      e.preventDefault();
+      e.stopPropagation();
+      options[(index + options.length) % options.length].focus();
     });
     updateLangPillUI();
   }
@@ -3214,7 +4284,6 @@
   }
 
   function init() {
-    injectStyle();
     mountSwitcher();
     applyDom(document.body);
     startObserver();
@@ -3238,6 +4307,7 @@
     LOCALE_MAP: LOCALE_MAP,
     getLocale: function () { return currentLocale; },
     setLocale: setLocale,
+    setTitle: function (title) { origTitle = title; document.title = tr(currentLocale, title); },
     t: function (s) { return tr(currentLocale, s); },
     tr: tr,
     applyDom: applyDom,

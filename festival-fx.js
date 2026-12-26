@@ -61,7 +61,7 @@
 
   function readConfig() {
     var cfg = {
-      festivalEnabled: true,
+      festivalEnabled: false,
       festivalMode: 'auto',
       festivalIntensity: 'subtle',
       festivalBadge: true,
