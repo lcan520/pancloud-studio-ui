@@ -84,6 +84,7 @@ python3 -m http.server 3000 --bind 127.0.0.1
 - 首页应用插图响应鼠标悬停和键盘聚焦。标签切换、趋势图更新和添加排查标记时有短暂的过渡。系统开启「减少动态效果」或在[偏好设置](./settings/index.html#appearance)中启用「减弱过渡动效」后，界面跳过这些动画，手动播放告警时按采样点逐步显示。直接通过 `file://` 打开时首页使用静态插图。
 - 五套深色主题为 Islands Dark、Claude Obsidian、Tokyo Night、Nord Frost、Catppuccin Mocha。三套浅色主题为 Islands Light、Warm Paper、Everforest Paper。
 - [背景设置](./settings/index.html#background) 提供 [8 张风景壁纸](./wallpapers/)、8 套渐变和本地图片或 MP4 / WebM 视频。可调节透明度、磨砂模糊和遮罩，效果由 [background-fx.js](./background-fx.js) 实现。
+- 在[动态风景壁纸](./settings/index.html#background)中点「全屏预览」，使用左右箭头或方向键切换 8 张插画。预览会临时移除背景模糊和遮罩，保留已选的动效速度。按 `Esc` 或点击关闭恢复原背景，选「应用壁纸」才会保存并同步到工作台。直接点击缩略图也可应用。壁纸由本地 JPG 和运行时动画组成，关闭动态光影或启用减少动效即可查看静态版。
 - [节日主题](./settings/index.html#festival) 默认关闭。画廊中有 [10 幅节日插画](./assets/festivals/)，鼠标悬停或键盘聚焦即可试看，点击后固定使用。放大预览时按左右方向键翻页，按 `Esc` 退出。动效仅在插画内播放，支持静景、微动、灵动三档。节日配色与标题栏徽标可分别关闭。
 
 ### 节日主题的自动切换

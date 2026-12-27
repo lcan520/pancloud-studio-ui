@@ -1714,8 +1714,11 @@
 
     /* Background Engine (background-fx.js) */
     '为浮岛工作台定制背景画布与毛玻璃透明度，内置 16 套壁纸（含 8 套自然与奇幻原画）、本地上传与 URL，跨三端同步。': 'Customize canvas & acrylic glass with 16 built-in wallpapers (8 AI nature & fantasy landscapes), local upload, or URL across all 3 pages.',
-    '自然与奇幻秘境 · AI 原画 8 套': 'Nature & Fantasy Landscapes · 8 AI Originals',
-    '4 套自然风光 · 4 套奇幻自然': '4 Natural Scenery · 4 Fantasy Nature',
+    '动态风景壁纸': 'Live landscapes',
+    '全屏预览': 'Full preview',
+    '上一张': 'Previous wallpaper',
+    '下一张': 'Next wallpaper',
+    '应用壁纸': 'Apply',
     '轻量艺术渐变预设 · 8 套': 'Lightweight Art & Gradient Presets · 8',
     '雪山镜湖': 'Alpine Mirror',
     '晨霞雪峰 · 冰川倒影': 'Sunrise Peaks · Glacial Lake',
@@ -3572,8 +3575,11 @@
 
     /* Background Engine (background-fx.js) */
     '为浮岛工作台定制背景画布与毛玻璃透明度，内置 16 套壁纸（含 8 套自然与奇幻原画）、本地上传与 URL，跨三端同步。': '16種の内蔵壁紙（自然・幻想原画 8 種含む）・ローカル画像・URL とすりガラス不透明度をカスタマイズ（3画面同期）。',
-    '自然与奇幻秘境 · AI 原画 8 套': '自然・幻想の秘境 · AI 原画 8 種',
-    '4 套自然风光 · 4 套奇幻自然': '自然風景 4 種 · 幻想自然 4 種',
+    '动态风景壁纸': '動く風景壁紙',
+    '全屏预览': '全画面プレビュー',
+    '上一张': '前の壁紙',
+    '下一张': '次の壁紙',
+    '应用壁纸': '適用',
     '轻量艺术渐变预设 · 8 套': '軽量アート・グラデーション · 8 種',
     '雪山镜湖': '雪山鏡湖',
     '晨霞雪峰 · 冰川倒影': '朝焼けの雪峰 · 氷河湖の映影',

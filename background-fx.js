@@ -27,43 +27,43 @@
     /* Curated AI-Generated Natural Landscapes (4) */
     {
       id: 'alpine-mirror', group: 'nature', name: '雪山镜湖', sub: '晨霞雪峰 · 冰川倒影', tag: '自然',
-      img: '../wallpapers/alpine-mirror.jpg',
+      img: '../wallpapers/alpine-mirror.jpg', focus: [39, 16],
       thumb: "url('../wallpapers/alpine-mirror.jpg') center/cover no-repeat"
     },
     {
       id: 'aurora-fjord', group: 'nature', name: '极光峡湾', sub: '北欧极夜 · 翡绿极光', tag: '自然',
-      img: '../wallpapers/aurora-fjord.jpg',
+      img: '../wallpapers/aurora-fjord.jpg', focus: [50, 52],
       thumb: "url('../wallpapers/aurora-fjord.jpg') center/cover no-repeat"
     },
     {
       id: 'misty-bamboo', group: 'nature', name: '烟雨竹林', sub: '苍翠竹海 · 远山云雾', tag: '自然',
-      img: '../wallpapers/misty-bamboo.jpg',
+      img: '../wallpapers/misty-bamboo.jpg', focus: [10, 45],
       thumb: "url('../wallpapers/misty-bamboo.jpg') center/cover no-repeat"
     },
     {
       id: 'autumn-valley', group: 'nature', name: '金秋秘谷', sub: '暖金枫林 · 幽蓝溪谷', tag: '自然',
-      img: '../wallpapers/autumn-valley.jpg',
+      img: '../wallpapers/autumn-valley.jpg', focus: [50, 50],
       thumb: "url('../wallpapers/autumn-valley.jpg') center/cover no-repeat"
     },
     /* Curated AI-Generated Fantasy-Natural Landscapes (4) */
     {
       id: 'floating-isles', group: 'fantasy', name: '云端浮岛', sub: '悬浮绿洲 · 云海飞瀑', tag: '奇幻',
-      img: '../wallpapers/floating-isles.jpg',
+      img: '../wallpapers/floating-isles.jpg', focus: [64, 40],
       thumb: "url('../wallpapers/floating-isles.jpg') center/cover no-repeat"
     },
     {
       id: 'biolum-forest', group: 'fantasy', name: '荧光秘林', sub: '夜光蕨影 · 萤火星溪', tag: '奇幻',
-      img: '../wallpapers/biolum-forest.jpg',
+      img: '../wallpapers/biolum-forest.jpg', focus: [77, 67],
       thumb: "url('../wallpapers/biolum-forest.jpg') center/cover no-repeat"
     },
     {
       id: 'starlight-tide', group: 'fantasy', name: '星海镜滩', sub: '银河倒影 · 蓝眼泪汐', tag: '奇幻',
-      img: '../wallpapers/starlight-tide.jpg',
+      img: '../wallpapers/starlight-tide.jpg', focus: [48, 59],
       thumb: "url('../wallpapers/starlight-tide.jpg') center/cover no-repeat"
     },
     {
       id: 'crystal-glacier', group: 'fantasy', name: '晶辉冰谷', sub: '蓝晶冰塔 · 极光薄暮', tag: '奇幻',
-      img: '../wallpapers/crystal-glacier.jpg',
+      img: '../wallpapers/crystal-glacier.jpg', focus: [29, 52],
       thumb: "url('../wallpapers/crystal-glacier.jpg') center/cover no-repeat"
     },
     /* Lightweight Offline Artistic & Gradient Presets (8) */
@@ -117,6 +117,7 @@
     }
   ];
 
+  var previewId = null;
   var PRESET_MAP = {};
   PRESETS.forEach(function (p) { PRESET_MAP[p.id] = p; });
 
@@ -442,11 +443,11 @@
   var liveRaf = 0;
   var liveCanvas = null, liveCtx = null;
   var liveW = 0, liveH = 0, liveDpr = 1;
-  var livePreset = '', liveSpeed = 'normal';
+  var livePreset = '', liveSpeed = 'normal', liveFit = '';
   var liveItems = [], liveMeteors = [];
   var ptrTargetX = 0, ptrTargetY = 0, ptrCurX = 0, ptrCurY = 0;
   var ptrWired = false;
-  var wpElRef = null;
+  var wpElRef = null, lastFrame = 0;
 
   function isReducedMotion() {
     return document.documentElement.getAttribute('data-motion') === 'reduced' ||
@@ -468,26 +469,51 @@
 
   function resizeLiveCanvas() {
     if (!liveCanvas || !liveCtx) return;
-    liveDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    if (liveW === window.innerWidth && liveH === window.innerHeight && dpr === liveDpr) return;
+    liveDpr = dpr;
     liveW = window.innerWidth; liveH = window.innerHeight;
     liveCanvas.width = Math.round(liveW * liveDpr);
     liveCanvas.height = Math.round(liveH * liveDpr);
     liveCtx.setTransform(liveDpr, 0, 0, liveDpr, 0, 0);
+    if (livePreset) seedLiveScene(livePreset, liveSpeed);
   }
 
   function speedMul(sp) { return sp === 'gentle' ? 0.55 : (sp === 'cinematic' ? 1.45 : 1.0); }
 
+  // Place sky and water effects in the visible crop of the 1672 × 941 originals.
+  // Include the wallpaper layer's overscan, which protects the edges during parallax.
+  function seedReflections(scene, density) {
+    var fjord = scene.id === 'aurora-fjord';
+    var tide = scene.id === 'starlight-tide';
+    var layerW = wpElRef.offsetWidth, layerH = wpElRef.offsetHeight;
+    var cover = wpElRef.style.backgroundSize === 'cover';
+    var h = cover ? Math.max(layerH, layerW * 941 / 1672) : liveH;
+    var top = cover ? (liveH - layerH) / 2 + (layerH - h) * scene.focus[1] / 100 : 0;
+    // Leave the upper edge of the fjord's snow peaks and the coastal arch clear.
+    var sky = top + h * (fjord ? 0.20 : 0.30);
+    var water = top + h * (fjord ? 0.74 : 0.64);
+    if ((tide || fjord) && sky > 0) {
+      for (var i = 0; i < Math.round(28 * density); i++) {
+        liveItems.push({ kind: 'star', x: rand(0, liveW), y: rand(0, sky), r: rand(0.5, 1.3),
+          ph: rand(0, 6.28), sp: rand(1.1, 2.8) });
+      }
+    }
+    var bottom = tide ? liveH * 0.96 : liveH * 0.92;
+    if (water >= bottom) return;
+    for (var j = 0; j < Math.round(18 * density); j++) {
+      liveItems.push({ kind: tide ? 'tide' : 'ripple', x: rand(liveW * 0.15, liveW * 0.95),
+        y: rand(water, bottom), w: rand(26, 100), ph: rand(0, 6.28), sp: rand(0.8, 1.7), ci: j % 2 });
+    }
+  }
+
   function seedLiveScene(preset, speed) {
     liveItems = []; liveMeteors = [];
     var m = speed === 'gentle' ? 0.65 : (speed === 'cinematic' ? 1.35 : 1.0);
+    if (liveW < 600) m *= 0.55;
     var n = Math.round(36 * m);
-    if (preset === 'aurora-fjord') {
-      for (var i = 0; i < Math.round(44 * m); i++) {
-        liveItems.push({ kind: 'star', x: rand(0, liveW), y: rand(0, liveH * 0.56), r: rand(0.7, 1.8), ph: rand(0, 6.28), sp: rand(1.1, 2.8) });
-      }
-      for (var r = 0; r < Math.round(14 * m); r++) {
-        liveItems.push({ kind: 'ripple', x: rand(0, liveW), y: rand(liveH * 0.64, liveH * 0.96), w: rand(42, 130), ph: rand(0, 6.28), ci: r % 3 });
-      }
+    if (preset === 'aurora-fjord' || preset === 'starlight-tide') {
+      seedReflections(PRESET_MAP[preset], m);
     } else if (preset === 'floating-isles') {
       for (var c = 0; c < Math.round(11 * m); c++) {
         liveItems.push({ kind: 'cloud', x: rand(-120, liveW + 120), y: rand(liveH * 0.45, liveH * 0.96), rx: rand(120, 260), ry: rand(26, 62), vx: rand(0.14, 0.36), a: rand(0.055, 0.125) });
@@ -499,20 +525,11 @@
       for (var f = 0; f < Math.round(42 * m); f++) {
         liveItems.push({ kind: 'firefly', x: rand(0, liveW), y: rand(liveH * 0.12, liveH * 0.95), r: rand(2.2, 5.2), vx: rand(-0.28, 0.28), vy: rand(-0.34, -0.05), ph: rand(0, 6.28), sp: rand(1.2, 2.6), ci: f % 3 });
       }
-    } else if (preset === 'starlight-tide') {
-      for (var st = 0; st < Math.round(55 * m); st++) {
-        liveItems.push({ kind: 'star', x: rand(0, liveW), y: rand(0, liveH * 0.54), r: rand(0.7, 1.9), ph: rand(0, 6.28), sp: rand(1.0, 2.5) });
-      }
-      for (var wv = 0; wv < Math.round(18 * m); wv++) {
-        liveItems.push({ kind: 'tide', x: rand(0, liveW), y: rand(liveH * 0.62, liveH * 0.96), w: rand(56, 170), ph: rand(0, 6.28), sp: rand(0.8, 1.7) });
-      }
     } else if (preset === 'alpine-mirror') {
       for (var ms = 0; ms < Math.round(10 * m); ms++) {
         liveItems.push({ kind: 'cloud', x: rand(-140, liveW + 140), y: rand(liveH * 0.36, liveH * 0.64), rx: rand(130, 280), ry: rand(22, 48), vx: rand(0.12, 0.28), a: rand(0.05, 0.11) });
       }
-      for (var lr = 0; lr < Math.round(16 * m); lr++) {
-        liveItems.push({ kind: 'ripple', x: rand(0, liveW), y: rand(liveH * 0.62, liveH * 0.96), w: rand(44, 140), ph: rand(0, 6.28), ci: lr % 2 });
-      }
+      seedReflections(PRESET_MAP[preset], m);
     } else if (preset === 'misty-bamboo') {
       for (var mv = 0; mv < Math.round(10 * m); mv++) {
         liveItems.push({ kind: 'cloud', x: rand(-140, liveW + 140), y: rand(liveH * 0.18, liveH * 0.85), rx: rand(150, 300), ry: rand(28, 60), vx: rand(0.16, 0.38), a: rand(0.055, 0.12) });
@@ -548,13 +565,18 @@
   function stepLive(ts) {
     if (!liveRaf) return;
     if (document.hidden) { liveRaf = window.requestAnimationFrame(stepLive); return; }
-    var t = (ts || 0) * 0.001;
+    var t = ts * 0.001;
     var sp = speedMul(liveSpeed);
+    // Particle velocities use a 60 Hz reference frame, including on high refresh displays.
+    var delta = lastFrame ? Math.min(3, (ts - lastFrame) * 0.06) : 1;
+    lastFrame = ts;
+    var travel = delta * sp;
     var light = isLightScheme();
 
     /* Smooth Ken Burns breathing + subtle mouse parallax on the base image */
-    ptrCurX += (ptrTargetX - ptrCurX) * 0.045;
-    ptrCurY += (ptrTargetY - ptrCurY) * 0.045;
+    var easing = 1 - Math.pow(0.955, delta);
+    ptrCurX += (ptrTargetX - ptrCurX) * easing;
+    ptrCurY += (ptrTargetY - ptrCurY) * easing;
     if (wpElRef) {
       var pAmp = liveSpeed === 'gentle' ? 5 : (liveSpeed === 'cinematic' ? 14 : 9);
       var breathe = 1.032 + Math.sin(t * 0.16 * sp) * (liveSpeed === 'gentle' ? 0.012 : (liveSpeed === 'cinematic' ? 0.028 : 0.02));
@@ -570,22 +592,21 @@
     if (livePreset === 'aurora-fjord') {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      var bands = [
-        { y: liveH * 0.16, h: liveH * 0.22, col: 'rgba(62, 232, 168, 0.13)', freq: 0.0032, spd: 0.55 },
-        { y: liveH * 0.22, h: liveH * 0.20, col: 'rgba(72, 198, 245, 0.11)', freq: 0.0044, spd: -0.42 },
-        { y: liveH * 0.13, h: liveH * 0.18, col: 'rgba(130, 118, 250, 0.09)', freq: 0.0026, spd: 0.36 }
-      ];
-      for (var b = 0; b < bands.length; b++) {
-        var bd = bands[b];
-        var grad = ctx.createLinearGradient(0, bd.y - bd.h * 0.4, 0, bd.y + bd.h);
-        grad.addColorStop(0, 'transparent'); grad.addColorStop(0.45, bd.col); grad.addColorStop(1, 'transparent');
-        ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.moveTo(0, bd.y + bd.h);
-        for (var x = 0; x <= liveW + 40; x += 36) {
-          var wy = bd.y + Math.sin(x * bd.freq + t * bd.spd * sp) * 28 + Math.cos(x * bd.freq * 1.9 - t * 0.3 * sp) * 14;
-          ctx.lineTo(x, wy);
-        }
-        ctx.lineTo(liveW, bd.y + bd.h); ctx.closePath(); ctx.fill();
+      // Soft drifting pools of light follow the painted sky without a hard ribbon edge.
+      for (var b = 0; b < 3; b++) {
+        var phase = t * sp * 0.36 + b * 2.1;
+        var ax = 0.18 + b * 0.32 + Math.sin(phase) * 0.09;
+        var ay = (b === 1 ? 0.31 : 0.13) + Math.cos(phase * 1.4) * 0.055;
+        ctx.save();
+        ctx.translate(ax * liveW, ay * liveH);
+        ctx.scale(liveW * 0.33, liveH * 0.24);
+        var glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        glow.addColorStop(0, b === 1 ? '#6bdeff' : '#44e99d');
+        glow.addColorStop(1, 'transparent');
+        ctx.globalAlpha = 0.10 + 0.07 * Math.sin(phase * 2.2);
+        ctx.fillStyle = glow;
+        ctx.fillRect(-1, -1, 2, 2);
+        ctx.restore();
       }
       ctx.restore();
     } else if (livePreset === 'floating-isles' || livePreset === 'autumn-valley') {
@@ -606,12 +627,12 @@
       ctx.fillStyle = g2; ctx.fillRect(0, 0, liveW, liveH);
       ctx.restore();
     } else if (livePreset === 'starlight-tide') {
-      if (Math.random() < 0.012 * sp && liveMeteors.length < 2) {
+      if (Math.random() < 0.012 * travel && liveMeteors.length < 2) {
         liveMeteors.push({ x: rand(liveW * 0.2, liveW * 0.92), y: rand(18, liveH * 0.26), vx: -rand(5.2, 8.2) * sp, vy: rand(1.8, 3.2) * sp, life: 1 });
       }
       for (var mi = liveMeteors.length - 1; mi >= 0; mi--) {
         var mt = liveMeteors[mi];
-        mt.x += mt.vx; mt.y += mt.vy; mt.life -= 0.022;
+        mt.x += mt.vx * delta; mt.y += mt.vy * delta; mt.life -= 0.022 * delta;
         if (mt.life <= 0) { liveMeteors.splice(mi, 1); continue; }
         ctx.save();
         var mg = ctx.createLinearGradient(mt.x, mt.y, mt.x - mt.vx * 12, mt.y - mt.vy * 12);
@@ -619,9 +640,9 @@
         ctx.strokeStyle = mg; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.moveTo(mt.x, mt.y); ctx.lineTo(mt.x - mt.vx * 12, mt.y - mt.vy * 12); ctx.stroke();
         /* Faint mirror reflection on the tideflat below */
-        var ry = liveH * 0.96 - mt.y * 0.65;
+        var mirrorY = liveH * 0.96 - mt.y * 0.65;
         ctx.globalAlpha = mt.life * 0.26;
-        ctx.beginPath(); ctx.moveTo(mt.x, ry); ctx.lineTo(mt.x - mt.vx * 10, ry + mt.vy * 8); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(mt.x, mirrorY); ctx.lineTo(mt.x - mt.vx * 10, mirrorY + mt.vy * 8); ctx.stroke();
         ctx.restore();
       }
     }
@@ -634,43 +655,49 @@
         ctx.fillStyle = 'rgba(232, 244, 255, ' + sa.toFixed(2) + ')';
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       } else if (p.kind === 'ripple' || p.kind === 'tide') {
-        var ra = (p.kind === 'tide' ? 0.22 : 0.14) * (0.4 + 0.6 * Math.sin(t * (p.sp || 1.1) * sp + p.ph));
-        var rw = p.w * (0.85 + 0.18 * Math.sin(t * 0.8 * sp + p.ph));
-        ctx.strokeStyle = p.kind === 'tide'
-          ? ('rgba(76, 238, 232, ' + ra.toFixed(3) + ')')
-          : (p.ci === 0 ? 'rgba(110, 235, 192, ' + ra.toFixed(3) + ')' : 'rgba(180, 224, 255, ' + ra.toFixed(3) + ')');
-        ctx.lineWidth = p.kind === 'tide' ? 2.0 : 1.4;
-        ctx.beginPath(); ctx.moveTo(p.x - rw * 0.5, p.y); ctx.lineTo(p.x + rw * 0.5, p.y); ctx.stroke();
+        var phaseWater = t * p.sp * sp + p.ph;
+        var rw = p.w * (0.78 + 0.22 * Math.sin(phaseWater * 0.6));
+        var rx = p.x + Math.sin(phaseWater) * 9;
+        var ry = p.y + Math.cos(phaseWater * 0.7) * 2;
+        var foam = ctx.createLinearGradient(rx - rw / 2, ry, rx + rw / 2, ry);
+        foam.addColorStop(0, 'transparent');
+        foam.addColorStop(0.5, p.kind === 'tide' ? '#50f1fa' :
+          (p.ci === 0 ? (livePreset === 'alpine-mirror' ? '#ffceba' : '#68efb6') : '#aedfff'));
+        foam.addColorStop(1, 'transparent');
+        ctx.globalAlpha = (p.kind === 'tide' ? 0.45 : 0.28) * (0.5 + 0.5 * Math.sin(phaseWater));
+        ctx.fillStyle = foam;
+        ctx.fillRect(rx - rw / 2, ry, rw, 1.5);
+        ctx.globalAlpha = 1;
       } else if (p.kind === 'cloud') {
-        p.x += p.vx * sp;
+        p.x += p.vx * travel;
         if (p.x - p.rx > liveW + 60) p.x = -p.rx - 40;
-        var cg = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, p.rx);
+        var cg = ctx.createRadialGradient(0, 0, 4, 0, 0, p.rx);
         var ca = (p.a * (light ? 1.15 : 0.92)).toFixed(3);
         cg.addColorStop(0, 'rgba(240, 246, 255, ' + ca + ')'); cg.addColorStop(1, 'transparent');
         ctx.save(); ctx.translate(p.x, p.y); ctx.scale(1, p.ry / p.rx);
         ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, p.rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       } else if (p.kind === 'firefly') {
-        p.x += (p.vx + Math.sin(t * 0.9 * sp + p.ph) * 0.35) * sp;
-        p.y += (p.vy + Math.cos(t * 0.7 * sp + p.ph) * 0.22) * sp;
+        p.x += (p.vx + Math.sin(t * 0.9 * sp + p.ph) * 0.35) * travel;
+        p.y += (p.vy + Math.cos(t * 0.7 * sp + p.ph) * 0.22) * travel;
         if (p.y < -12) { p.y = liveH + 10; p.x = rand(0, liveW); }
         if (p.x < -12) p.x = liveW + 10; else if (p.x > liveW + 12) p.x = -10;
         var fa = 0.22 + 0.68 * (0.5 + 0.5 * Math.sin(t * p.sp * sp + p.ph));
-        var fc = p.ci === 0 ? '82, 242, 218' : (p.ci === 1 ? '164, 248, 178' : '186, 156, 255');
+        var fc = p.ci === 0 ? '95, 239, 216' : '255, 207, 112';
         var fg = ctx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, p.r * 3.4);
         fg.addColorStop(0, 'rgba(' + fc + ',' + fa.toFixed(2) + ')');
         fg.addColorStop(0.38, 'rgba(' + fc + ',' + (fa * 0.35).toFixed(2) + ')');
         fg.addColorStop(1, 'transparent');
         ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.4, 0, Math.PI * 2); ctx.fill();
       } else if (p.kind === 'rain') {
-        p.x += p.vx * sp; p.y += p.vy * sp;
+        p.x += p.vx * travel; p.y += p.vy * travel;
         if (p.y > liveH + 20) { p.y = -24; p.x = rand(-40, liveW); }
         if (p.x > liveW + 20) p.x = -20;
         ctx.strokeStyle = 'rgba(218, 242, 236, ' + p.a.toFixed(2) + ')';
         ctx.lineWidth = 0.9;
         ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 3.2, p.y - p.len * 0.55); ctx.stroke();
       } else if (p.kind === 'leaf') {
-        p.x += (p.vx + Math.sin(t * 1.1 * sp + p.ph) * 0.45) * sp;
-        p.y += p.vy * sp; p.rot += p.vr * sp;
+        p.x += (p.vx + Math.sin(t * 1.1 * sp + p.ph) * 0.45) * travel;
+        p.y += p.vy * travel; p.rot += p.vr * travel;
         if (p.y > liveH + 16) { p.y = -14; p.x = rand(-40, liveW); }
         if (p.x > liveW + 16) p.x = -14;
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
@@ -686,8 +713,8 @@
         ctx.quadraticCurveTo(0, 0, 0, p.r * 1.6); ctx.quadraticCurveTo(0, 0, -p.r * 1.6, 0);
         ctx.quadraticCurveTo(0, 0, 0, -p.r * 1.6); ctx.fill(); ctx.restore();
       } else if (p.kind === 'mote') {
-        p.x += (p.vx + Math.sin(t * 0.7 * sp + p.ph) * 0.18) * sp;
-        p.y += p.vy * sp;
+        p.x += (p.vx + Math.sin(t * 0.7 * sp + p.ph) * 0.18) * travel;
+        p.y += p.vy * travel;
         if (p.y < -10) { p.y = liveH + 10; p.x = rand(0, liveW); }
         if (p.x > liveW + 10) p.x = -10; else if (p.x < -10) p.x = liveW + 10;
         var ma = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.4 * sp + p.ph));
@@ -701,7 +728,7 @@
 
   function stopLiveEngine(layers) {
     if (liveRaf) { window.cancelAnimationFrame(liveRaf); liveRaf = 0; }
-    livePreset = '';
+    livePreset = ''; lastFrame = 0;
     if (layers && layers.cv) {
       layers.cv.classList.remove('is-on');
       if (liveCtx) liveCtx.clearRect(0, 0, liveW, liveH);
@@ -715,8 +742,8 @@
     liveCanvas = layers.cv;
     liveCtx = liveCanvas.getContext('2d');
     resizeLiveCanvas();
-    if (livePreset !== preset || liveSpeed !== speed) {
-      livePreset = preset; liveSpeed = speed;
+    if (livePreset !== preset || liveSpeed !== speed || liveFit !== layers.wp.style.backgroundSize) {
+      livePreset = preset; liveSpeed = speed; liveFit = layers.wp.style.backgroundSize;
       seedLiveScene(preset, speed);
     }
     liveCanvas.classList.add('is-on');
@@ -747,6 +774,7 @@
     if (preset.img) {
       return {
         bg: 'url("' + preset.img + '")',
+        position: cfg.bgFit === 'cover' ? preset.focus.join('% ') + '%' : 'center',
         size: cfg.bgFit === 'repeat' ? 'auto' : (cfg.bgFit || 'cover'),
         repeat: cfg.bgFit === 'repeat' ? 'repeat' : 'no-repeat'
       };
@@ -763,6 +791,10 @@
     var layers = ensureLayers();
     var cfg = readConfig();
     var root = document.documentElement;
+    // A preview is local to the open settings dialog. Keep persisted settings intact.
+    if (previewId) {
+      Object.assign(cfg, { bgEnabled: true, bgPreset: previewId, bgFit: 'cover', bgBlur: 0, bgDim: 0 });
+    }
 
     /* Lazy-restore saved local video blob from IndexedDB on first load if custom preset active */
     if (!idbLoadedOnce && cfg.bgEnabled && cfg.bgPreset === 'custom' && !cfg.bgCustomUrl && !getCustomImage() && !activeVideoBlobUrl) {
@@ -826,6 +858,7 @@
       try { layers.vid.pause(); } catch (e) {}
       layers.wp.style.backgroundImage = resolved.bg;
       layers.wp.style.backgroundSize = resolved.size;
+      layers.wp.style.backgroundPosition = resolved.position || 'center';
       layers.wp.style.backgroundRepeat = resolved.repeat;
       layers.wp.style.filter = blurCss;
 
@@ -898,6 +931,7 @@
     reader.readAsDataURL(file);
   }
 
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', refresh);
   var mo = new MutationObserver(function () { refresh(); });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-scheme', 'data-motion'] });
   document.addEventListener('visibilitychange', function () {
@@ -918,6 +952,10 @@
   });
 
   window.PanCloudBackground = {
+    previewScenic: function (id) {
+      previewId = PRESET_MAP[id] && PRESET_MAP[id].img ? id : null;
+      refresh();
+    },
     PRESETS: PRESETS,
     MAP: PRESET_MAP,
     isVideoUrl: isVideoUrl,
