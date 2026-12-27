@@ -64,7 +64,10 @@
   position: absolute; top: -1.55em; left: 7px; padding-inline: 3px;
   color: var(--amber-text); background: var(--bg-island); border-radius: 2px;
 }
-#dg-cursor { position: absolute; height: 100%; width: 1px; background: var(--ink-3); }
+.dg-track .dg-graph svg {
+  mask-image: linear-gradient(to right, black var(--sample-x), rgb(0 0 0 / .45) var(--sample-x));
+}
+#dg-cursor { position: absolute; left: var(--sample-x); height: 100%; width: 1px; background: var(--ink-3); }
 #dg-cursor i { position: absolute; transform: translate(-50%,-50%); width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--bg-island); background: var(--trace); box-shadow: 0 0 0 4px color-mix(in srgb,var(--trace) 18%,transparent); }
 .dg-transport { padding: var(--gap) var(--pad); border-block: var(--dg-line); background: var(--bg-island-alt); }
 #dg-play[aria-pressed="false"] span + span, #dg-play[aria-pressed="true"] > span:first-child { display: none; }
@@ -212,4 +215,23 @@
 }
 @media (min-width: 769px) and (max-width: 860px) {
   .statusbar #foot-latency { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .dg-event {
+    transition: background-color .14s ease-out, color .14s ease-out;
+  }
+  :root:not([data-motion="reduced"]) #dg-flags .dg-new::before {
+    animation: marker-drop .32s cubic-bezier(.2,.78,.28,1);
+  }
+  :root:not([data-motion="reduced"]) .dg-note.dg-new {
+    animation: note-in .35s ease-out;
+  }
+}
+@keyframes marker-drop {
+  0% { transform: translateY(-10px); opacity: 0; }
+  60% { transform: translateY(2px); }
+}
+@keyframes note-in {
+  from { background-color: var(--primary-soft); transform: translateY(-5px); }
 }

@@ -81,6 +81,7 @@ python3 -m http.server 3000 --bind 127.0.0.1
 ## 个性化
 
 - 提供紧凑、标准、舒展三档密度，以及圆角、字号、等宽字体和减少动效选项。
+- 首页应用插图响应鼠标悬停和键盘聚焦。标签切换、趋势图更新和添加排查标记时有短暂的过渡。系统开启「减少动态效果」或在[偏好设置](./settings/index.html#appearance)中启用「减弱过渡动效」后，界面跳过这些动画，手动播放告警时按采样点逐步显示。直接通过 `file://` 打开时首页使用静态插图。
 - 五套深色主题为 Islands Dark、Claude Obsidian、Tokyo Night、Nord Frost、Catppuccin Mocha。三套浅色主题为 Islands Light、Warm Paper、Everforest Paper。
 - [背景设置](./settings/index.html#background) 提供 [8 张风景壁纸](./wallpapers/)、8 套渐变和本地图片或 MP4 / WebM 视频。可调节透明度、磨砂模糊和遮罩，效果由 [background-fx.js](./background-fx.js) 实现。
 - [节日特效](./settings/index.html#festival) 默认关闭。启用后可按日历匹配或手动预览 [10 种节日效果](./festival-fx.js)。

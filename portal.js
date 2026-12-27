@@ -6,6 +6,16 @@
   const root = document.documentElement;
   const byId = id => document.getElementById(id);
   const apps = Array.from(document.querySelectorAll('.app-card'));
+  // Local files cannot reference external SVG fragments in some browsers.
+  if (location.protocol === 'file:') {
+    for (const art of document.querySelectorAll('svg.instrument')) {
+      const image = new Image();
+      image.className = 'instrument';
+      image.alt = '';
+      image.src = art.querySelector('use').getAttribute('href').split('#')[0];
+      art.replaceWith(image);
+    }
+  }
   const filter = byId('filter');
   const dialog = byId('shortcut-dialog');
   const keywords = [
@@ -233,6 +243,7 @@
   byId('reset-results').addEventListener('click', clearFilter);
 
   function showView() {
+    const previous = document.querySelector('nav a[aria-current]');
     const design = location.hash === '#design';
     byId('workspace-view').hidden = design;
     byId('design-view').hidden = !design;
@@ -241,6 +252,7 @@
       if (link.hash === (design ? '#design' : '#workspace')) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+    studio.slideTab(previous, document.querySelector('nav a[aria-current]'));
     if (design) {
       document.body.classList.remove('searching');
       renderSpecs();

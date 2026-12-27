@@ -190,7 +190,13 @@
             <div id="page-hits" hidden></div>
             <div id="apps" class="apps">
               <a class="app-card console" href="./pancloud-console/index.html" data-key="1" aria-keyshortcuts="1">
-                <img class="instrument" src="./assets/compute.svg" alt="">
+                <svg class="instrument" viewBox="0 0 280 192" fill="none" stroke-linejoin="round" aria-hidden="true">
+                  <use class="rack" href="./assets/compute.svg#rack"/>
+                  <path class="signal" d="M0 137l40-20 24 12 85 43 85-43 23 12h23" pathLength="1" stroke="#a2daff"/>
+                  <use class="bottom" href="./assets/compute.svg#bottom"/>
+                  <use class="middle" href="./assets/compute.svg#middle"/>
+                  <use class="lid-layer" href="./assets/compute.svg#lid-layer"/>
+                </svg>
                 <div class="app-head">
                   <svg class="icon" aria-hidden="true"><use href="#i-console"/></svg>
                   <div class="app-copy"><h2>磐云控制台</h2><p>查看集群负载，管理实例和告警</p></div>
@@ -201,7 +207,13 @@
                 </div>
               </a>
               <a class="app-card agent" href="./claude-code-agent/index.html" data-key="2" aria-keyshortcuts="2">
-                <img class="instrument" src="./assets/terminal.svg" alt="">
+                <svg class="instrument" viewBox="0 0 280 192" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                  <use class="circuit" href="./assets/terminal.svg#circuit"/>
+                  <path class="signal" d="M1 150h41l49-22M191 64l55-25h34" pathLength="1" stroke="#ffca96"/>
+                  <use class="output" href="./assets/terminal.svg#output"/>
+                  <use class="prompt" href="./assets/terminal.svg#prompt"/>
+                  <use class="code" href="./assets/terminal.svg#code"/>
+                </svg>
                 <div class="app-head">
                   <svg class="icon" aria-hidden="true"><use href="#i-agent"/></svg>
                   <div class="app-copy"><h2>Claude Code Agent</h2><p>编写代码、审阅变更并运行测试</p></div>
@@ -212,7 +224,14 @@
                 </div>
               </a>
               <a class="app-card settings" href="./settings/index.html" data-key="3" aria-keyshortcuts="3">
-                <img class="instrument" src="./assets/mixer.svg" alt="">
+                <svg class="instrument" viewBox="0 0 230 140" fill="none" stroke-linejoin="round" aria-hidden="true">
+                  <use class="deck" href="./assets/mixer.svg#deck"/>
+                  <g transform="matrix(.82 .4 -.82 .4 105 8)">
+                    <use class="slider-a" href="./assets/mixer.svg#slider-a"/>
+                    <use class="slider-b" href="./assets/mixer.svg#slider-b"/>
+                    <use class="slider-c" href="./assets/mixer.svg#slider-c"/>
+                  </g>
+                </svg>
                 <div class="app-head">
                   <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>
                   <div class="app-copy"><h2>偏好设置</h2><p>主题、壁纸和编辑器布局</p></div>
@@ -223,7 +242,14 @@
                 </div>
               </a>
               <a class="app-card mobile" href="./mobile/index.html" data-key="4" aria-keyshortcuts="4">
-                <img class="instrument" src="./assets/devices.svg" alt="">
+                <svg class="instrument" viewBox="0 0 230 140" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                  <use class="wires" href="./assets/devices.svg#wires"/>
+                  <use class="player" href="./assets/devices.svg#player"/>
+                  <g class="stats">
+                    <use href="./assets/devices.svg#stats"/>
+                    <path class="signal" transform="matrix(.94 -.42 0 .94 65 35)" d="m7 60 9-9 9 4 10-12 6 6 10-7" pathLength="1" stroke="white"/>
+                  </g>
+                </svg>
                 <div class="app-head">
                   <svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg>
                   <div class="app-copy"><h2>移动体验台</h2><p>切换屏幕尺寸，对比移动端界面</p></div>

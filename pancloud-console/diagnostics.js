@@ -233,23 +233,51 @@
     }
 
 
+    // Between two samples only the playhead moves. Values and notes always
+    // refer to an actual sample, including when playback is interrupted.
+    function positionHead(position) {
+      const i = Math.floor(position);
+      frame.graph.style.setProperty('--sample-x', position/last*100+'%');
+      for (const {dot,points} of frame.dots) {
+        const distance = i===last ? 0 : points[i+1]-points[i];
+        dot.style.top = points[i]+distance*(position-i)+'%';
+      }
+    }
     function pause() {
-      clearInterval(playing);
+      if (!playing) return;
+      cancelAnimationFrame(playing);
       playing = null;
-      if (id('dg-play')) id('dg-play').setAttribute('aria-pressed','false');
+      positionHead(frame.cursor.index);
+      id('dg-play').setAttribute('aria-pressed','false');
+    }
+    function play(item) {
+      if (playing) return pause();
+      if (item.index===last) seek(0);
+      id('dg-play').setAttribute('aria-pressed','true');
+      const start = performance.now(), first = item.index;
+      function tick(time) {
+        const position = Math.min(last, first+Math.max(0,time-start)/400);
+        const index = Math.floor(position);
+        if (index!==item.index) seek(index);
+        if (index===last) return pause();
+        if (PanCloudStudio.motionEnabled()) positionHead(position);
+        playing = requestAnimationFrame(tick);
+      }
+      playing = requestAnimationFrame(tick);
     }
     function seek(index) {
       const {cursor,step,update} = frame;
       cursor.index = index;
       const slider = id('dg-scrub');
       slider.value = index;
-      id('dg-cursor').style.left = index/last*100+'%';
-      for (const dot of id('dg-cursor').children) dot.style.top = dot.dataset.y.split(',')[index]+'%';
+      positionHead(index);
       const value = update(index);
       slider.setAttribute('aria-valuetext',stamp(index,step)+' · '+value);
     }
     function bind(cursor,update,step='m') {
-      frame = {cursor,step,update};
+      const graph = view.querySelector('.dg-graph');
+      const dots = [...id('dg-cursor').children].map(dot=>({dot,points:dot.dataset.y.split(',').map(Number)}));
+      frame = {cursor,step,update,graph,dots};
       id('dg-scrub').oninput = event => { pause(); seek(+event.target.value); };
       id('dg-scrub').onpointerdown = pause;
       seek(cursor.index);
@@ -363,15 +391,7 @@
         session.compare.metric = ({'INC-8841':'temp','INC-8836':'lat','INC-8821':'mem'})[a.id] || 'cpu';
         peers(node.id,a.id);
       };
-      id('dg-play').onclick = () => {
-        if (playing) return pause();
-        if (item.index===last) seek(0);
-        id('dg-play').setAttribute('aria-pressed','true');
-        playing = setInterval(() => {
-          seek(item.index+1);
-          if (item.index===last) pause();
-        }, 400);
-      };
+      id('dg-play').onclick = () => play(item);
       const prev = () => trace.events.filter(([i])=>i<item.index).at(-1);
       const next = () => trace.events.find(([i])=>i>item.index);
       id('dg-prev').onclick = () => { pause(); seek(prev()[0]); };
@@ -404,6 +424,8 @@
         message.value = '';
         draft();
         renderNotes();
+        id('dg-flags').firstElementChild.classList.add('dg-new');
+        id('dg-notes').firstElementChild.classList.add('dg-new');
         message.focus();
       };
       renderNotes();
@@ -524,9 +546,10 @@
         const cmp = session.compare;
         cmp.ids = [base,...cmp.ids.filter(n=>n!==base)];
         open('dg-diff');
-      } else if (metricKey) {
+      } else if (metricKey && metricKey!==session.compare.metric) {
         session.compare.metric = metricKey;
         open(button.id);
+        view.querySelector('.dg-graph svg').classList.add('trace-reveal');
       } else if (key) inspect(key);
     });
     function open(focus) {

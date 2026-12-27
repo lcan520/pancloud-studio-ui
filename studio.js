@@ -82,6 +82,21 @@
     root.style.setProperty('--font-mono', mono[prefs.monoFont] || '');
   }
 
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function motionEnabled() {
+    return !reduced.matches && root.dataset.motion !== 'reduced';
+  }
+
+  // Both editor strips inset their underline by 6px at each end.
+  function slideTab(previous, current) {
+    if (!current || previous === current || !motionEnabled()) return;
+    const start = previous?.getBoundingClientRect();
+    const end = current.getBoundingClientRect();
+    const visible = start?.width > 12 && end.width > 12;
+    current.style.setProperty('--tab-offset', visible ? (start.left-end.left)+'px' : '0px');
+    current.style.setProperty('--tab-scale', visible ? (start.width-12)/(end.width-12) : 1);
+  }
+
   function themeMenu() {
     const selected = currentThemeId();
     function row(t) {
@@ -327,6 +342,6 @@
   window.PanCloudStudio = {
     themes, themeMap, fallbackTheme, currentThemeId, savedTheme,
     design: { colors, spaces, radii, type }, themeCSS, copyText,
-    preferences, applyTheme, applyLayout, themeMenu, splitter, optionList, commandPalette, matchesQuery
+    preferences, applyTheme, applyLayout, motionEnabled, slideTab, themeMenu, splitter, optionList, commandPalette, matchesQuery
   };
 })();

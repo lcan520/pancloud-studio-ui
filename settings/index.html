@@ -26,12 +26,7 @@ html, body { height: 100%; overflow: hidden; }
 }
 .workbench, .statusbar { position: relative; z-index: 1; }
 
-/* Settings section transition */
-.pane.active { display: flex; animation: pane-in 0.22s cubic-bezier(0.2, 0.9, 0.25, 1); }
-@keyframes pane-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+.pane.active { display: flex; }
 
 /* Tactile Physical Keycap Press */
 tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--primary-hi); }

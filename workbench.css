@@ -571,3 +571,35 @@ dialog.modal-overlay::backdrop { background: transparent; }
   .cmd-modal .cmd-row, .cmd-modal .cmd-tab { min-height: var(--touch-h); }
   .modal-overlay .cmd-row > :last-child { max-width: 36%; white-space: normal; }
 }
+
+/* Shared motion for editor tabs, tool windows and command dialogs. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) :is(.editor-strip nav a[aria-current], .ed-tab.active)::after {
+    transform-origin: left;
+    animation: studio-underline 205ms cubic-bezier(.18,.76,.25,1);
+  }
+  :root:not([data-motion="reduced"]) :is(.view-pane, .pane, .left-pane, .right-pane).active,
+  :root:not([data-motion="reduced"]) :is(#workspace-view, #design-view):not([hidden]) {
+    animation: studio-pane 165ms cubic-bezier(.2,.8,.3,1);
+  }
+  :root:not([data-motion="reduced"]) :is(dialog[open]:not(.modal-overlay), .modal-overlay[open] > .cmd-modal) {
+    animation: studio-dialog 145ms cubic-bezier(.2,.8,.3,1);
+  }
+  :root:not([data-motion="reduced"]) .trace-reveal {
+    animation: studio-trace 320ms cubic-bezier(.24,.54,.42,1);
+  }
+}
+@keyframes studio-underline {
+  from { transform: translateX(var(--tab-offset,0px)) scaleX(var(--tab-scale,1)); }
+  to { transform: translateX(0) scaleX(1); }
+}
+@keyframes studio-pane {
+  from { opacity: .62; transform: translateY(4px); }
+}
+@keyframes studio-dialog {
+  from { opacity: .45; transform: translateY(-5px) scale(.99); }
+}
+@keyframes studio-trace {
+  from { clip-path: inset(-8px 100% -8px -8px); }
+  to { clip-path: inset(-8px); }
+}

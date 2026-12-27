@@ -213,13 +213,46 @@ h1 { font-size: var(--type-display); line-height: 1.35; letter-spacing: -.025em;
   height: 88%;
   width: var(--art);
   object-fit: contain;
-  transition: transform .2s;
+  overflow: visible;
+  pointer-events: none;
 }
 .app-card:hover, .app-card:focus-visible {
   border-color: var(--app-color);
   background: color-mix(in srgb, var(--bg-island) 91%, var(--app-color));
 }
-.app-card:hover .instrument { transform: translateY(-3px); }
+/* The moving parts follow the axes of the original instrument drawings. */
+.instrument .signal { opacity: 0; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: .18 1; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .app-card:is(:focus-visible, :active) { --open: 1; --pulse: signal-pass; }
+  @media (hover: hover) {
+    :root:not([data-motion="reduced"]) .app-card:hover { --open: 1; --pulse: signal-pass; }
+  }
+  .instrument :is(use, .stats) {
+    transform: translate(calc(var(--dx, 0px) * var(--open, 0)), calc(var(--dy, 0px) * var(--open, 0)));
+    transition: transform .32s cubic-bezier(.2,.75,.22,1) var(--lag, 0s);
+  }
+  @starting-style {
+    :root:not([data-motion="reduced"]) .instrument :is(use, .stats) {
+      transform: translate(var(--dx, 0px), var(--dy, 0px));
+    }
+  }
+  .instrument .bottom { --dy: 8px; }
+  .instrument .lid-layer { --dy: -9px; }
+  .instrument .output { --dx: 10px; --dy: -6px; }
+  .instrument .prompt { --dx: -13px; --dy: 4px; }
+  .instrument .code { --dx: 5px; --dy: 6px; --lag: 45ms; }
+  .instrument .slider-a { --dy: 26px; }
+  .instrument .slider-b { --dy: -37px; --lag: 40ms; }
+  .instrument .slider-c { --dy: 21px; --lag: 80ms; }
+  .instrument .player { --dx: 10px; --dy: 4px; }
+  .instrument .stats { --dx: -10px; --dy: -3px; }
+  .instrument .signal { animation: var(--pulse, none) .66s ease-in-out; }
+  @keyframes signal-pass {
+    from { stroke-dashoffset: .18; }
+    16%, 78% { opacity: 1; }
+    to { opacity: 0; stroke-dashoffset: -1; }
+  }
+}
 .app-head { gap: 12px; max-width: calc(100% - var(--art) + 12px); }
 .app-head > .icon { display: none; color: var(--app-color); width: 21px; height: 21px; }
 .app-copy { min-width: 0; }
@@ -231,7 +264,7 @@ h1 { font-size: var(--type-display); line-height: 1.35; letter-spacing: -.025em;
 .app-foot kbd { background: transparent; color: var(--ink-3); }
 .app-foot span { gap: 7px; color: var(--app-color); font-weight: 550; }
 .app-foot .icon { width: 15px; height: 15px; transition: transform .16s; }
-.app-card:hover .app-foot .icon { transform: translateX(3px); }
+.app-card:is(:hover, :focus-visible) .app-foot .icon { transform: translateX(3px); }
 .apps.list { grid-template-columns: 1fr; gap: 0; }
 .list .app-card {
   padding: var(--density-pad) var(--space-3);

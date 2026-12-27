@@ -9,18 +9,18 @@
       <path d="M61 28v12m0 8v8" stroke="#214844" stroke-width="2"/>
     </g>
   </defs>
-  <g stroke="#63c6b6" opacity=".7">
+  <g id="wires" stroke="#63c6b6" opacity=".7">
     <path d="M0 70h40l110 52 68-33M32 26l96 48 74-36v70M102 140l114-55" stroke-dasharray="3 4"/>
     <path d="M28 26h10m-5-5v10m164 81h10m-5-5v10M0 117h39l112-53 49 23h30"/>
     <circle cx="39" cy="117" r="3" fill="#2d897f"/>
   </g>
-  <g transform="matrix(.94 .42 0 .9 131 5)">
+  <g id="player" transform="matrix(.94 .42 0 .9 131 5)">
     <use href="#phone"/>
     <rect x="8" y="19" width="42" height="29" rx="3" fill="#5ac5ae"/>
     <path d="M8 59h42M8 70h28M8 81h32" stroke="#5e968e" stroke-width="4"/>
     <path d="m25 27 10 6-10 7Z" fill="#d6fff5"/>
   </g>
-  <g transform="matrix(.94 -.42 0 .94 65 35)">
+  <g id="stats" transform="matrix(.94 -.42 0 .94 65 35)">
     <use href="#phone"/>
     <path d="M8 20h20M8 29h34" stroke="#83dfc9" stroke-width="4"/>
     <path d="M7 64V43h44v21H7Z" fill="#17343b"/>

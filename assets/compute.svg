@@ -18,7 +18,7 @@
       <path d="M158 112l25-12" stroke="#446398"/>
     </g>
   </defs>
-  <g stroke="#679eff" stroke-width="1">
+  <g id="rack" stroke="#679eff" stroke-width="1">
     <g opacity=".5" stroke-dasharray="3 4">
       <path d="m12 87 172 86 87-44M94 10l174 87-186 93M36 116V68l126-63M238 123V48L84 125"/>
     </g>
@@ -27,14 +27,16 @@
     <circle cx="40" cy="117" r="3" fill="#416cb6"/><circle cx="265" cy="75" r="3" fill="#416cb6"/>
     <path d="m52 115 85-43 97 49-85 43Z" fill="#305399" opacity=".3"/>
   </g>
-  <use href="#unit" y="36"/>
-  <use href="#unit" y="9"/>
-  <use href="#unit" y="-18"/>
-  <g transform="matrix(1 .5 -1 .5 139 13)" stroke="#335faf">
-    <rect width="66" height="57" rx="4" fill="#4171cd" fill-opacity=".32"/>
-    <rect x="13" y="9" width="40" height="39" rx="4" fill="#254d9c" stroke="#a1c8ff" stroke-width="2"/>
-    <path d="M19 3v6m7-6v6m7-6v6m7-6v6m7-6v6M19 48v6m7-6v6m7-6v6m7-6v6m7-6v6M7 15h6m-6 7h6m-6 7h6m-6 7h6m-6 7h6m40-28h6m-6 7h6m-6 7h6m-6 7h6m-6 7h6" stroke-width="2"/>
-    <path d="m20 24 13-7 13 7-13 7z" fill="#d2e8ff" stroke="none"/>
-    <path d="m20 30 13 7 13-7m-26 6 13 7 13-7" stroke="#c0e1ff" stroke-width="2.5"/>
+  <use id="bottom" href="#unit" y="36"/>
+  <use id="middle" href="#unit" y="9"/>
+  <g id="lid-layer">
+    <use href="#unit" y="-18"/>
+    <g transform="matrix(1 .5 -1 .5 139 13)" stroke="#335faf">
+      <rect width="66" height="57" rx="4" fill="#4171cd" fill-opacity=".32"/>
+      <rect x="13" y="9" width="40" height="39" rx="4" fill="#254d9c" stroke="#a1c8ff" stroke-width="2"/>
+      <path d="M19 3v6m7-6v6m7-6v6m7-6v6m7-6v6M19 48v6m7-6v6m7-6v6m7-6v6m7-6v6M7 15h6m-6 7h6m-6 7h6m-6 7h6m-6 7h6m40-28h6m-6 7h6m-6 7h6m-6 7h6m-6 7h6" stroke-width="2"/>
+      <path d="m20 24 13-7 13 7-13 7z" fill="#d2e8ff" stroke="none"/>
+      <path d="m20 30 13 7 13-7m-26 6 13 7 13-7" stroke="#c0e1ff" stroke-width="2.5"/>
+    </g>
   </g>
 </svg>

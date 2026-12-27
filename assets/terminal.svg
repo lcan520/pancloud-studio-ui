@@ -12,24 +12,24 @@
       </g>
     </g>
   </defs>
-  <g stroke="#f29968">
+  <g id="circuit" stroke="#f29968">
     <path d="m23 125 149 65 98-44M15 91l138-62 91 42v62l-85 40M78 76v107M26 123V47l55-25" stroke-dasharray="3 4" opacity=".55"/>
     <path d="M1 150h41l49-22M196 153l44-20h40M191 64l55-25h34" opacity=".6"/>
     <path d="M21 47h10m-5-5v10m213 19h10m-5-5v10m-89 101h10m-5-5v10"/>
     <circle cx="42" cy="150" r="3" fill="#a95832"/><circle cx="246" cy="39" r="3" fill="#a95832"/>
     <path d="m34 136 95-43 118 51-95 43Z" fill="#a85b3b" opacity=".2"/>
   </g>
-  <g transform="matrix(.92 -.41 0 1 92 66)">
+  <g id="output" transform="matrix(.92 -.41 0 1 92 66)">
     <use href="#window"/>
     <path d="M12 34h66m9 0h34M18 45h86M30 56h32m9 0h51m-97 11h65" stroke="#e69969" stroke-width="4"/>
     <path d="M75 45h33m-72 11h26m12 11h36" stroke="#ffdab6" stroke-width="4"/>
   </g>
-  <g transform="matrix(.92 -.41 0 1 48 78)">
+  <g id="prompt" transform="matrix(.92 -.41 0 1 48 78)">
     <use href="#window"/>
     <path d="m21 44 18 15-18 15m29 2h25" stroke="#ffa773" stroke-width="6"/>
     <path d="M91 52h26M91 62h16m-16 10h18m-18 10h26" stroke="#e5966c" stroke-width="3" opacity=".5"/>
   </g>
-  <g transform="matrix(.9 .41 0 1 174 90)">
+  <g id="code" transform="matrix(.9 .41 0 1 174 90)">
     <rect x="6" y="-4" width="65" height="53" rx="7" fill="url(#rim)" stroke="#ffc098"/>
     <rect width="65" height="53" rx="7" fill="#bc5830" stroke="#ffc199" stroke-width="1.5"/>
     <path d="m20 18-9 9 9 9m25-18 9 9-9 9m-8-23-9 28" stroke="#fff4dc" stroke-width="4"/>

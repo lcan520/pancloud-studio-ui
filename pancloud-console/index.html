@@ -39,11 +39,6 @@ html, body { height: 100%; overflow: hidden; }
   overflow: hidden;
 }
 .workbench, .statusbar { position: relative; z-index: 1; }
-.view-pane.active { animation: pc-view-in 0.2s cubic-bezier(0.2, 0.9, 0.25, 1); }
-@keyframes pc-view-in {
-  from { opacity: 0; transform: translateY(5px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
 /* ---------- 1. Integrated Desktop Main Toolbar ---------- */
 
 
@@ -3154,6 +3149,12 @@ button.sb-item:hover { background: var(--bg-elev); color: var(--ink-1); }
     var hoverLayer = isExpanded ? '' :
       '<g id="chart-hover-layer" style="display:none"><line id="ch-vline" y1="' + padT + '" y2="' + fx(plotB) + '" stroke="' + cCross + '" stroke-dasharray="3 3"/><line id="ch-hline" x1="' + padL + '" x2="' + fx(padL + plotW) + '" stroke="' + cCross + '" stroke-dasharray="2 4" opacity="0.45"/><g id="ch-dots"></g></g>';
 
+    var traceKey = state.chartMode + '/' + state.range;
+    var dataLayer = pathsHtml + peakHtml;
+    if (svg.dataset.trace && svg.dataset.trace !== traceKey && !isExpanded) {
+      dataLayer = '<g class="trace-reveal">' + dataLayer + '</g>';
+    }
+    svg.dataset.trace = traceKey;
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
     svg.innerHTML =
       '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="0" y2="1">' +
@@ -3161,7 +3162,7 @@ button.sb-item:hover { background: var(--bg-elev); color: var(--ink-1); }
         '<stop offset="100%" stop-color="' + primary.color + '" stop-opacity="0"/>' +
       '</linearGradient></defs>' +
       '<rect class="chart-plot-rect" x="' + padL + '" y="' + padT + '" width="' + fx(plotW) + '" height="' + fx(plotH) + '" rx="6" fill="' + cPlot + '"/>' +
-      breachRect + hGrid + vGrid + thLine + eventMarks + pathsHtml + peakHtml + hoverLayer;
+      breachRect + hGrid + vGrid + thLine + eventMarks + dataLayer + hoverLayer;
 
     if (!isExpanded) {
       chartMeta = { w: w, h: h, padL: padL, plotW: plotW, n: n, X: X, Y: Y, horizon: horizon, cfg: cfg, series: scaledSeries, cEndSt: cEndSt };
@@ -3578,6 +3579,7 @@ button.sb-item:hover { background: var(--bg-elev); color: var(--ink-1); }
     if (drawerEl && !drawerEl.inert) closeDrawer();
     diagnostics.pause();
     var moduleView = operations.modules[viewId] || accounts.pages[viewId] || diagnostics.pages[viewId];
+    var previousTab = $('editor-tabs').querySelector('.ed-tab.active');
     var dynamicTab = $('resource-tab');
     dynamicTab.hidden = !moduleView;
     $('create-res-btn').hidden = !!moduleView;
@@ -3602,6 +3604,7 @@ button.sb-item:hover { background: var(--bg-elev); color: var(--ink-1); }
         else el.removeAttribute('aria-current');
       }
     });
+    PanCloudStudio.slideTab(previousTab, $('editor-tabs').querySelector('.ed-tab.active'));
     document.querySelectorAll('#mob-tabbar [data-mob-nav]').forEach(function (el) {
       var active = el.getAttribute('data-mob-nav') === viewId;
       el.classList.toggle('active', active);
