@@ -8,6 +8,7 @@
 <script src="../studio.js"></script>
 <link rel="stylesheet" href="../studio.css">
 <link rel="stylesheet" href="../workbench.css">
+<link rel="stylesheet" href="../festival.css">
 <style>
 html, body { height: 100%; overflow: hidden; }
 
@@ -261,7 +262,7 @@ html[data-bg-active="on"] :is(.titlebar.mob-stage-bar, .mob-side-card) {
 [data-scene="clear"] { --scene: url("../wallpapers/aurora-fjord.jpg"); }
 [data-scene="frost"] { --scene: url("../wallpapers/floating-isles.jpg"); }
 [data-scene="paper"] { --scene: url("../wallpapers/misty-bamboo.jpg"); }
-[data-scene="fest"] { --scene: url("../wallpapers/crystal-glacier.jpg"); }
+[data-scene="fest"] { --scene: url("../assets/festivals/christmas.svg"); }
 [data-scene="reset"] { color: var(--primary-hi); font-size: var(--type-small); min-height: var(--compact-h); }
 [data-scene="reset"]:hover { text-decoration: underline; }
 .sync-note { color: var(--ink-3); font-size: var(--type-caption); line-height: 1.6; margin-top: 14px; }
@@ -427,7 +428,7 @@ html[data-bg-active="on"] :is(.titlebar.mob-stage-bar, .mob-side-card) {
           <button class="preset-btn" type="button" data-scene="paper">暖纸竹林</button>
           <button class="preset-btn" type="button" data-scene="fest">圣诞雪夜</button>
         </div>
-        <p class="sync-note">切换场景会同步更改各工作台的主题、壁纸和节日特效。</p>
+        <p class="sync-note">切换场景会同步更改各工作台的主题、壁纸和节日主题。</p>
       </section>
     </aside>
   </main>
@@ -577,7 +578,7 @@ html[data-bg-active="on"] :is(.titlebar.mob-stage-bar, .mob-side-card) {
     } else if (id === 'fest') {
       prefs.theme = 'tokyo'; prefs.bgEnabled = true; prefs.bgPreset = 'crystal-glacier'; prefs.bgLive = true;
       prefs.bgGlass = 46; prefs.bgGlassBlur = 22; prefs.bgUiOpacity = 50; prefs.bgBlur = 2; prefs.bgDim = 16;
-      prefs.festivalEnabled = true; prefs.festivalMode = 'manual'; prefs.festivalManual = 'christmas'; prefs.festivalIntensity = 'festive';
+      prefs.festivalEnabled = true; prefs.festivalMode = 'christmas'; prefs.festivalIntensity = 'rich';
     } else {
       prefs.theme = PanCloudStudio.fallbackTheme; prefs.bgEnabled = false; prefs.bgPreset = 'floating-isles'; prefs.bgLive = true;
       prefs.bgGlass = 86; prefs.bgGlassBlur = 16; prefs.bgUiOpacity = 86; prefs.bgBlur = 4; prefs.bgDim = 18;
@@ -600,6 +601,9 @@ html[data-bg-active="on"] :is(.titlebar.mob-stage-bar, .mob-side-card) {
     };
     var scene = prefs.bgEnabled && scenes[prefs.bgPreset];
     var selected = scene && scene[0] === PanCloudStudio.currentThemeId() ? scene[1] : '';
+    var isSnow = prefs.festivalEnabled && (prefs.festivalMode === 'christmas' ||
+      (prefs.festivalMode === 'manual' && prefs.festivalManual === 'christmas'));
+    if (selected === 'fest' ? !isSnow : prefs.festivalEnabled) selected = '';
     select('preset-grid', 'scene', selected);
     $('preset-grid').querySelector('[data-scene="reset"]').removeAttribute('aria-pressed');
   }

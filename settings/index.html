@@ -425,38 +425,6 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
 .svc-desc { font-size: var(--type-caption); color: var(--ink-3); line-height: 1.35; }
 .svc-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; border-top: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: max(11px, .8rem); color: var(--ink-4); }
 
-/* 3.10 Festival Studio 5-Column Holiday Cards */
-.fest-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 10px; }
-.fest-card {
-  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px;
-  padding: 9px 9px 8px; border-radius: var(--r-sm); text-align: left;
-  background: var(--bg-island); border: 1.5px solid var(--border-subtle);
-  transition: border-color 0.14s, transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background 0.14s, opacity 0.14s;
-}
-.fest-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-.fest-card.active {
-  border-color: var(--fc-accent, var(--primary));
-  background: var(--fc-soft, var(--primary-soft));
-  box-shadow: 0 0 0 1px var(--fc-bd, var(--primary-border));
-}
-.fest-grid-5.is-disabled .fest-card { opacity: 0.56; }
-.fest-grid-5.is-disabled .fest-card:hover { opacity: 0.92; }
-.fest-sub-row { transition: opacity 0.16s ease; }
-.fest-sub-row.is-disabled { opacity: 0.46; pointer-events: none; }
-.fc-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-.fc-ico {
-  width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; flex: none;
-  background: var(--fc-soft); border: 1px solid var(--fc-bd); color: var(--fc-accent);
-}
-.fc-ico svg { width: 15px; height: 15px; }
-.fc-chk {
-  width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center; flex: none;
-  border: 1.5px solid var(--border-default); font-size: max(10px, .75rem); font-weight: 700; color: transparent;
-}
-.fest-card.active .fc-chk { background: var(--fc-accent, var(--primary)); border-color: var(--fc-accent, var(--primary)); color: #FFFFFF; }
-.fc-name { font-size: var(--type-small); font-weight: 600; color: var(--ink-1); line-height: 1.2; }
-.fc-sub  { font-size: max(11px, .8rem); color: var(--ink-3); line-height: 1.25; overflow-wrap: anywhere; }
-.fc-date { font-family: var(--font-mono); font-size: max(10px, .786rem); color: var(--ink-4); margin-top: 1px; }
 
 /* 3.11 Background & Wallpaper Studio 4x2 Gallery + Dropzone */
 .bg-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px; }
@@ -736,7 +704,6 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
   .sec-head { align-items: flex-start; }
   .sec-head .sec-meta { display: none; }
   .bg-grid-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .fest-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @container settings (width < 50rem) {
   .crumb span { display: none; }
@@ -766,7 +733,7 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
   .input-group { flex: 1 1 150px; min-width: 0; max-width: 100%; }
   .input-group input { width: 100% !important; min-width: 0; }
   .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-  .bg-grid-4, .fest-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bg-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .editor-specimen, .json-box { overflow-x: auto; max-width: 100%; }
 }
 @container settings (width < 32rem) {
@@ -924,6 +891,7 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
 }
 </style>
 <link rel="stylesheet" href="../workbench.css">
+<link rel="stylesheet" href="../festival.css">
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1008,7 +976,7 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
     <button class="mob-cat-pill active" type="button" data-pane="appearance"><svg class="icon"><use href="#i-palette"/></svg><span>外观主题</span></button>
     <button class="mob-cat-pill" type="button" data-pane="background"><svg class="icon"><use href="#i-image"/></svg><span>背景壁纸</span></button>
     <button class="mob-cat-pill" type="button" data-pane="typography"><svg class="icon"><use href="#i-type"/></svg><span>密度排版</span></button>
-    <button class="mob-cat-pill" type="button" data-pane="festival"><svg class="icon"><use href="#i-sparkles"/></svg><span>节假日特效</span></button>
+    <button class="mob-cat-pill" type="button" data-pane="festival"><svg class="icon"><use href="#i-sparkles"/></svg><span>节日主题</span></button>
     <button class="mob-cat-pill" type="button" data-pane="agent"><svg class="icon"><use href="#i-claude"/></svg><span>AI Agent</span></button>
     <button class="mob-cat-pill" type="button" data-pane="cloud"><svg class="icon"><use href="#i-server"/></svg><span>云控制台</span></button>
     <button class="mob-cat-pill" type="button" data-pane="alerts"><svg class="icon"><use href="#i-bell"/></svg><span>告警通知</span></button>
@@ -1057,10 +1025,10 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
               <svg class="icon"><use href="#i-type"/></svg>
               <span class="lbl">界面密度与排版</span>
             </button>
-            <button class="nav-item" type="button" data-pane="festival" data-kw="节假日 节日 特效 雪花 圣诞 春节 烟花 中秋 端午 七夕 国庆 元旦 情人节 樱花 万圣节 关闭">
+            <button class="nav-item" type="button" data-pane="festival" data-kw="节假日 节日 主题 日历 农历 动效 特效 festival calendar 雪花 圣诞 春节 烟花 中秋 端午 七夕 国庆 元旦 情人节 樱花 万圣节 关闭">
               <svg class="icon"><use href="#i-sparkles"/></svg>
-              <span class="lbl">节假日氛围特效</span>
-              <span class="nav-badge" id="nav-fest-badge">圣诞季</span>
+              <span class="lbl">节日主题</span>
+              <span class="nav-badge" id="nav-fest-badge">已关闭</span>
             </button>
           </div>
         </div>
@@ -1420,86 +1388,87 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
           </div>
         </section>
 
-        <!-- ================= PANE 2B: FESTIVAL & HOLIDAY ATMOSPHERE FX ================= -->
         <section class="pane" id="pane-festival">
-          <div class="sec-head">
-            <div>
-              <h1>节假日氛围特效</h1>
-              <p>适配 10 套中外节假日粒子光影与标题栏微徽标，自动匹配暗/亮主题对比度，支持随时一键关闭。</p>
+          <header class="fest-heading">
+            <h1>节日主题</h1>
+            <span class="fest-phone-label">启用节日主题</span>
+            <div class="fest-state">
+              <span id="fest-status-meta" role="status"></span>
+              <button class="switch" id="sw-fest-enabled" type="button" role="switch" aria-checked="false" aria-label="启用节日主题"><i></i></button>
             </div>
-            <span class="sec-meta" id="fest-status-meta"><i class="dot green"></i><span>已开启 · 圣诞季</span></span>
-          </div>
+          </header>
 
-          <div class="card-group">
-            <div class="card-group-head">
-              <span>总控与显示策略</span>
-              <small id="fest-auto-hint">系统日期自动识别 · 跨三页实时同步</small>
-            </div>
-            <div class="setting-row" data-search="节假日 开关 关闭 粒子 特效 festival enable disable">
-              <span class="sr-ico orange"><svg class="icon"><use href="#i-sparkles"/></svg></span>
-              <div class="sr-copy">
-                <div class="sr-title">启用节假日氛围特效 <span class="tag-pill green" id="fest-power-tag">ON</span></div>
-                <div class="sr-desc">关闭后立即清空三端画布粒子并隐藏标题栏节日徽标，零后台 GPU 占用。</div>
+          <div class="fest-hero">
+            <span class="fest-scene" aria-hidden="true"></span>
+            <div class="fest-copy">
+              <div class="fest-kicker">
+                <span id="fest-icon" aria-hidden="true"></span>
+                <span id="fest-name"></span>
+                <span id="fest-dates"></span>
               </div>
-              <div class="sr-ctrl">
-                <button class="switch" id="sw-fest-enabled" type="button" role="switch" aria-checked="true" aria-label="启用节假日氛围特效"><i></i></button>
-              </div>
-            </div>
-            <div class="setting-row fest-sub-row" data-search="自动匹配 日历 日期 auto">
-              <span class="sr-ico"><svg class="icon"><use href="#i-globe"/></svg></span>
-              <div class="sr-copy">
-                <div class="sr-title">按当前日历自动匹配节日</div>
-                <div class="sr-desc" id="fest-date-desc">自动识别今日中外节假日档期；点击下方任意卡片可手动切换预览。</div>
-              </div>
-              <div class="sr-ctrl">
-                <button class="switch" id="sw-fest-auto" type="button" role="switch" aria-checked="true" aria-label="按日期自动匹配节日"><i></i></button>
-              </div>
-            </div>
-            <div class="setting-row fest-sub-row" data-search="浓度 粒子 密度 克制 氛围 盛典 intensity">
-              <span class="sr-ico cyan"><svg class="icon"><use href="#i-sliders"/></svg></span>
-              <div class="sr-copy">
-                <div class="sr-title">氛围粒子浓度与存在感</div>
-                <div class="sr-desc">默认「克制微光」仅在顶部与边缘柔和漂浮，绝不干扰代码审阅与表格阅读。</div>
-              </div>
-              <div class="sr-ctrl">
-                <div class="seg" data-seg="festivalIntensity">
-                  <button type="button" data-val="subtle">克制微光</button>
-                  <button type="button" data-val="medium">节日氛围</button>
-                  <button type="button" data-val="rich">盛典沉浸</button>
-                </div>
-              </div>
-            </div>
-            <div class="setting-row fest-sub-row" data-search="标题栏 节日 徽标 挂件 badge">
-              <span class="sr-ico purple"><svg class="icon"><use href="#i-palette"/></svg></span>
-              <div class="sr-copy">
-                <div class="sr-title">标题栏节日微徽标</div>
-                <div class="sr-desc">在三端顶栏左侧展示精巧的节日徽标胶囊，点击可随时直达本页关闭。</div>
-              </div>
-              <div class="sr-ctrl">
-                <button class="switch" id="sw-fest-badge" type="button" role="switch" aria-checked="true" aria-label="标题栏节日微徽标"><i></i></button>
-              </div>
-            </div>
-            <div class="setting-row fest-sub-row" data-search="交互组件 输入框 流光 装饰 礼花 composer ui accents">
-              <span class="sr-ico green"><svg class="icon"><use href="#i-code"/></svg></span>
-              <div class="sr-copy">
-                <div class="sr-title">交互组件节日装饰 <span class="tag-pill">输入框 / 搜索 / 按钮</span></div>
-                <div class="sr-desc">为 Claude 输入框、全局搜索框与负载卡片叠加节日流光细边、角标与点击微礼花。</div>
-              </div>
-              <div class="sr-ctrl">
-                <button class="switch" id="sw-fest-ui" type="button" role="switch" aria-checked="true" aria-label="交互组件节日装饰"><i></i></button>
-              </div>
+              <h2 id="fest-title"></h2>
+              <button type="button" id="fest-expand" aria-haspopup="dialog">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+                <span>放大预览</span>
+              </button>
             </div>
           </div>
 
-          <div class="card-group">
-            <div class="card-group-head"><span>中国传统与法定节日 · 5 套</span><small>点击立即实时预览</small></div>
-            <div class="fest-grid-5" id="fest-grid-cn"></div>
+          <div class="fest-gallery">
+            <div class="fest-heading">
+              <h2>主题画廊</h2>
+              <span>选择后立即应用</span>
+            </div>
+            <div id="fest-grid" role="group" aria-label="主题画廊"></div>
           </div>
 
-          <div class="card-group">
-            <div class="card-group-head"><span>国际与四季节日 · 5 套</span><small>暗色 / 纯白主题自动调色</small></div>
-            <div class="fest-grid-5" id="fest-grid-intl"></div>
+          <div class="fest-options">
+            <div class="setting-row" data-search="自动匹配 农历 日期 auto calendar">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h2m3 0h2"/></svg>
+              <div>
+                <h3>跟随日历</h3>
+                <div class="fest-detail" id="fest-date-desc"></div>
+              </div>
+              <button class="switch" id="sw-fest-auto" type="button" role="switch" aria-checked="true" aria-label="跟随日历"><i></i></button>
+            </div>
+            <div class="setting-row fest-level" data-search="动态 飘雪 花瓣 强度 intensity">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkles"/></svg>
+              <div>
+                <h3>插画动效</h3>
+                <div class="fest-detail" id="fest-motion-note"></div>
+              </div>
+              <div class="seg" data-seg="festivalIntensity" role="group" aria-label="插画动效">
+                <button type="button" data-val="subtle">静景</button>
+                <button type="button" data-val="medium">微动</button>
+                <button type="button" data-val="rich">灵动</button>
+              </div>
+            </div>
+            <div class="setting-row" data-search="配色 工作台 ui accents">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg>
+              <h3>工作台节日配色</h3>
+              <button class="switch" id="sw-fest-ui" type="button" role="switch" aria-checked="true" aria-label="工作台节日配色"><i></i></button>
+            </div>
+            <div class="setting-row" data-search="标题栏 节日徽标 badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg>
+              <h3>标题栏节日徽标</h3>
+              <button class="switch" id="sw-fest-badge" type="button" role="switch" aria-checked="true" aria-label="标题栏节日徽标"><i></i></button>
+            </div>
           </div>
+
+          <dialog id="fest-dialog" aria-labelledby="fest-large-title">
+            <div class="fest-dialog-head">
+              <h2 id="fest-large-title" aria-live="polite"></h2>
+              <span id="fest-counter"></span>
+              <button type="button" class="icon-action" id="fest-close" aria-label="关闭预览" autofocus><svg class="icon" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+            </div>
+            <span class="fest-scene" aria-hidden="true"></span>
+            <div class="fest-dialog-actions">
+              <button type="button" class="studio-button" id="fest-prev" aria-label="上一个主题"><svg class="icon" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+              <button type="button" class="studio-button" id="fest-next" aria-label="下一个主题"><svg class="icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+              <span id="fest-large-date"></span>
+              <button type="button" class="studio-button primary" id="fest-apply">应用主题</button>
+            </div>
+          </dialog>
         </section>
 
         <!-- ================= PANE 2: DENSITY & TYPOGRAPHY ================= -->
@@ -1954,6 +1923,7 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
 <script src="../i18n.js"></script>
 <script src="../background-fx.js"></script>
 <script src="../festival-fx.js"></script>
+<script src="./festival.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -2079,11 +2049,12 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
       var raw = window.localStorage.getItem('pancloud-studio-prefs');
       if (raw) {
         var p = JSON.parse(raw);
-        ['lang','density','radius','fontSize','monoFont','islandElevation','motion','festivalEnabled','festivalMode','festivalIntensity','festivalBadge','festivalUiAccents','bgEnabled','bgPreset','bgLive','bgLiveSpeed','bgGlass','bgGlassBlur','bgUiOpacity','bgBlur','bgDim','bgFit','bgCustomUrl','agentModel','agentPerm','agentThinking','compactPct','costLimit','protectMain','defaultRegion','refreshSec','apiEndpoint','alertDesktop','alertSound','dndWindow'].forEach(function (k) {
+        ['lang','density','radius','fontSize','monoFont','islandElevation','motion','bgEnabled','bgPreset','bgLive','bgLiveSpeed','bgGlass','bgGlassBlur','bgUiOpacity','bgBlur','bgDim','bgFit','bgCustomUrl','agentModel','agentPerm','agentThinking','compactPct','costLimit','protectMain','defaultRegion','refreshSec','apiEndpoint','alertDesktop','alertSound','dndWindow'].forEach(function (k) {
           if (p[k] !== undefined) s[k] = p[k];
         });
       }
     } catch (e) {}
+    Object.assign(s, PanCloudFestival.getConfig());
     return s;
   }
 
@@ -2097,7 +2068,7 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
     appearance: { grp: '外观与体验', title: '外观与主题' },
     background: { grp: '外观与体验', title: '桌面背景与壁纸' },
     typography: { grp: '外观与体验', title: '界面密度与排版' },
-    festival:   { grp: '外观与体验', title: '节假日氛围特效' },
+    festival:   { grp: '外观与体验', title: '节日主题' },
     agent:      { grp: '工作台配置', title: 'AI Agent 与 MCP' },
     cloud:      { grp: '工作台配置', title: '云控制台与连接' },
     alerts:     { grp: '通知与效率', title: '告警通知路由' },
@@ -2304,7 +2275,7 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
       theme: state.theme, density: state.density, radius: state.radius, fontSize: state.fontSize,
       monoFont: state.monoFont, islandElevation: state.islandElevation, motion: state.motion,
       festivalEnabled: state.festivalEnabled, festivalMode: state.festivalMode,
-      festivalIntensity: state.festivalIntensity, festivalUiAccents: state.festivalUiAccents,
+      festivalIntensity: state.festivalIntensity, festivalBadge: state.festivalBadge, festivalUiAccents: state.festivalUiAccents,
       bgEnabled: state.bgEnabled, bgPreset: state.bgPreset, bgLive: state.bgLive, bgLiveSpeed: state.bgLiveSpeed, bgGlass: state.bgGlass, bgGlassBlur: state.bgGlassBlur, bgUiOpacity: state.bgUiOpacity, bgBlur: state.bgBlur, bgDim: state.bgDim,
       agentModel: state.agentModel, agentPerm: state.agentPerm, compactPct: state.compactPct,
       costLimit: state.costLimit, protectMain: state.protectMain, defaultRegion: state.defaultRegion,
@@ -2384,43 +2355,10 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
     document.querySelectorAll('.bg-sub-row').forEach(function (r) { r.classList.toggle('is-disabled', !activeOn); });
   }
 
-  function renderFestivalCards() {
-    var api = window.PanCloudFestival;
-    if (!api) return;
-    var light = document.documentElement.getAttribute('data-scheme') === 'light';
-    var autoId = api.detectDateFestival();
-    var activeId = state.festivalMode === 'auto' ? autoId : state.festivalMode;
-    var activeMeta = api.MAP[activeId] || api.LIST[0];
-    var now = new Date();
-    var dateStr = (now.getMonth() + 1) + '月' + now.getDate() + '日';
-
-    $('nav-fest-badge').textContent = state.festivalEnabled ? activeMeta.name : '已关闭';
-    $('fest-power-tag').textContent = state.festivalEnabled ? 'ON' : 'OFF';
-    $('fest-power-tag').className = 'tag-pill ' + (state.festivalEnabled ? 'green' : 'amber');
-    $('fest-status-meta').innerHTML = state.festivalEnabled
-      ? '<i class="dot green pulse"></i><span>已开启 · ' + activeMeta.name + (state.festivalMode === 'auto' ? ' (自动)' : ' (手动)') + '</span>'
-      : '<i class="dot"></i><span>已关闭 · 零粒子运行</span>';
-    $('fest-date-desc').textContent = '今日 ' + dateStr + ' 自动匹配「' + (api.MAP[autoId] ? api.MAP[autoId].name : '圣诞季') + '」；点击下方任意卡片可手动切换预览。';
-
-    function hexRgba(hex, a) {
-      var n = parseInt(hex.replace('#', ''), 16);
-      return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
-    }
-    function cardHtml(f) {
-      var acc = light ? f.accentLight : f.accentDark;
-      var isAct = state.festivalEnabled && activeId === f.id;
-      return '<button class="fest-card' + (isAct ? ' active' : '') + '" type="button" data-pick-fest="' + f.id + '" style="--fc-accent:' + acc + ';--fc-soft:' + hexRgba(acc, light ? 0.11 : 0.15) + ';--fc-bd:' + hexRgba(acc, light ? 0.32 : 0.40) + '">' +
-        '<div class="fc-top"><span class="fc-ico">' + (api.ICONS[f.icon] || '') + '</span><span class="fc-chk">✓</span></div>' +
-        '<div><div class="fc-name">' + f.name + '</div><div class="fc-sub">' + f.sub + '</div><div class="fc-date">' + f.dates + '</div></div>' +
-      '</button>';
-    }
-    var cnGrid = $('fest-grid-cn'), intlGrid = $('fest-grid-intl');
-    cnGrid.classList.toggle('is-disabled', !state.festivalEnabled);
-    intlGrid.classList.toggle('is-disabled', !state.festivalEnabled);
-    document.querySelectorAll('.fest-sub-row').forEach(function (r) { r.classList.toggle('is-disabled', !state.festivalEnabled); });
-    cnGrid.innerHTML = api.LIST.filter(function (f) { return f.region === 'cn'; }).map(cardHtml).join('');
-    intlGrid.innerHTML = api.LIST.filter(function (f) { return f.region === 'intl'; }).map(cardHtml).join('');
-  }
+  var renderFestivalCards = setupFestivalPane(function (patch) {
+    Object.assign(state, patch);
+    applyPreferences(true);
+  });
 
   function syncUI() {
     var meta = THEME_MAP[state.theme] || THEME_MAP.dark;
@@ -2431,7 +2369,7 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
 
     renderThemeCards();
     renderBackgroundCards();
-    renderFestivalCards();
+    renderFestivalCards(state);
     renderPreviewSpark();
     renderTokenReadout();
     renderMcpCards();
@@ -2485,10 +2423,6 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
     $('sw-motion').setAttribute('aria-checked', state.motion === 'reduced' ? 'true' : 'false');
     $('sw-bg-enabled').setAttribute('aria-checked', (state.bgEnabled && state.bgPreset !== 'none') ? 'true' : 'false');
     $('sw-bg-live').setAttribute('aria-checked', state.bgLive ? 'true' : 'false');
-    $('sw-fest-enabled').setAttribute('aria-checked', state.festivalEnabled ? 'true' : 'false');
-    $('sw-fest-auto').setAttribute('aria-checked', state.festivalMode === 'auto' ? 'true' : 'false');
-    $('sw-fest-badge').setAttribute('aria-checked', state.festivalBadge ? 'true' : 'false');
-    $('sw-fest-ui').setAttribute('aria-checked', state.festivalUiAccents ? 'true' : 'false');
     $('sw-thinking').setAttribute('aria-checked', state.agentThinking ? 'true' : 'false');
     $('sw-protect-main').setAttribute('aria-checked', state.protectMain ? 'true' : 'false');
     $('sw-alert-desk').setAttribute('aria-checked', state.alertDesktop ? 'true' : 'false');
@@ -2590,7 +2524,9 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
     var segBtn = e.target.closest('.seg button');
     if (segBtn) {
       var k = segBtn.parentElement.getAttribute('data-seg'), v = segBtn.getAttribute('data-val');
-      state[k] = k === 'refreshSec' ? Number(v) : v; applyPreferences(true); showToast('配置已实时更新并同步', true); return;
+      state[k] = k === 'refreshSec' ? Number(v) : v; applyPreferences(true);
+      if (k !== 'festivalIntensity') showToast('配置已实时更新并同步', true);
+      return;
     }
     var sf = e.target.closest('[data-step-font]');
     if (sf) { state.fontSize = clamp(Math.round((state.fontSize + parseFloat(sf.getAttribute('data-step-font'))) * 2) / 2, 11.5, 16); applyPreferences(true); return; }
@@ -2602,15 +2538,6 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
       applyPreferences(true);
       var bm = window.PanCloudBackground && window.PanCloudBackground.MAP[bid];
       showToast(bid === 'none' ? '已恢复纯净默认背景' : ('已切换背景：' + (bm ? bm.name : bid) + '（三端已同步）'), true);
-      return;
-    }
-    var pf = e.target.closest('[data-pick-fest]');
-    if (pf) {
-      var fid = pf.getAttribute('data-pick-fest');
-      state.festivalEnabled = true; state.festivalMode = fid;
-      applyPreferences(true);
-      var fm = window.PanCloudFestival && window.PanCloudFestival.MAP[fid];
-      showToast('已切换节日特效：' + (fm ? fm.name + ' · ' + fm.sub : fid), true);
       return;
     }
     var pd = e.target.closest('[data-pick-density]'); if (pd) { state.density = pd.getAttribute('data-pick-density'); applyPreferences(true); showToast('界面密度已切换', true); return; }
@@ -2697,21 +2624,6 @@ tr:hover .kbd, .kbd:hover { border-color: var(--primary-border); color: var(--pr
   });
   $('sw-elevation').addEventListener('click', function () { state.islandElevation = !state.islandElevation; applyPreferences(true); });
   $('sw-motion').addEventListener('click', function () { state.motion = state.motion === 'reduced' ? 'full' : 'reduced'; applyPreferences(true); });
-  $('sw-fest-enabled').addEventListener('click', function () {
-    state.festivalEnabled = !state.festivalEnabled; applyPreferences(true);
-    showToast(state.festivalEnabled ? '已开启节假日氛围特效' : '已关闭全部节假日特效（三端已同步）', true);
-  });
-  $('sw-fest-auto').addEventListener('click', function () {
-    var api = window.PanCloudFestival;
-    state.festivalMode = state.festivalMode === 'auto' ? (api ? api.detectDateFestival() : 'christmas') : 'auto';
-    applyPreferences(true);
-    showToast(state.festivalMode === 'auto' ? '已恢复按系统日历自动匹配节日' : '已切换为手动指定节日模式', true);
-  });
-  $('sw-fest-badge').addEventListener('click', function () { state.festivalBadge = !state.festivalBadge; applyPreferences(true); });
-  $('sw-fest-ui').addEventListener('click', function () {
-    state.festivalUiAccents = !state.festivalUiAccents; applyPreferences(true);
-    showToast(state.festivalUiAccents ? '已开启交互组件节日装饰' : '已关闭交互组件节日装饰', true);
-  });
   $('sw-thinking').addEventListener('click', function () { state.agentThinking = !state.agentThinking; applyPreferences(true); });
   $('sw-protect-main').addEventListener('click', function () { state.protectMain = !state.protectMain; applyPreferences(true); });
   $('sw-alert-desk').addEventListener('click', function () { state.alertDesktop = !state.alertDesktop; applyPreferences(true); });

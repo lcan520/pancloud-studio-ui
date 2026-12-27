@@ -1,0 +1,342 @@
+/* Festival illustrations share one frame, from the gallery to the workbench. */
+.fest-scene {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--scene-ink);
+  pointer-events: none;
+}
+.fest-scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+.fest-scene i { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .fest-scene i {
+    position: absolute;
+    display: block;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    color: #ffda82;
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
+    opacity: 0;
+    animation: fest-rise 6s linear infinite;
+  }
+  :root:not([data-motion="reduced"]) .fest-scene:is([data-effect="petal"], [data-effect="snow"], [data-effect="leaf"]) i {
+    color: white;
+    animation-name: fest-fall;
+  }
+  :root:not([data-motion="reduced"]) .fest-scene:is([data-effect="petal"], [data-effect="leaf"]) i {
+    width: 7px;
+    border-radius: 100% 10%;
+    color: #ffd2e0;
+    box-shadow: none;
+  }
+  :root:not([data-motion="reduced"]) .fest-scene[data-effect="leaf"] i { color: #ddffa2; }
+  :root:not([data-motion="reduced"]) .fest-scene[data-effect="star"] i {
+    width: 9px;
+    height: 11px;
+    color: #fff3cb;
+    clip-path: polygon(50% 0, 62% 40%, 100% 50%, 62% 60%, 50% 100%, 38% 60%, 0 50%, 38% 40%);
+    animation-name: fest-glint;
+  }
+  :root:not([data-motion="reduced"]) .fest-hero img { animation: fest-arrive 180ms ease-out; }
+}
+@keyframes fest-arrive { from { opacity: .65; } }
+@keyframes fest-rise {
+  0% { transform: translate(-15px, 34px); }
+  20%, 68% { opacity: .9; }
+  100% { transform: translate(17px, -60px); }
+}
+@keyframes fest-fall {
+  0% { transform: translate(24px, -68px) rotate(-30deg); }
+  18%, 70% { opacity: .9; }
+  100% { transform: translate(-31px, 70px) rotate(290deg); }
+}
+@keyframes fest-glint {
+  0%, 45%, 100% { transform: scale(.4); }
+  20% { opacity: .96; transform: scale(1); }
+}
+
+/* Keep the editor, status colors, and focus indicators in the user's palette. */
+:root[data-festival] { --fest-accent: var(--fest-dark); }
+:root[data-festival][data-scheme="light"] { --fest-accent: var(--fest-light); }
+:root[data-fest-ui="on"] .titlebar {
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--fest-accent) 14%, transparent), transparent 52%) !important;
+}
+:root[data-fest-ui="on"] :is(.pv-card-head, .ed-tab.active, .nav-item.active) {
+  background-color: color-mix(in srgb, var(--fest-accent) 12%, var(--bg-island));
+}
+:root[data-fest-ui="on"] :is(.ed-tab.active, .editor-strip nav a[aria-current])::after {
+  background-color: var(--fest-accent);
+}
+:root[data-fest-ui="on"] :is(.nav-item.active .icon, .titlebar .context-icon) { color: var(--fest-accent); }
+.titlebar .fest-chip {
+  display: inline-flex;
+  align-items: center;
+  color: var(--fest-accent);
+  flex: none;
+  font-size: var(--type-small);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.fest-chip svg, #fest-icon svg { display: block; width: 16px; height: 16px; }
+.titlebar .fest-chip:hover { background: color-mix(in srgb, var(--fest-accent) 14%, transparent); }
+@container bar-start (width >= 45rem) {
+  .titlebar .fest-chip { padding-inline: 7px; }
+}
+@media (max-width: 768px) {
+  .titlebar .fest-chip { display: none; }
+}
+.fest-inset {
+  position: relative;
+  display: block;
+  flex: none;
+  height: 66px;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  text-decoration: none;
+}
+.fest-inset .fest-scene { position: absolute; inset: 0; }
+.fest-inset .fest-caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 14px 8px 6px;
+  text-align: left;
+  color: #fff6df;
+  font-size: var(--type-caption);
+  font-weight: 600;
+  text-shadow: 0 1px 4px #130617;
+  background: linear-gradient(transparent, #110f23ac);
+}
+.fest-inset:hover .fest-caption { text-decoration: underline; text-underline-offset: 2px; }
+.tree-foot-card .fest-inset, .sync-card .fest-inset {
+  margin: -9px -10px 7px;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+.sync-card .fest-inset { margin-bottom: 3px; }
+.ws-env-card .fest-inset, #preset-grid .fest-inset { margin-bottom: 6px; }
+@media (max-height: 680px) {
+  :is(.ws-env-card, .tree-foot-card, .sync-card) .fest-inset { display: none; }
+}
+:root[data-festival] #workspace-view .page-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+#workspace-view .page-heading .fest-inset {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: clamp(90px, 10vw, 136px);
+  border-radius: var(--r-md);
+}
+#workspace-view .fest-scene img, .fest-hero .fest-scene img {
+  position: absolute;
+  right: 0;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 3;
+  mask-image: linear-gradient(90deg, transparent, black 38%);
+}
+#workspace-view .fest-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0 20% 0 0;
+  background: url("assets/festivals/horizon.svg") left center / 100% 100%;
+  mask-image: linear-gradient(90deg, #0009, black 60%, transparent);
+}
+#workspace-view .fest-scene img { mask-image: linear-gradient(90deg, transparent, black 29%); }
+#workspace-view .fest-caption {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  inset: 0;
+  padding: 0 3%;
+  background: linear-gradient(90deg, #120a232b, transparent 60%);
+  font-size: clamp(18px, 1.9vw, 28px);
+  letter-spacing: .05em;
+}
+
+#workspace-view .fest-caption small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 var(--type-small)/1.4 var(--font-ui, system-ui);
+  color: #ffefcf;
+}
+#workspace-view .fest-caption svg { width: 15px; height: 15px; }
+@media (max-width: 768px) {
+  #workspace-view .fest-caption { background: linear-gradient(90deg, #110a24a6, transparent 68%); }
+  #workspace-view .fest-caption small { font-size: 11px; }
+}
+
+/* Settings gallery */
+#pane-festival { container: festival / inline-size; gap: 14px; }
+.fest-heading, .fest-state, .fest-kicker, #fest-expand, .fest-dialog-head, .fest-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.fest-heading { justify-content: space-between; }
+.fest-heading h1 { font-size: 1.3rem; letter-spacing: -.02em; }
+.fest-phone-label { display: none; }
+@media (max-width: 768px) {
+  .fest-heading h1 { display: none; }
+  .fest-heading .fest-phone-label { display: block; font-size: var(--type-small); color: var(--ink-1); }
+}
+.fest-heading h2, .fest-dialog-head h2 { font-size: 1rem; font-weight: 600; }
+.fest-heading > span, .fest-state, .fest-detail, #fest-counter, #fest-large-date {
+  color: var(--ink-3);
+  font-size: var(--type-caption);
+}
+.fest-hero {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(148px, 23cqw, 212px);
+  overflow: hidden;
+  border-radius: var(--r-md);
+  color: #fff6e1;
+}
+.fest-hero .fest-scene,
+.fest-hero::after { position: absolute; z-index: -1; inset: 0; }
+.fest-hero::after {
+  content: "";
+  background: linear-gradient(90deg, #13081b38 0%, transparent 65%);
+  border: 1px solid #fff2;
+  border-radius: inherit;
+}
+.fest-copy { align-self: center; position: relative; padding: 16px clamp(16px, 3.4cqw, 36px); }
+.fest-copy h2 {
+  margin: 8px 0 18px;
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  font-size: clamp(26px, 4.5cqw, 40px);
+  line-height: 1.22;
+  font-weight: 600;
+  letter-spacing: .075em;
+  text-shadow: 0 1px 5px #1603122e;
+}
+.fest-copy:lang(en) h2 { letter-spacing: 0; font-size: clamp(22px, 3.9cqw, 36px); }
+.fest-kicker { font-size: var(--type-small); gap: 6px; font-weight: 550; }
+#fest-dates { padding-left: 9px; border-left: 1px solid #fff5; margin-left: 4px; }
+#fest-dates, #fest-counter, #fest-large-date {
+  font: 450 max(11px, .83rem)/1.25 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+#fest-expand {
+  gap: 5px;
+  min-height: var(--compact-h);
+  border-radius: var(--r-sm);
+  background: #ffffff12;
+  padding: 4px 10px;
+  color: #fff;
+  border: 1px solid #fff6;
+  font-size: var(--type-caption);
+}
+#fest-expand .icon { width: 14px; height: 14px; }
+#fest-expand:hover { background: #ffffff27; }
+#fest-expand:focus-visible { outline-color: white; }
+
+#fest-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 9px;
+  gap: 9px;
+}
+.fest-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  overflow: hidden;
+  color: var(--ink-2);
+  background: var(--bg-well);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-sm);
+  font-size: var(--type-small);
+  font-weight: 500;
+  text-align: left;
+}
+.fest-card img {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: clamp(48px, 9.3cqw, 92px);
+  object-fit: cover;
+  object-position: right center;
+}
+.fest-card span { padding: 6px 8px; overflow-wrap: anywhere; }
+.fest-card .icon { width: 14px; height: 14px; margin-right: 7px; color: var(--primary-hi); stroke-width: 2.6; }
+.fest-card[aria-pressed="false"] .icon { display: none; }
+.fest-card[aria-pressed="false"] span { grid-column: 1 / -1; }
+.fest-card:hover { border-color: var(--ink-3); color: var(--ink-1); }
+.fest-card[aria-pressed="true"] {
+  color: var(--ink-1);
+  background: var(--primary-soft);
+  border-color: var(--primary-hi);
+  box-shadow: 0 0 0 1px var(--primary-hi);
+}
+.fest-options { border-top: 1px solid var(--border-default); }
+.fest-options .setting-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 10px 4px;
+}
+.fest-options .setting-row > .icon { color: var(--ink-3); width: 16px; height: 16px; justify-self: center; }
+.fest-options h3 { font-weight: 500; font-size: var(--type-small); line-height: 1.45; }
+.fest-detail { margin-top: 2px; line-height: 1.4; }
+#fest-dialog {
+  width: min(960px, 100% - 28px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  color: var(--ink-1);
+  background: var(--bg-island);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-popover);
+}
+#fest-dialog::backdrop { background: #050712a6; backdrop-filter: blur(5px); }
+#fest-dialog .fest-scene { aspect-ratio: 3; }
+.fest-dialog-head, .fest-dialog-actions { padding: 10px 14px; }
+#fest-counter, #fest-apply { margin-left: auto; }
+@container festival (width < 560px) {
+  #fest-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .fest-card img { height: 15cqw; }
+  .fest-hero::after { background: linear-gradient(90deg, #160a21aa, #160a215e 42%, transparent 70%); }
+  .fest-kicker { flex-wrap: wrap; max-width: 44%; }
+  #fest-dates { flex-basis: 100%; margin: 0; border: 0; padding: 0; }
+  .fest-copy h2 { max-width: 54%; margin: 6px 0 12px; }
+  .fest-copy { padding: 12px; text-shadow: 0 1px 4px #0e0a21ab; }
+}
+@container festival (width < 420px) {
+  #fest-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .fest-card img { height: 22cqw; }
+  .fest-card span, .fest-card .icon { position: absolute; bottom: 0; color: white; }
+  .fest-card span {
+    width: 100%;
+    padding: 16px 8px 5px;
+    background: linear-gradient(transparent, #140920de);
+    text-shadow: 0 1px 2px #000;
+  }
+  .fest-card .icon { right: 0; bottom: 7px; }
+  .fest-options .fest-level .seg { grid-column: 2 / -1; justify-self: stretch; }
+  .fest-level .seg button { flex: 1; justify-content: center; }
+  .fest-kicker { max-width: 60%; }
+}
+@media (max-width: 560px) {
+  #fest-dialog .fest-scene { aspect-ratio: 2; }
+  #fest-large-date { display: none; }
+  .fest-dialog-actions, .fest-dialog-head { padding: 8px; }
+  #fest-dialog button, .fest-level .seg button { min-height: 40px; min-width: 40px; }
+}
