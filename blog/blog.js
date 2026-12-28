@@ -92,6 +92,9 @@
     var posts = allPosts();
     $('nav-post-total').textContent = posts.length + ' 篇';
     $('stat-posts').textContent = posts.length;
+    if ($('stat-series')) $('stat-series').textContent = SERIES.length;
+    if ($('nav-series-badge')) $('nav-series-badge').textContent = SERIES.length;
+    if ($('series-count-label')) $('series-count-label').textContent = SERIES.length + ' 套深度连载';
     $('stat-saved').textContent = state.savedIds.length;
     $('sb-counts').textContent = posts.length + ' 篇文章';
 
@@ -442,7 +445,7 @@
           '<div class="now-list">' +
             '<div class="now-row"><span>正在构建</span><b>PanCloud Studio v5</b></div>' +
             '<div class="now-row"><span>近期阅读</span><b>《DDIA》数据密集型设计</b></div>' +
-            '<div class="now-row"><span>常驻城市</span><b>中国 · 苏州</b></div>' +
+            '<div class="now-row"><span>常驻城市</span><b>中国 · 重庆</b></div>' +
           '</div>' +
         '</section>' +
         '<section class="side-card">' +

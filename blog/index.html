@@ -114,7 +114,7 @@
     <!-- Left Explorer Island -->
     <aside class="island blog-nav" id="blog-nav" aria-label="博客分类与标签">
       <header class="island-head">
-        <span class="island-title">墨屿志 <small id="nav-post-total">7 篇</small></span>
+        <span class="island-title">墨屿志 <small id="nav-post-total">13 篇</small></span>
         <button class="mob-sheet-close" id="mob-nav-close" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
       </header>
       <div class="nav-scroll">
@@ -129,8 +129,8 @@
           </div>
           <p class="author-bio">记录分布式调度、桌面级 Web 设计系统与 AI 工程化的一线实践。</p>
           <div class="author-stats">
-            <div class="author-stat"><b id="stat-posts">7</b><span>文章</span></div>
-            <div class="author-stat"><b>3</b><span>专栏</span></div>
+            <div class="author-stat"><b id="stat-posts">13</b><span>文章</span></div>
+            <div class="author-stat"><b id="stat-series">4</b><span>专栏</span></div>
             <div class="author-stat"><b id="stat-saved">0</b><span>收藏</span></div>
           </div>
         </section>
@@ -140,7 +140,7 @@
           <div class="nav-grp-label"><span>导航视图</span><span>BLOG</span></div>
           <div class="nav-list" id="nav-views">
             <button class="nav-item active" type="button" data-view="home"><svg class="icon"><use href="#i-book"/></svg><span class="lbl">精选首页</span></button>
-            <button class="nav-item" type="button" data-view="series"><svg class="icon"><use href="#i-layers"/></svg><span class="lbl">专栏系列</span><span class="nav-badge">3</span></button>
+            <button class="nav-item" type="button" data-view="series"><svg class="icon"><use href="#i-layers"/></svg><span class="lbl">专栏系列</span><span class="nav-badge" id="nav-series-badge">4</span></button>
             <button class="nav-item" type="button" data-view="notes"><svg class="icon"><use href="#i-note"/></svg><span class="lbl">技术手记</span><span class="nav-badge">5</span></button>
             <button class="nav-item" type="button" data-view="archive"><svg class="icon"><use href="#i-archive"/></svg><span class="lbl">时间归档</span></button>
             <button class="nav-item" type="button" data-view="about"><svg class="icon"><use href="#i-user"/></svg><span class="lbl">关于与友链</span></button>
@@ -228,7 +228,7 @@
           <!-- VIEW 3: Curated Series -->
           <section class="view-pane" id="view-series">
             <div class="feed-head">
-              <h2><span>专栏系列</span> <small>3 套深度连载</small></h2>
+              <h2><span>专栏系列</span> <small id="series-count-label">4 套深度连载</small></h2>
             </div>
             <div class="series-grid" id="series-grid"></div>
           </section>
@@ -255,7 +255,7 @@
               <div class="about-avatar">LY</div>
               <div class="about-copy">
                 <h1>你好，我是林砚（Lcan）</h1>
-                <p>常驻苏州，专注于云基础设施调度、桌面级 Web 交互设计与 AI 工程工具链。这个博客与 PanCloud Studio 共享同一套设计令牌，致力于把技术写作做得像原生阅读器一样安静、克制、耐看。</p>
+                <p>常驻重庆，专注于云基础设施调度、桌面级 Web 交互设计与 AI 工程工具链。这个博客与 PanCloud Studio 共享同一套设计令牌，致力于把技术写作做得像原生阅读器一样安静、克制、耐看。</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button class="btn primary" id="about-rss-btn" type="button"><svg class="icon"><use href="#i-rss"/></svg><span>订阅 RSS</span></button>

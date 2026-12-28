@@ -118,6 +118,7 @@
     var posts = allPosts().slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
     var totalWords = posts.reduce(function (acc, p) { return acc + (p.words || 0); }, 0);
     $('vh-stat-posts').textContent = posts.length;
+    if ($('vh-stat-series')) $('vh-stat-series').textContent = SERIES.length;
     $('vh-stat-words').textContent = (totalWords / 10000).toFixed(1) + ' 万';
 
     var hero = posts[0];

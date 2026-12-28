@@ -507,6 +507,7 @@ html[data-bg-active="on"] .blog-app .statusbar {
   border-radius: 0 var(--r-md) var(--r-md) 0;
   background: var(--primary-soft); color: var(--ink-1); font-size: 0.96em;
 }
+.prose blockquote p + p { margin-top: 8px; }
 .callout {
   padding: 12px 15px; border-radius: var(--r-md);
   background: var(--cyan-soft); border: 1px solid var(--cyan-border);
@@ -540,6 +541,18 @@ html[data-bg-active="on"] .blog-app .statusbar {
 .syn-str { color: var(--syn-str); }
 .syn-num { color: var(--syn-num); }
 .syn-com { color: var(--syn-com); font-style: italic; }
+.syn-err { color: var(--red-text); font-weight: 600; }
+.syn-warn { color: var(--amber-text); font-weight: 600; }
+.syn-ok { color: var(--green-text); font-weight: 600; }
+.code-block.is-log { border-color: color-mix(in srgb, var(--amber-border) 55%, var(--border-default)); }
+.code-block.is-log .code-head {
+  background: color-mix(in srgb, var(--amber-soft) 36%, var(--bg-island-alt));
+}
+.code-block.is-log .code-head span::before {
+  content: "● "; color: var(--amber-text);
+}
+.code-block.is-log pre { font-size: 12px; line-height: 1.6; }
+.code-block.is-log pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Metric / Spec Table inside Prose */
 .prose-table-wrap { overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--border-subtle); }
@@ -599,7 +612,7 @@ html[data-bg-active="on"] .blog-app .statusbar {
 .comment-item p { font-size: var(--type-small); line-height: 1.55; color: var(--ink-2); }
 
 /* ---------- View 3: Series / Columns ---------- */
-.series-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.series-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .series-card {
   display: flex; flex-direction: column; gap: 12px; padding: 16px;
   border-radius: var(--r-lg); background: var(--bg-island);
@@ -612,7 +625,7 @@ html[data-bg-active="on"] .blog-app .statusbar {
 }
 .series-card h3 { font-size: 15px; font-weight: 680; color: var(--ink-1); }
 .series-card > p { font-size: var(--type-small); color: var(--ink-3); line-height: 1.52; }
-.series-chapters { display: flex; flex-direction: column; gap: 5px; margin-top: auto; }
+.series-chapters { display: flex; flex-direction: column; gap: 5px; padding-top: 4px; }
 .chapter-btn {
   width: 100%; display: flex; align-items: center; gap: 8px; padding: 7px 9px;
   border-radius: var(--r-sm); background: var(--bg-well); border: 1px solid var(--border-subtle);
