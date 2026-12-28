@@ -284,7 +284,7 @@ html[data-bg-active="on"] :is(.titlebar.mob-stage-bar, .mob-side-card) {
   .mob-stage-bar .studio-home { width: 44px; }
   .mob-stage-bar .lang-pill { padding: 0; width: 44px; justify-content: center; }
   .brand-pill, #mode-seg, #open-desktop-link, .mob-side-panel, .mob-stage-bar .lang-pill :is(.lg-chev, .lg-lbl) { display: none; }
-  #app-seg { width: 100%; max-width: 460px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #app-seg { width: 100%; max-width: 460px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #app-seg button { padding-inline: 0; min-height: 36px; font-size: var(--type-small); }
   .stage-body { padding: 0; }
   .single-slot { width: 100%; height: 100%; transform: none !important; }
@@ -305,6 +305,7 @@ html[data-bg-active="on"] :is(.titlebar.mob-stage-bar, .mob-side-card) {
   <symbol id="i-cols" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="16" rx="1.2"/><rect x="16" y="4" width="5" height="16" rx="1.2"/></symbol>
   <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14 20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
 </svg>
 
 <div class="mobile-studio mode-single" id="studio">
@@ -406,6 +407,11 @@ html[data-bg-active="on"] :is(.titlebar.mob-stage-bar, .mob-side-card) {
             <span class="aj-copy"><strong>偏好设置</strong><span>8 款主题 · 16 张壁纸 · 3 种语言</span></span>
             <span class="aj-short">设置</span>
           </button>
+          <button class="app-jump" type="button" data-app="blog">
+            <span aria-hidden="true" class="aj-ico"><svg class="icon"><use href="#i-book"/></svg></span>
+            <span class="aj-copy"><strong>个人博客</strong><span>墨屿志 · 7 篇精选文章</span></span>
+            <span class="aj-short">博客</span>
+          </button>
         </div>
         <div class="device-width">
           <span id="dev-label">屏幕宽度</span>
@@ -440,7 +446,9 @@ html[data-bg-active="on"] :is(.titlebar.mob-stage-bar, .mob-side-card) {
   var APP_URLS = {
     pancloud: '../pancloud-console/index.html',
     agent:    '../code-agent/index.html',
-    settings: '../settings/index.html'
+    settings: '../settings/index.html',
+    blog:     '../blog/index.html',
+    visitor:  '../blog/visitor.html'
   };
   var DEVICES = {
     '375': { w: 375, h: 812 },

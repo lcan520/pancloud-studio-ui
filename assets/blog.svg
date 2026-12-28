@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="192" viewBox="0 0 280 192" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="b-rim" x2="1" y2=".5"><stop stop-color="#c9f7ff"/><stop offset=".55" stop-color="#58cee0"/><stop offset="1" stop-color="#196678"/></linearGradient>
+    <linearGradient id="b-sheet" x2=".9" y2="1"><stop stop-color="#213f4a"/><stop offset="1" stop-color="#1b2029"/></linearGradient>
+    <g id="b-page">
+      <rect x="8" width="132" height="102" rx="7" fill="url(#b-rim)" stroke="#9beaf6"/>
+      <path d="M132 12h8v84l-3 5h-8" fill="#1e7588" stroke="#5ccde0"/>
+      <rect width="132" height="102" rx="7" fill="url(#b-sheet)" stroke="#a3effb" stroke-width="1.8"/>
+      <path d="M1 21h130" stroke="#3c9bb0"/>
+      <g stroke-width="5">
+        <path d="M12 11h.1" stroke="#6bd6e6"/><path d="M22 11h.1" stroke="#9beaf6"/><path d="M32 11h.1" stroke="#7cd9a5"/>
+      </g>
+    </g>
+  </defs>
+  <g id="desk" stroke="#53c7da">
+    <path d="m22 128 148 62 98-44M16 92l136-60 92 42v60l-84 40M78 76v106M26 122V48l54-24" stroke-dasharray="3 4" opacity=".52"/>
+    <path d="M2 148h42l48-22M194 152l44-20h40M190 64l54-24h34" opacity=".58"/>
+    <path d="M21 48h10m-5-5v10m212 18h10m-5-5v10m-88 100h10m-5-5v10"/>
+    <circle cx="44" cy="148" r="3" fill="#1f7b8e"/><circle cx="244" cy="40" r="3" fill="#1f7b8e"/>
+    <path d="m34 136 94-42 116 50-94 42Z" fill="#298a9e" opacity=".2"/>
+  </g>
+  <g id="back-page" transform="matrix(.92 -.41 0 1 92 64)">
+    <use href="#b-page"/>
+    <rect x="14" y="31" width="46" height="24" rx="4" fill="#2c6e80" stroke="#7ce0ef" stroke-width="1.4"/>
+    <path d="M68 36h48M68 46h36M14 67h96M14 78h74M14 89h52" stroke="#69d2e4" stroke-width="3.6"/>
+  </g>
+  <g id="front-page" transform="matrix(.92 -.41 0 1 46 78)">
+    <use href="#b-page"/>
+    <path d="M16 36h56" stroke="#c8f8ff" stroke-width="5"/>
+    <path d="M16 50h96M16 61h84M16 72h92M16 83h58" stroke="#67d0e2" stroke-width="3.5" opacity=".88"/>
+    <rect x="82" y="30" width="32" height="10" rx="5" fill="#3fc4d8" opacity=".45"/>
+  </g>
+  <g id="nib" transform="matrix(.9 .41 0 1 174 88)">
+    <rect x="6" y="-4" width="64" height="52" rx="7" fill="url(#b-rim)" stroke="#9beaf6"/>
+    <rect width="64" height="52" rx="7" fill="#1b7488" stroke="#a6f0fb" stroke-width="1.5"/>
+    <path d="M21 36 33 14l12 22-12-6-12 6Z" fill="#d8fbff" stroke="#ffffff" stroke-width="1.4"/>
+    <circle cx="33" cy="24" r="2.2" fill="#1b7488"/>
+  </g>
+</svg>

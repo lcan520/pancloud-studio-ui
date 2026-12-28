@@ -181,11 +181,11 @@
       '#studio-wallpaper-dim{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .24s ease,background .24s ease;display:none;}' +
       'html[data-bg-active="on"] body{background:transparent!important;}' +
       'html[data-bg-active="on"] #studio-wallpaper,html[data-bg-active="on"] #studio-wallpaper-dim{display:block;opacity:1;}' +
-      'html[data-bg-active="on"] .desktop-app,html[data-bg-active="on"] .agent-app,html[data-bg-active="on"] .settings-app{background:transparent!important;}' +
-      'html[data-bg-active="on"] .desktop-app::before,html[data-bg-active="on"] .agent-app::before,html[data-bg-active="on"] .settings-app::before{opacity:0!important;}' +
+      'html[data-bg-active="on"] .desktop-app,html[data-bg-active="on"] .agent-app,html[data-bg-active="on"] .settings-app,html[data-bg-active="on"] .blog-app,html[data-bg-active="on"] .visitor-app{background:transparent!important;}' +
+      'html[data-bg-active="on"] .desktop-app::before,html[data-bg-active="on"] .agent-app::before,html[data-bg-active="on"] .settings-app::before,html[data-bg-active="on"] .blog-app::before,html[data-bg-active="on"] .visitor-app::before{opacity:0!important;}' +
       'html[data-bg-active="on"] .stripe{background:transparent!important;}' +
 
-      'html[data-bg-active="on"] .titlebar,html[data-bg-active="on"] .statusbar,html[data-bg-active="on"] .mob-tabbar,html[data-bg-active="on"] .mob-cat-rail,html[data-bg-active="on"] .mob-stage-bar{' +
+      'html[data-bg-active="on"] .titlebar,html[data-bg-active="on"] .statusbar,html[data-bg-active="on"] .mob-tabbar,html[data-bg-active="on"] .mob-cat-rail,html[data-bg-active="on"] .mob-stage-bar,html[data-bg-active="on"] .v-header{' +
       'background:color-mix(in srgb,var(--bg-titlebar) var(--bg-glass-bar,84%),transparent)!important;' +
       'backdrop-filter:blur(var(--bg-frost-bar,18px)) saturate(var(--bg-frost-sat,132%));-webkit-backdrop-filter:blur(var(--bg-frost-bar,18px)) saturate(var(--bg-frost-sat,132%));}' +
       'html[data-bg-active="on"] .stripe{' +
@@ -196,7 +196,7 @@
       'background:color-mix(in srgb,var(--bg-island) var(--bg-glass-pct,86%),transparent)!important;' +
       'backdrop-filter:blur(var(--bg-frost-island,16px)) saturate(var(--bg-frost-sat,132%));-webkit-backdrop-filter:blur(var(--bg-frost-island,16px)) saturate(var(--bg-frost-sat,132%));}' +
 
-      'html[data-bg-active="on"] .view-scroll{background:color-mix(in srgb,var(--bg-well) var(--bg-glass-scroll,62%),transparent)!important;}' +
+      'html[data-bg-active="on"] .view-scroll,html[data-bg-active="on"] .blog-scroll{background:color-mix(in srgb,var(--bg-well) var(--bg-glass-scroll,62%),transparent)!important;}' +
       'html[data-bg-active="on"] .stream-scroll{background:transparent!important;}' +
       'html[data-bg-active="on"] .card{background:color-mix(in srgb,var(--bg-island) var(--bg-glass-card,88%),transparent)!important;}' +
 
@@ -226,8 +226,46 @@
       'html[data-bg-active="on"] .df-tab.active,' +
       'html[data-bg-active="on"] .diff-hunk-bar,' +
       'html[data-bg-active="on"] .diff-overview-list,' +
+      'html[data-bg-active="on"] .hero-post,' +
+      'html[data-bg-active="on"] .post-card,' +
+      'html[data-bg-active="on"] .article-header,' +
+      'html[data-bg-active="on"] .prose-card,' +
+      'html[data-bg-active="on"] .series-card,' +
+      'html[data-bg-active="on"] .note-card,' +
+      'html[data-bg-active="on"] .archive-group,' +
+      'html[data-bg-active="on"] .about-hero,' +
+      'html[data-bg-active="on"] .about-panel,' +
+      'html[data-bg-active="on"] .writer-card,' +
+      'html[data-bg-active="on"] .reader-engage,' +
+      'html[data-bg-active="on"] .comments-card,' +
+      'html[data-bg-active="on"] .author-card,' +
+      'html[data-bg-active="on"] .activity-card,' +
+      'html[data-bg-active="on"] .pn-card,' +
       'html[data-bg-active="on"] .shell-in{' +
       'background:color-mix(in srgb,var(--bg-island) var(--bg-ui-pct,86%),transparent)!important;}' +
+
+      /* 1b. Public Visitor Blog top-level cards sit directly over wallpaper & get island frost */
+      'html[data-bg-active="on"] .v-hero-intro,' +
+      'html[data-bg-active="on"] .v-featured,' +
+      'html[data-bg-active="on"] .v-card,' +
+      'html[data-bg-active="on"] .v-series-card,' +
+      'html[data-bg-active="on"] .v-panel,' +
+      'html[data-bg-active="on"] .v-filter-panel,' +
+      'html[data-bg-active="on"] .v-archive-group,' +
+      'html[data-bg-active="on"] .v-note-card,' +
+      'html[data-bg-active="on"] .v-about-card,' +
+      'html[data-bg-active="on"] .v-list-card,' +
+      'html[data-bg-active="on"] .v-guestbook-card,' +
+      'html[data-bg-active="on"] .v-reader-header,' +
+      'html[data-bg-active="on"] .v-prose-card,' +
+      'html[data-bg-active="on"] .v-engage-card,' +
+      'html[data-bg-active="on"] .v-pn-card,' +
+      'html[data-bg-active="on"] .v-comments-card,' +
+      'html[data-bg-active="on"] .v-toc-card,' +
+      'html[data-bg-active="on"] .v-footer-card,' +
+      'html[data-bg-active="on"] .v-rail-btn{' +
+      'background:color-mix(in srgb,var(--bg-island) var(--bg-glass-pct,86%),transparent)!important;' +
+      'backdrop-filter:blur(var(--bg-frost-island,16px)) saturate(var(--bg-frost-sat,132%));-webkit-backdrop-filter:blur(var(--bg-frost-island,16px)) saturate(var(--bg-frost-sat,132%));}' +
 
       /* 2. --bg-island-alt headers, footers, buttons, pills, tabs */
       'html[data-bg-active="on"] .card-foot,' +
@@ -268,6 +306,18 @@
 
       /* 3. --bg-well recessed boxes, inputs, bars, diffs, logs, cards */
       'html[data-bg-active="on"] .card-group,' +
+      'html[data-bg-active="on"] .side-card,' +
+      'html[data-bg-active="on"] .comment-item,' +
+      'html[data-bg-active="on"] .proj-item,' +
+      'html[data-bg-active="on"] .friend-item,' +
+      'html[data-bg-active="on"] .v-mini-note,' +
+      'html[data-bg-active="on"] .v-gb-mini-item,' +
+      'html[data-bg-active="on"] .v-gb-entry,' +
+      'html[data-bg-active="on"] .v-sub-item,' +
+      'html[data-bg-active="on"] .v-about-meta,' +
+      'html[data-bg-active="on"] .v-search-btn,' +
+      'html[data-bg-active="on"] .v-theme-btn,' +
+      'html[data-bg-active="on"] .v-seg,' +
       'html[data-bg-active="on"] .pv-card,' +
       'html[data-bg-active="on"] .sync-card,' +
       'html[data-bg-active="on"] .search-box,' +

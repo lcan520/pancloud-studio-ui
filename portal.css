@@ -171,6 +171,7 @@ h1 { font-size: var(--type-display); line-height: 1.35; letter-spacing: -.025em;
 .agent { --app-color: var(--orange-hi); }
 .settings { --app-color: var(--purple-hi); }
 .mobile { --app-color: var(--green-text); }
+.blog { --app-color: var(--cyan-hi); }
 .spec-panel, dialog {
   background: var(--bg-island);
   border: 1px solid var(--border-island);
@@ -205,6 +206,7 @@ h1 { font-size: var(--type-display); line-height: 1.35; letter-spacing: -.025em;
   opacity: .25;
 }
 .app-card:is(.settings, .mobile) { --art: 33%; min-height: clamp(110px, 14vh, 138px); padding-block: 16px; }
+.app-card.blog { grid-column: 1 / -1; --art: 24%; min-height: clamp(114px, 14.5vh, 142px); padding-block: 16px; }
 .instrument {
   position: absolute;
   z-index: -1;
@@ -246,6 +248,9 @@ h1 { font-size: var(--type-display); line-height: 1.35; letter-spacing: -.025em;
   .instrument .slider-c { --dy: 21px; --lag: 80ms; }
   .instrument .player { --dx: 10px; --dy: 4px; }
   .instrument .stats { --dx: -10px; --dy: -3px; }
+  .instrument .back-page { --dx: 9px; --dy: -6px; }
+  .instrument .front-page { --dx: -11px; --dy: 4px; }
+  .instrument .nib { --dx: 5px; --dy: -7px; --lag: 45ms; }
   .instrument .signal { animation: var(--pulse, none) .66s ease-in-out; }
   @keyframes signal-pass {
     from { stroke-dashoffset: .18; }
@@ -258,6 +263,14 @@ h1 { font-size: var(--type-display); line-height: 1.35; letter-spacing: -.025em;
 .app-copy { min-width: 0; }
 .app-head h2 { font-size: var(--type-title); line-height: 1.35; font-weight: 630; letter-spacing: -.018em; }
 .app-head p { font-size: var(--type-body); line-height: 1.55; color: var(--ink-2); margin-top: 7px; }
+.app-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.app-pills span {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+  border-radius: 99px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-2);
+  background: color-mix(in srgb, var(--app-color) 11%, var(--bg-well));
+  border: 1px solid color-mix(in srgb, var(--app-color) 28%, var(--border-subtle));
+}
+.list .app-pills { display: none; }
 .app-card:is(.settings, .mobile) h2 { font-size: 1.18rem; }
 .app-card:is(.settings, .mobile) p { margin-top: 4px; font-size: var(--type-small); }
 .app-foot { gap: 12px; font-size: var(--type-small); }

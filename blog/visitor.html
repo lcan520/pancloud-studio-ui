@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>墨屿志 · 林砚的个人博客</title>
+  <meta name="description" content="墨屿志 · 林砚的个人技术与设计博客，记录分布式调度、桌面级 Web 设计系统与 AI 工程实践。">
+  <link rel="icon" href="../assets/pancloud.svg">
+  <script src="../studio.js"></script>
+  <link rel="stylesheet" href="../studio.css">
+  <link rel="stylesheet" href="./visitor.css">
+  <link rel="stylesheet" href="../festival.css">
+</head>
+<body>
+<!-- Inline SVG Icon Sprite -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h12"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4m0 0 6-6m-6 6 6 6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.4 4.8 13.5A4.8 4.8 0 0 1 11.6 6.7l.4.4.4-.4a4.8 4.8 0 0 1 6.8 6.8L12 20.4Z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-3.8L6 21V4.5Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5.5" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-toc" viewBox="0 0 24 24"><path d="M4 6h16M4 11h11M4 16h14M4 21h9"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 14a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.5 12h-2M21.5 12h-2M6.2 6.2 4.8 4.8M19.2 19.2l-1.4-1.4M17.8 6.2l1.4-1.4M4.8 19.2l1.4-1.4"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16M8.5 20h7"/></symbol>
+  <symbol id="i-studio" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M3 10h6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6H20M8.5 12H20M8.5 18H20M4 6h.5M4 12h.5M4 18h.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.9 7.6-4.3M8.2 13.1l7.6 4.3"/></symbol>
+</svg>
+
+<div class="visitor-app" id="v-app">
+  <!-- 1. Floating Frosted Public Navbar -->
+  <header class="v-header" id="v-header">
+    <div class="v-header-inner">
+      <a class="v-brand" href="#home" data-v-nav="home" aria-label="墨屿志首页">
+        <span class="v-logo">LY</span>
+        <span class="v-brand-text">
+          <strong>墨屿志</strong>
+          <small>林砚的博客</small>
+        </span>
+      </a>
+
+      <nav class="v-nav" id="v-nav" aria-label="主导航">
+        <button class="v-nav-link active" type="button" data-v-nav="home">精选首页</button>
+        <button class="v-nav-link" type="button" data-v-nav="articles">全部文章</button>
+        <button class="v-nav-link" type="button" data-v-nav="series">专栏系列</button>
+        <button class="v-nav-link" type="button" data-v-nav="notes">技术手记</button>
+        <button class="v-nav-link" type="button" data-v-nav="about">关于与留言</button>
+      </nav>
+
+      <div class="v-actions" id="v-actions">
+        <button class="v-search-btn" id="v-search-btn" type="button" aria-label="搜索文章或主题" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <span class="v-search-lbl">搜索文章…</span>
+          <span class="v-kbd"><span data-modifier>Ctrl</span> K</span>
+        </button>
+
+        <button class="v-theme-btn" id="theme-toggle" type="button" aria-haspopup="true" aria-expanded="false" title="切换外观主题">
+          <span class="swatch-ring"></span>
+          <span id="theme-pill-name">Islands Dark</span>
+          <svg class="icon chev"><use href="#i-chevron-down"/></svg>
+        </button>
+
+        <a class="v-studio-link" href="./index.html" title="切换到作者工作台">
+          <svg class="icon"><use href="#i-studio"/></svg>
+          <span>工作台</span>
+        </a>
+
+        <button class="v-mob-btn" id="v-mob-menu-btn" type="button" aria-label="打开导航菜单" aria-expanded="false">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Expandable Nav Drawer -->
+    <div class="v-mob-drawer" id="v-mob-drawer" hidden>
+      <div class="v-mob-links">
+        <button class="v-mob-link active" type="button" data-v-nav="home">精选首页</button>
+        <button class="v-mob-link" type="button" data-v-nav="articles">全部文章</button>
+        <button class="v-mob-link" type="button" data-v-nav="series">专栏系列</button>
+        <button class="v-mob-link" type="button" data-v-nav="notes">技术手记</button>
+        <button class="v-mob-link" type="button" data-v-nav="about">关于与留言</button>
+      </div>
+      <div class="v-mob-drawer-foot">
+        <a class="v-btn sm" href="./index.html"><svg class="icon"><use href="#i-studio"/></svg><span>作者工作台</span></a>
+        <a class="v-btn sm" href="../settings/index.html"><span>外观与壁纸设置</span></a>
+      </div>
+    </div>
+
+    <!-- Pinned Live Reading Progress Bar -->
+    <div class="v-progress" id="v-progress" aria-hidden="true"><i id="v-progress-fill"></i></div>
+  </header>
+
+  <!-- 2. Main Editorial Stage -->
+  <main class="v-main" id="v-main">
+    <!-- VIEW 1: Editorial Home -->
+    <section class="v-view active" id="view-home">
+      <div class="v-wrap">
+        <!-- Asymmetric Magazine Hero -->
+        <div class="v-hero">
+          <div class="v-hero-intro">
+            <div class="v-eyebrow"><i class="v-live-dot" aria-hidden="true"></i><span>2026 冬季刊 · 持续更新中</span></div>
+            <h1>在克制的像素与系统里，<br>记录长久有效的工程思考。</h1>
+            <p class="v-hero-lead">你好，我是林砚（Lcan），常驻苏州的云基础设施架构师与界面设计师。这里沉淀我在分布式 GPU 调度、桌面级 Web 设计系统与 AI 工程实践中的一手复盘。</p>
+            <div class="v-hero-stats">
+              <div class="v-stat"><b id="vh-stat-posts">7</b><span>篇深度长文</span></div>
+              <div class="v-stat"><b>3</b><span>套连载专栏</span></div>
+              <div class="v-stat"><b>5</b><span>篇技术手记</span></div>
+              <div class="v-stat"><b id="vh-stat-words">1.8 万</b><span>累计字数</span></div>
+            </div>
+            <div class="v-hero-cta">
+              <button class="v-btn primary" id="vh-read-featured" type="button"><span>阅读置顶长文</span><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+              <button class="v-btn" id="vh-sub-jump" type="button"><svg class="icon"><use href="#i-rss"/></svg><span>订阅更新</span></button>
+              <button class="v-btn ghost" type="button" data-v-nav="about"><span>访客留言板</span></button>
+            </div>
+          </div>
+
+          <div id="v-featured-slot"></div>
+        </div>
+
+        <!-- Latest Articles Section -->
+        <section class="v-section">
+          <header class="v-sec-head">
+            <div>
+              <h2>最新文章</h2>
+              <p>从底层调度到界面美学，每一篇均来自真实生产打磨</p>
+            </div>
+            <div class="v-sec-actions">
+              <div class="v-cat-pills" id="v-home-cats"></div>
+              <button class="v-link-more" type="button" data-v-nav="articles"><span>全部文章</span><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </header>
+          <div class="v-post-grid" id="v-home-grid"></div>
+        </section>
+
+        <!-- Curated Series Strip -->
+        <section class="v-section">
+          <header class="v-sec-head">
+            <div>
+              <h2>精选专栏系列</h2>
+              <p>按主题系统化整理的深度连载，适合周末整段阅读</p>
+            </div>
+            <button class="v-link-more" type="button" data-v-nav="series"><span>浏览专栏</span><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+          </header>
+          <div class="v-series-grid" id="v-home-series"></div>
+        </section>
+
+        <!-- Two-Column Bento: Recent TIL Notes + Visitor Guestbook Highlights -->
+        <section class="v-section v-bento-two">
+          <div class="v-panel">
+            <header class="v-panel-head">
+              <div>
+                <h3>最近的技术手记</h3>
+                <span>TIL · 简短可复用的工程技巧</span>
+              </div>
+              <button class="v-link-more" type="button" data-v-nav="notes"><span>全部 5 篇</span><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            </header>
+            <div class="v-mini-notes" id="v-home-notes"></div>
+          </div>
+
+          <div class="v-panel">
+            <header class="v-panel-head">
+              <div>
+                <h3>访客留言墙</h3>
+                <span>路过读完文章的朋友们留下的脚印</span>
+              </div>
+              <button class="v-link-more" type="button" data-v-nav="about"><span>去留个言</span><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            </header>
+            <div class="v-mini-guestbook" id="v-home-guestbook"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW 2: All Articles & Archive -->
+    <section class="v-view" id="view-articles">
+      <div class="v-wrap">
+        <header class="v-page-hero">
+          <div class="v-page-kicker">ARCHIVE &amp; ESSAYS</div>
+          <h1>全部文章</h1>
+          <p id="v-articles-sub">共收录 7 篇原创技术与设计长文，支持按分类、标签或收藏快速筛选。</p>
+        </header>
+
+        <div class="v-filter-panel">
+          <div class="v-filter-top">
+            <div class="v-cat-pills" id="v-art-cats"></div>
+            <div class="v-filter-right">
+              <div class="v-seg" id="v-art-sort" role="group" aria-label="排序方式">
+                <button class="active" type="button" data-sort="latest">最新</button>
+                <button type="button" data-sort="popular">热门</button>
+                <button type="button" data-sort="saved">已收藏</button>
+              </div>
+              <div class="v-seg" id="v-art-layout" role="group" aria-label="视图切换">
+                <button class="active" type="button" data-layout="grid" aria-label="卡片视图"><svg class="icon"><use href="#i-grid"/></svg></button>
+                <button type="button" data-layout="timeline" aria-label="时间线视图"><svg class="icon"><use href="#i-list"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="v-tag-row" id="v-art-tags"></div>
+        </div>
+
+        <div id="v-articles-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Series -->
+    <section class="v-view" id="view-series">
+      <div class="v-wrap">
+        <header class="v-page-hero">
+          <div class="v-page-kicker">CURATED SERIES</div>
+          <h1>专栏系列</h1>
+          <p>围绕桌面设计系统、GPU 调度架构与无框架工程工具链的三套主题连载。</p>
+        </header>
+        <div class="v-series-grid is-full" id="v-series-full"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Technical Notes (TIL) -->
+    <section class="v-view" id="view-notes">
+      <div class="v-wrap v-wrap-narrow">
+        <header class="v-page-hero">
+          <div class="v-page-kicker">TODAY I LEARNED</div>
+          <h1>技术手记</h1>
+          <p>日常开发中值得记录的 CSS、HTML、Git 与动效短笔记，每条附可直接复制的代码片段。</p>
+        </header>
+        <div class="v-notes-stream" id="v-notes-full"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: About, Projects, Blogroll & Visitor Guestbook -->
+    <section class="v-view" id="view-about">
+      <div class="v-wrap v-wrap-narrow">
+        <section class="v-about-card">
+          <div class="v-about-head">
+            <span class="v-about-avatar">LY</span>
+            <div class="v-about-copy">
+              <div class="v-eyebrow"><i class="v-live-dot" aria-hidden="true"></i><span>常驻中国 · 苏州</span></div>
+              <h1>林砚 · Lcan</h1>
+              <p>专注云基础设施调度、桌面级 Web 交互设计与 AI 工程工具链。相信克制的排版、清晰的层次与经得起时间检验的代码，能让屏幕前的每一分钟都更平静高效。</p>
+            </div>
+          </div>
+          <div class="v-about-meta">
+            <div class="v-about-kv"><span>正在构建</span><b>PanCloud Studio v5</b></div>
+            <div class="v-about-kv"><span>近期阅读</span><b>《DDIA》数据密集型设计</b></div>
+            <div class="v-about-kv"><span>联系邮箱</span><b>lcan@pancloud.studio</b></div>
+          </div>
+          <div class="v-about-btns">
+            <button class="v-btn primary" id="v-about-rss" type="button"><svg class="icon"><use href="#i-rss"/></svg><span>订阅 RSS</span></button>
+            <button class="v-btn" id="v-about-email" type="button"><svg class="icon"><use href="#i-copy"/></svg><span>复制邮箱</span></button>
+            <a class="v-btn ghost" href="./index.html"><svg class="icon"><use href="#i-studio"/></svg><span>进入作者工作台</span></a>
+          </div>
+        </section>
+
+        <div class="v-two-col" id="v-about-cards"></div>
+
+        <!-- Interactive Visitor Guestbook -->
+        <section class="v-guestbook-card" id="guestbook-section">
+          <header class="v-gb-head">
+            <div>
+              <h2>访客留言板</h2>
+              <p>欢迎留下你的想法、问题、阅读感受，或交换友情链接。</p>
+            </div>
+            <span class="v-count-pill" id="v-gb-count">3 条留言</span>
+          </header>
+          <form class="v-gb-form" id="v-gb-form" autocomplete="off">
+            <div class="v-gb-inputs">
+              <input class="v-input" id="v-gb-name" type="text" placeholder="你的称呼（必填）" required>
+              <input class="v-input" id="v-gb-role" type="text" placeholder="城市或身份（选填，如：上海 · 工程师）">
+            </div>
+            <textarea class="v-textarea" id="v-gb-text" placeholder="写点什么吧… 留言将即时保存在本地浏览器中。" required></textarea>
+            <div class="v-gb-foot">
+              <span class="v-gb-hint">支持游客免登录直接留言 · 尊重友善交流</span>
+              <button class="v-btn primary" type="submit"><svg class="icon"><use href="#i-message"/></svg><span>发布留言</span></button>
+            </div>
+          </form>
+          <div class="v-gb-list" id="v-gb-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW 6: Distraction-Free Immersive Article Reader -->
+    <section class="v-view" id="view-reader">
+      <div class="v-reader-layout" id="v-reader-layout" data-font="md">
+        <!-- Left Sticky Mini Floating Rail -->
+        <aside class="v-rail" id="v-reader-rail" aria-label="文章阅读工具"></aside>
+
+        <!-- Center Golden-Measure Article -->
+        <article class="v-article" id="v-reader-article"></article>
+
+        <!-- Right Sticky Minimal TOC -->
+        <aside class="v-toc-aside" id="v-reader-toc" aria-label="文章目录"></aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3. Serene Public Editorial Footer -->
+  <footer class="v-footer" id="v-footer">
+    <div class="v-wrap">
+      <div class="v-footer-card">
+        <div class="v-footer-sub">
+          <div class="v-footer-sub-copy">
+            <span class="v-page-kicker">NEWSLETTER &amp; RSS</span>
+            <h3>订阅「墨屿志」月度长文</h3>
+            <p>每月精选 2 篇架构与设计长文，零广告直达。</p>
+          </div>
+          <form class="v-footer-form" id="v-footer-sub-form" autocomplete="off">
+            <input class="v-input" id="v-footer-email" type="email" placeholder="输入你的邮箱 you@domain.com">
+            <button class="v-btn primary" type="submit">免费订阅</button>
+          </form>
+        </div>
+
+        <div class="v-footer-bottom">
+          <div class="v-footer-brand">
+            <span class="v-logo sm">LY</span>
+            <span>© 2026 墨屿志 · 林砚 · 基于 PanCloud Studio 设计系统</span>
+          </div>
+          <div class="v-footer-links">
+            <button type="button" data-v-nav="articles">文章归档</button>
+            <button type="button" data-v-nav="series">专栏</button>
+            <button type="button" data-v-nav="about">留言板</button>
+            <a href="./index.html">作者工作台 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Reader Floating Action Bar & Mobile TOC Sheet -->
+  <div class="v-mob-reader-bar" id="v-mob-reader-bar" aria-label="文章快捷操作"></div>
+  <div class="v-toc-backdrop" id="v-toc-backdrop"></div>
+  <aside class="v-mob-toc-sheet" id="v-mob-toc-sheet" aria-label="文章目录">
+    <header class="v-mob-toc-head">
+      <strong>文章目录</strong>
+      <button class="v-icon-close" id="v-mob-toc-close" type="button" aria-label="关闭目录"><svg class="icon"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="v-mob-toc-body" id="v-mob-toc-body"></div>
+  </aside>
+</div>
+
+<!-- Shared Theme Popover, Reader Command Palette & Toast -->
+<div class="popover" id="popover"></div>
+<dialog class="modal-overlay" id="cmd-modal" aria-label="搜索文章与主题">
+  <div class="cmd-modal">
+    <div class="cmd-in">
+      <svg class="icon" style="color:var(--primary-hi)"><use href="#i-search"/></svg>
+      <input id="cmd-input" type="text" placeholder="搜索文章标题、标签、专栏或切换主题…" autocomplete="off">
+      <button class="v-kbd" type="button" data-dismiss>ESC</button>
+    </div>
+    <div class="cmd-list" id="cmd-list"></div>
+  </div>
+</dialog>
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+<script src="./blog-data.js"></script>
+<script src="./visitor.js"></script>
+<script src="../i18n.js"></script>
+<script src="../background-fx.js"></script>
+<script src="../festival-fx.js"></script>
+</body>
+</html>

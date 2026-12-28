@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>墨屿志 · 个人博客 · PanCloud Studio</title>
+  <meta name="description" content="墨屿志 · 系统架构、界面设计与 AI 工程实践个人博客">
+  <link rel="icon" href="../assets/pancloud.svg">
+  <script src="../studio.js"></script>
+  <link rel="stylesheet" href="../studio.css">
+  <link rel="stylesheet" href="../workbench.css">
+  <link rel="stylesheet" href="./blog.css">
+  <link rel="stylesheet" href="../festival.css">
+</head>
+<body>
+<!-- Shared Inline SVG Sprite -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h12"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 13h4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 4.5-1 11-11a2.2 2.2 0 0 0-3.1-3.1l-11 11L4 20Z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6H20M8.5 12H20M8.5 18H20M4 6h.5M4 12h.5M4 18h.5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-3.8L6 21V4.5Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.4 4.8 13.5A4.8 4.8 0 0 1 11.6 6.7l.4.4.4-.4a4.8 4.8 0 0 1 6.8 6.8L12 20.4Z"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-toc" viewBox="0 0 24 24"><path d="M4 6h16M4 11h11M4 16h14M4 21h9"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5.5" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 5.5h3M11.5 18.5h1"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.8l2 2h8.2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-11Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></symbol>
+</svg>
+
+<div class="blog-app" id="app">
+  <!-- 1. Unified Compact Titlebar -->
+  <header class="titlebar">
+    <div class="tb-left">
+      <a class="studio-home" href="../index.html" target="_top" title="返回原型工作台" aria-label="返回原型工作台"></a>
+      <span class="workspace-name">个人博客</span>
+      <button class="mob-icon-btn" id="mob-nav-btn" type="button" aria-label="打开博客目录">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+      <button class="blog-site-pill" id="site-btn" type="button" aria-haspopup="true" aria-expanded="false">
+        <i class="dot" aria-hidden="true"></i>
+        <strong>墨屿志 · 林砚</strong>
+        <svg class="icon chev"><use href="#i-chevron-down"/></svg>
+      </button>
+    </div>
+
+    <div class="tb-center">
+      <button class="cmd-bar" id="cmd-btn" type="button" aria-label="搜索文章、标签或专栏" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <span class="ph">搜索文章、标签、专栏或切换主题…</span>
+        <span class="ph-short">搜索文章…</span>
+        <span class="kbd"><span data-modifier>Ctrl</span> K</span>
+      </button>
+    </div>
+
+    <div class="tb-right">
+      <button class="mob-icon-btn" id="mob-search-btn" type="button" aria-label="搜索文章">
+        <svg class="icon"><use href="#i-search"/></svg>
+      </button>
+      <button class="mob-icon-btn" id="mob-toc-btn" type="button" aria-label="目录与信息">
+        <svg class="icon"><use href="#i-toc"/></svg>
+      </button>
+      <button class="tb-toggle-btn" id="focus-toggle" type="button" title="专注阅读模式 (Alt+F)">
+        <svg class="icon"><use href="#i-focus"/></svg>
+        <span>专注阅读</span>
+      </button>
+      <button class="theme-pill" id="theme-toggle" type="button" aria-haspopup="true" aria-expanded="false" title="外观主题">
+        <span class="swatch-ring"></span>
+        <span id="theme-pill-name">Islands Dark</span>
+        <svg class="icon chev"><use href="#i-chevron-down"/></svg>
+      </button>
+      <a class="cross-link" href="../settings/index.html" title="偏好设置">
+        <svg class="icon"><use href="#i-gear"/></svg>
+        <span>偏好设置</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. Workbench Body (Stripe + Left Nav Island + Main Editorial Island + Right TOC Island) -->
+  <div class="workbench">
+    <aside class="stripe" aria-label="博客导航条">
+      <div class="stripe-group">
+        <button class="stripe-btn is-toggle is-open" id="st-nav-toggle" type="button" title="折叠/展开侧栏 (Alt+1)"><svg class="icon"><use href="#i-folder"/></svg></button>
+        <div class="stripe-sep"></div>
+        <button class="stripe-btn active" type="button" data-view="home" title="精选首页"><svg class="icon"><use href="#i-book"/></svg></button>
+        <button class="stripe-btn" type="button" data-view="series" title="专栏系列"><svg class="icon"><use href="#i-layers"/></svg></button>
+        <button class="stripe-btn" type="button" data-view="notes" title="技术手记"><svg class="icon"><use href="#i-note"/></svg></button>
+        <button class="stripe-btn" type="button" data-view="archive" title="时间归档"><svg class="icon"><use href="#i-archive"/></svg></button>
+        <button class="stripe-btn" type="button" data-view="about" title="关于作者"><svg class="icon"><use href="#i-user"/></svg></button>
+      </div>
+      <div class="stripe-group">
+        <button class="stripe-btn" type="button" data-view="write" title="写作草稿台"><svg class="icon"><use href="#i-pen"/></svg></button>
+        <button class="stripe-btn is-toggle is-open" id="st-right-toggle" type="button" title="目录与阅读信息 (Alt+2)"><svg class="icon"><use href="#i-toc"/></svg></button>
+        <div class="stripe-sep"></div>
+        <a class="stripe-btn" href="./visitor.html" title="预览游客访问页"><svg class="icon"><use href="#i-globe"/></svg></a>
+        <a class="stripe-btn" href="../mobile/index.html?app=blog" title="移动体验台预览"><svg class="icon"><use href="#i-phone"/></svg></a>
+        <a class="stripe-btn" href="../settings/index.html" title="偏好设置"><svg class="icon"><use href="#i-gear"/></svg></a>
+      </div>
+    </aside>
+
+    <!-- Left Explorer Island -->
+    <aside class="island blog-nav" id="blog-nav" aria-label="博客分类与标签">
+      <header class="island-head">
+        <span class="island-title">墨屿志 <small id="nav-post-total">7 篇</small></span>
+        <button class="mob-sheet-close" id="mob-nav-close" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="nav-scroll">
+        <!-- Author Mini Profile -->
+        <section class="author-card">
+          <div class="author-top">
+            <span class="author-avatar">LY</span>
+            <div class="author-meta">
+              <strong>林砚 · Lcan</strong>
+              <span>架构师 &amp; 界面设计师</span>
+            </div>
+          </div>
+          <p class="author-bio">记录分布式调度、桌面级 Web 设计系统与 AI 工程化的一线实践。</p>
+          <div class="author-stats">
+            <div class="author-stat"><b id="stat-posts">7</b><span>文章</span></div>
+            <div class="author-stat"><b>3</b><span>专栏</span></div>
+            <div class="author-stat"><b id="stat-saved">0</b><span>收藏</span></div>
+          </div>
+        </section>
+
+        <!-- Primary Navigation -->
+        <div>
+          <div class="nav-grp-label"><span>导航视图</span><span>BLOG</span></div>
+          <div class="nav-list" id="nav-views">
+            <button class="nav-item active" type="button" data-view="home"><svg class="icon"><use href="#i-book"/></svg><span class="lbl">精选首页</span></button>
+            <button class="nav-item" type="button" data-view="series"><svg class="icon"><use href="#i-layers"/></svg><span class="lbl">专栏系列</span><span class="nav-badge">3</span></button>
+            <button class="nav-item" type="button" data-view="notes"><svg class="icon"><use href="#i-note"/></svg><span class="lbl">技术手记</span><span class="nav-badge">5</span></button>
+            <button class="nav-item" type="button" data-view="archive"><svg class="icon"><use href="#i-archive"/></svg><span class="lbl">时间归档</span></button>
+            <button class="nav-item" type="button" data-view="about"><svg class="icon"><use href="#i-user"/></svg><span class="lbl">关于与友链</span></button>
+            <button class="nav-item" type="button" data-view="write"><svg class="icon"><use href="#i-pen"/></svg><span class="lbl">写作草稿台</span></button>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div>
+          <div class="nav-grp-label"><span>文章分类</span><span>CATEGORIES</span></div>
+          <div class="nav-list" id="nav-cats"></div>
+        </div>
+
+        <!-- Tags Cloud -->
+        <div>
+          <div class="nav-grp-label"><span>精选标签</span><span>TAGS</span></div>
+          <div class="tag-cloud" id="nav-tags"></div>
+        </div>
+
+        <!-- 12-week Writing Heatmap -->
+        <section class="activity-card">
+          <div class="activity-head"><span>近 12 周写作脉搏</span><b>42 次提交</b></div>
+          <div class="heatmap" id="heatmap" aria-hidden="true"></div>
+        </section>
+
+        <div class="mob-cross-nav">
+          <a class="mob-cross-btn" href="./visitor.html"><svg class="icon"><use href="#i-globe"/></svg><span>游客访问页</span></a>
+          <a class="mob-cross-btn" href="../settings/index.html"><svg class="icon"><use href="#i-gear"/></svg><span>偏好设置</span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="resizer-v" id="nav-resizer" title="拖拽调节侧栏宽度（双击复位）"></div>
+
+    <!-- Center Main Editorial Island -->
+    <main class="island blog-main">
+      <div class="editor-tabs-bar">
+        <div class="editor-tabs" id="editor-tabs" role="tablist">
+          <button class="ed-tab active" type="button" data-view="home" role="tab"><svg class="icon"><use href="#i-book"/></svg><span>精选首页</span></button>
+          <button class="ed-tab is-reader-tab" id="reader-tab" type="button" data-view="reader" role="tab" hidden><svg class="icon"><use href="#i-note"/></svg><span id="reader-tab-title">文章阅读</span><i class="ed-tab-close" id="reader-tab-close" role="button" aria-label="关闭文章标签">×</i></button>
+          <button class="ed-tab" type="button" data-view="series" role="tab"><svg class="icon"><use href="#i-layers"/></svg><span>专栏系列</span></button>
+          <button class="ed-tab" type="button" data-view="notes" role="tab"><svg class="icon"><use href="#i-sparkles"/></svg><span>技术手记</span></button>
+          <button class="ed-tab" type="button" data-view="archive" role="tab"><svg class="icon"><use href="#i-archive"/></svg><span>归档</span></button>
+          <button class="ed-tab" type="button" data-view="about" role="tab"><svg class="icon"><use href="#i-user"/></svg><span>关于</span></button>
+        </div>
+        <div class="editor-actions">
+          <a class="btn sm" href="./visitor.html" title="以游客视角打开公开博客主页"><svg class="icon"><use href="#i-globe"/></svg><span>游客预览</span></a>
+          <button class="btn sm primary" id="open-write-btn" type="button"><svg class="icon"><use href="#i-pen"/></svg><span>写文章</span></button>
+        </div>
+      </div>
+
+      <div class="read-progress" id="read-progress" aria-hidden="true"><i id="read-progress-fill"></i></div>
+
+      <div class="blog-scroll" id="blog-scroll">
+        <div class="blog-container">
+          <!-- VIEW 1: Editorial Home -->
+          <section class="view-pane active" id="view-home">
+            <div class="active-filter-bar" id="active-filter-bar">
+              <span id="active-filter-text"></span>
+              <button type="button" id="clear-filter-btn">清除筛选</button>
+            </div>
+            <div id="hero-slot"></div>
+            <div class="feed-head">
+              <h2><span id="feed-heading">最新文章</span> <small id="feed-count">7 篇</small></h2>
+              <div class="feed-tools">
+                <div class="seg sm" id="sort-seg" role="group" aria-label="排序方式">
+                  <button class="active" type="button" data-sort="latest">最新</button>
+                  <button type="button" data-sort="popular">热门</button>
+                  <button type="button" data-sort="saved">收藏</button>
+                </div>
+                <div class="seg sm" id="layout-seg" role="group" aria-label="视图切换">
+                  <button class="active" type="button" data-layout="grid" aria-label="网格视图"><svg class="icon"><use href="#i-grid"/></svg></button>
+                  <button type="button" data-layout="list" aria-label="列表视图"><svg class="icon"><use href="#i-list"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="post-grid" id="post-grid"></div>
+          </section>
+
+          <!-- VIEW 2: Immersive Article Reader -->
+          <section class="view-pane" id="view-reader">
+            <div class="reader-shell" id="reader-shell" data-font="md"></div>
+          </section>
+
+          <!-- VIEW 3: Curated Series -->
+          <section class="view-pane" id="view-series">
+            <div class="feed-head">
+              <h2><span>专栏系列</span> <small>3 套深度连载</small></h2>
+            </div>
+            <div class="series-grid" id="series-grid"></div>
+          </section>
+
+          <!-- VIEW 4: Technical Notes (TIL) -->
+          <section class="view-pane" id="view-notes">
+            <div class="feed-head">
+              <h2><span>技术手记</span> <small>TIL · 工程碎片</small></h2>
+            </div>
+            <div class="notes-list" id="notes-list"></div>
+          </section>
+
+          <!-- VIEW 5: Timeline Archive -->
+          <section class="view-pane" id="view-archive">
+            <div class="feed-head">
+              <h2><span>时间归档</span> <small id="archive-total">2026</small></h2>
+            </div>
+            <div id="archive-list" style="display:flex;flex-direction:column;gap:12px"></div>
+          </section>
+
+          <!-- VIEW 6: About & Projects & Blogroll -->
+          <section class="view-pane" id="view-about">
+            <section class="about-hero">
+              <div class="about-avatar">LY</div>
+              <div class="about-copy">
+                <h1>你好，我是林砚（Lcan）</h1>
+                <p>常驻苏州，专注于云基础设施调度、桌面级 Web 交互设计与 AI 工程工具链。这个博客与 PanCloud Studio 共享同一套设计令牌，致力于把技术写作做得像原生阅读器一样安静、克制、耐看。</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn primary" id="about-rss-btn" type="button"><svg class="icon"><use href="#i-rss"/></svg><span>订阅 RSS</span></button>
+                <button class="btn" id="about-email-btn" type="button"><svg class="icon"><use href="#i-copy"/></svg><span>复制邮箱</span></button>
+              </div>
+            </section>
+            <div class="about-grid" id="about-grid"></div>
+          </section>
+
+          <!-- VIEW 7: Live Markdown Draft Studio -->
+          <section class="view-pane" id="view-write">
+            <div class="feed-head">
+              <h2><span>写作草稿台</span> <small>Markdown 实时预览 · 本地持久化</small></h2>
+              <div class="feed-tools">
+                <button class="btn sm" id="draft-save-btn" type="button">保存草稿</button>
+                <button class="btn sm primary" id="draft-publish-btn" type="button">发布到博客</button>
+              </div>
+            </div>
+            <div class="writer-card">
+              <div class="writer-meta">
+                <input class="field-input" id="draft-title" type="text" placeholder="输入文章标题…">
+                <select class="field-select" id="draft-cat" aria-label="文章分类">
+                  <option value="design">界面与设计系统</option>
+                  <option value="arch">架构与分布式</option>
+                  <option value="ai">AI 工程实践</option>
+                  <option value="notes">工具与随笔</option>
+                </select>
+                <input class="field-input" id="draft-tags" type="text" placeholder="标签，逗号分隔">
+              </div>
+              <div class="writer-split">
+                <div class="writer-pane">
+                  <div class="writer-pane-head"><span>MARKDOWN</span><span id="draft-wc">0 字</span></div>
+                  <textarea class="writer-editor" id="draft-body" placeholder="支持 ## 标题、### 子标题、> 引用、```代码块``` 与列表…"></textarea>
+                </div>
+                <div class="writer-pane">
+                  <div class="writer-pane-head"><span>实时排版预览</span><span>LIVE</span></div>
+                  <div class="writer-preview prose" id="draft-preview"></div>
+                </div>
+              </div>
+              <div class="writer-foot">
+                <span class="mono" style="font-size:11px;color:var(--ink-4)">草稿自动存于浏览器 localStorage，点击「发布到博客」将即时出现在首页文章流中。</span>
+                <button class="btn sm" id="draft-reset-btn" type="button">载入示例模板</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div class="resizer-v" id="right-resizer" title="拖拽调节右侧栏宽度（双击复位）"></div>
+
+    <!-- Right Contextual Inspector Island (TOC when reading / Now & Newsletter on Home) -->
+    <aside class="island blog-right" id="blog-right" aria-label="文章目录与阅读辅助">
+      <header class="island-head">
+        <span class="island-title" id="right-head-title">阅读辅助 <small>INFO</small></span>
+        <button class="mob-sheet-close" id="mob-right-close" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="right-scroll" id="right-scroll"></div>
+    </aside>
+  </div>
+
+  <!-- 3. Native Desktop Statusbar -->
+  <footer class="statusbar">
+    <div class="sb-grp">
+      <span class="mono" style="color:var(--primary-hi);font-weight:600">墨屿志 · Blog</span>
+      <span>›</span>
+      <span id="sb-path">精选首页</span>
+      <span>·</span>
+      <span class="mono" id="sb-counts">7 篇文章</span>
+    </div>
+    <div class="sb-grp">
+      <span class="mono" id="sb-read-pct">就绪</span>
+      <span>·</span>
+      <button class="sb-btn" id="sb-focus-btn" type="button">专注模式</button>
+      <span>·</span>
+      <span class="mono">UTF-8 · Markdown</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Off-Canvas Backdrop & 5-Tab Bottom Navigation Bar -->
+  <div class="mob-backdrop" id="mob-backdrop"></div>
+  <nav class="mob-tabbar" id="mob-tabbar" aria-label="移动端主导航">
+    <button class="mob-tab active" type="button" data-mob-view="home"><svg class="icon"><use href="#i-book"/></svg><span>精选</span></button>
+    <button class="mob-tab" type="button" data-mob-view="series"><svg class="icon"><use href="#i-layers"/></svg><span>专栏</span></button>
+    <button class="mob-tab" type="button" data-mob-view="notes"><svg class="icon"><use href="#i-note"/></svg><span>手记</span></button>
+    <button class="mob-tab" type="button" data-mob-view="archive"><svg class="icon"><use href="#i-archive"/></svg><span>归档</span></button>
+    <button class="mob-tab" type="button" data-mob-view="write"><svg class="icon"><use href="#i-pen"/></svg><span>写作</span></button>
+  </nav>
+</div>
+
+<!-- Theme / Author Popover & Command Palette & Toast -->
+<div class="popover" id="popover"></div>
+<dialog class="modal-overlay" id="cmd-modal" aria-label="快捷搜索面板">
+  <div class="cmd-modal">
+    <div class="cmd-in">
+      <svg class="icon" style="color:var(--primary-hi)"><use href="#i-search"/></svg>
+      <input id="cmd-input" type="text" placeholder="搜索文章标题、标签、专栏或切换主题…" autocomplete="off">
+      <button class="kbd" type="button" data-dismiss>ESC</button>
+    </div>
+    <div class="cmd-list" id="cmd-list"></div>
+  </div>
+</dialog>
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+<script src="./blog-data.js"></script>
+<script src="./blog.js"></script>
+<script src="../i18n.js"></script>
+<script src="../background-fx.js"></script>
+<script src="../festival-fx.js"></script>
+</body>
+</html>
