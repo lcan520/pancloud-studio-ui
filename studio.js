@@ -4,9 +4,8 @@
 
   const root = document.documentElement;
   if (window.parent !== window && window.name.startsWith('studio-preview-')) root.dataset.embedded = 'true';
-  const themeKey = 'pancloud-studio-theme';
+  const themeKey = root.dataset.themeKey || 'pancloud-studio-theme';
   const prefsKey = 'pancloud-studio-prefs';
-  const fallbackTheme = 'dark';
   const themes = [
     { id: 'dark', scheme: 'dark', name: 'Islands Dark', short: 'Islands Dark', desc: '深空灰 · 钴蓝',
       sw: ['#24262B', '#1F2126', '#336CE3', '#699EFF'], muted: '#A9B0BE', code: ['#E89679', '#6B9DF8', '#7CD9A5'] },
@@ -27,6 +26,7 @@
   ];
   const themeMap = Object.create(null);
   for (const theme of themes) themeMap[theme.id] = theme;
+  const fallbackTheme = themeMap[root.dataset.defaultTheme] ? root.dataset.defaultTheme : 'light';
 
   function read(key) {
     try { return localStorage.getItem(key); } catch { return null; }
@@ -40,7 +40,13 @@
   }
 
   function savedTheme() {
-    const id = read(themeKey) || read('pancloud-ui-theme') || read('code-agent-theme');
+    if (root.dataset.embedded) {
+      const embId = read('pancloud-studio-theme');
+      if (themeMap[embId]) return embId;
+    }
+    const id = root.dataset.themeKey
+      ? read(themeKey)
+      : (read(themeKey) || read('pancloud-ui-theme') || read('code-agent-theme'));
     return themeMap[id] ? id : fallbackTheme;
   }
 
@@ -59,8 +65,10 @@
     if (persist) {
       try {
         localStorage.setItem(themeKey, theme.id);
-        localStorage.setItem('pancloud-ui-theme', theme.id);
-        localStorage.setItem('code-agent-theme', theme.id);
+        if (!root.dataset.themeKey) {
+          localStorage.setItem('pancloud-ui-theme', theme.id);
+          localStorage.setItem('code-agent-theme', theme.id);
+        }
       } catch { /* The selected theme still works for this document. */ }
     }
     if (changed) window.dispatchEvent(new Event('studio-theme'));
