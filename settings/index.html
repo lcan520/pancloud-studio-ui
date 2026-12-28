@@ -929,7 +929,7 @@ body:has(#bg-preview[open]) :is(#app, .toast-stack, .desk-tip) { visibility: hid
   <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M6.5 9.5h1M10.5 9.5h1M14.5 9.5h1M17.5 9.5h.5M6.5 13h1M10.5 13h1M14.5 13h1M8 16h8"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
-  <symbol id="i-claude" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke-width="2.1"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke-width="2.1"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
@@ -989,9 +989,9 @@ body:has(#bg-preview[open]) :is(#app, .toast-stack, .desk-tip) { visibility: hid
         <svg class="icon"><use href="#i-grid"/></svg>
         <span>磐云控制台</span>
       </a>
-      <a class="cross-link" href="../claude-code-agent/index.html" data-tip="打开 Claude Code Agent 工作台">
-        <svg class="icon"><use href="#i-claude"/></svg>
-        <span>Claude Code Agent</span>
+      <a class="cross-link" href="../code-agent/index.html" data-tip="打开 Code Agent 工作台">
+        <svg class="icon"><use href="#i-agent"/></svg>
+        <span>Code Agent</span>
       </a>
     </div>
   </header>
@@ -1002,7 +1002,7 @@ body:has(#bg-preview[open]) :is(#app, .toast-stack, .desk-tip) { visibility: hid
     <button class="mob-cat-pill" type="button" data-pane="background"><svg class="icon"><use href="#i-image"/></svg><span>背景壁纸</span></button>
     <button class="mob-cat-pill" type="button" data-pane="typography"><svg class="icon"><use href="#i-type"/></svg><span>密度排版</span></button>
     <button class="mob-cat-pill" type="button" data-pane="festival"><svg class="icon"><use href="#i-sparkles"/></svg><span>节日主题</span></button>
-    <button class="mob-cat-pill" type="button" data-pane="agent"><svg class="icon"><use href="#i-claude"/></svg><span>AI Agent</span></button>
+    <button class="mob-cat-pill" type="button" data-pane="agent"><svg class="icon"><use href="#i-agent"/></svg><span>AI Agent</span></button>
     <button class="mob-cat-pill" type="button" data-pane="cloud"><svg class="icon"><use href="#i-server"/></svg><span>云控制台</span></button>
     <button class="mob-cat-pill" type="button" data-pane="alerts"><svg class="icon"><use href="#i-bell"/></svg><span>告警通知</span></button>
     <button class="mob-cat-pill" type="button" data-pane="shortcuts"><svg class="icon"><use href="#i-keyboard"/></svg><span>快捷键</span></button>
@@ -1014,7 +1014,7 @@ body:has(#bg-preview[open]) :is(#app, .toast-stack, .desk-tip) { visibility: hid
     <aside class="stripe" aria-label="工作台快速切换">
       <div class="stripe-group">
         <a class="stripe-btn" href="../pancloud-console/index.html" data-tip="磐云控制台 Workbench"><svg class="icon"><use href="#i-grid"/></svg></a>
-        <a class="stripe-btn" href="../claude-code-agent/index.html" data-tip="Claude Code Agent"><svg class="icon"><use href="#i-claude"/></svg></a>
+        <a class="stripe-btn" href="../code-agent/index.html" data-tip="Code Agent"><svg class="icon"><use href="#i-agent"/></svg></a>
         <a class="stripe-btn" href="../mobile/index.html?app=settings" data-tip="移动端预览"><svg class="icon"><use href="#i-phone"/></svg></a>
         <div class="stripe-sep"></div>
         <button class="stripe-btn active" id="st-nav-toggle" type="button" data-tip="设置导航树" data-kbd="Alt+1"><svg class="icon"><use href="#i-gear"/></svg></button>
@@ -1060,7 +1060,7 @@ body:has(#bg-preview[open]) :is(#app, .toast-stack, .desk-tip) { visibility: hid
         <div>
           <div class="nav-grp-label">工作台配置</div>
           <div class="nav-list">
-            <button class="nav-item" type="button" data-pane="agent" data-kw="ai agent claude 模型 sonnet opus haiku 推理 权限 bash mcp 费用 上限 main">
+            <button class="nav-item" type="button" data-pane="agent" data-kw="ai agent code 模型 sonnet opus haiku 推理 权限 bash mcp 费用 上限 main">
               <svg class="icon"><use href="#i-sparkles"/></svg>
               <span class="lbl">AI Agent 与 MCP</span>
               <span class="nav-badge" id="nav-mcp-badge">3/4</span>
@@ -1088,7 +1088,7 @@ body:has(#bg-preview[open]) :is(#app, .toast-stack, .desk-tip) { visibility: hid
 
       <div class="mob-cross-nav">
         <a class="mob-cross-btn" href="../pancloud-console/index.html"><svg class="icon"><use href="#i-grid"/></svg><span>磐云控制台</span></a>
-        <a class="mob-cross-btn" href="../claude-code-agent/index.html"><svg class="icon"><use href="#i-claude"/></svg><span>AI Agent</span></a>
+        <a class="mob-cross-btn" href="../code-agent/index.html"><svg class="icon"><use href="#i-agent"/></svg><span>AI Agent</span></a>
       </div>
 
       <div class="sync-card">
@@ -1097,7 +1097,7 @@ body:has(#bg-preview[open]) :is(#app, .toast-stack, .desk-tip) { visibility: hid
           <span class="mono" style="font-size:9.5px;color:var(--primary-hi)">Sync v4.9</span>
         </div>
         <div class="sync-row"><span>磐云云控制台</span><span class="ok"><i class="dot green"></i>已同步</span></div>
-        <div class="sync-row"><span>Claude Code Agent</span><span class="ok"><i class="dot green"></i>已同步</span></div>
+        <div class="sync-row"><span>Code Agent</span><span class="ok"><i class="dot green"></i>已同步</span></div>
       </div>
     </aside>
 
@@ -1580,9 +1580,9 @@ body:has(#bg-preview[open]) :is(#app, .toast-stack, .desk-tip) { visibility: hid
           <div class="sec-head">
             <div>
               <h1>AI Agent 与 MCP 工具链</h1>
-              <p>配置 Claude Code 默认模型、权限守卫、MCP 服务接入与费用安全护栏。</p>
+              <p>配置 Code Agent 默认模型、权限守卫、MCP 服务接入与费用安全护栏。</p>
             </div>
-            <span class="sec-meta"><i class="dot green"></i><span>Claude Code v2.1</span></span>
+            <span class="sec-meta"><i class="dot green"></i><span>Code Agent v2.1</span></span>
           </div>
 
           <div class="card-group">
@@ -1873,10 +1873,10 @@ body:has(#bg-preview[open]) :is(#app, .toast-stack, .desk-tip) { visibility: hid
           </div>
         </div>
 
-        <!-- Live Preview 2: Claude Code Agent -->
+        <!-- Live Preview 2: Code Agent -->
         <div class="pv-card" id="pv-card-agent">
           <div class="pv-card-head">
-            <span style="display:flex;align-items:center;gap:6px"><svg class="icon" style="width:12px;height:12px;color:var(--primary-hi)"><use href="#i-claude"/></svg>Claude Code Agent</span>
+            <span style="display:flex;align-items:center;gap:6px"><svg class="icon" style="width:12px;height:12px;color:var(--primary-hi)"><use href="#i-agent"/></svg>Code Agent</span>
             <small id="pv-model-chip">Sonnet 4.6 · High</small>
           </div>
           <div class="pv-body">
@@ -1890,7 +1890,7 @@ body:has(#bg-preview[open]) :is(#app, .toast-stack, .desk-tip) { visibility: hid
               <div class="pv-diff-line add"><span class="ln">89</span><span class="sg">+</span><span><span class="syn-kw">if</span> (elapsed &lt; <span class="syn-num">180</span>) <span class="syn-kw">return</span> <span class="syn-str">"hold"</span>;</span></div>
             </div>
             <div class="pv-composer">
-              <span class="pvc-ph">向 Claude Code 发送任务指令…</span>
+              <span class="pvc-ph">向 Code Agent 发送任务指令…</span>
               <span class="pv-composer-orn" id="pv-composer-orn"></span>
             </div>
             <div class="pv-action-bar">
@@ -1939,7 +1939,7 @@ body:has(#bg-preview[open]) :is(#app, .toast-stack, .desk-tip) { visibility: hid
     <button class="mob-tab active" type="button" data-mob-pane="appearance"><svg class="icon"><use href="#i-palette"/></svg><span>外观</span></button>
     <button class="mob-tab" type="button" data-mob-pane="background"><svg class="icon"><use href="#i-image"/></svg><span>壁纸</span></button>
     <button class="mob-tab" type="button" data-mob-pane="festival"><svg class="icon"><use href="#i-sparkles"/></svg><span>节日</span></button>
-    <button class="mob-tab" type="button" data-mob-pane="agent"><svg class="icon"><use href="#i-claude"/></svg><span>工作台</span></button>
+    <button class="mob-tab" type="button" data-mob-pane="agent"><svg class="icon"><use href="#i-agent"/></svg><span>工作台</span></button>
     <button class="mob-tab" type="button" id="mob-pv-tab"><svg class="icon"><use href="#i-eye"/></svg><span>预览</span></button>
   </nav>
 </div>
@@ -2140,7 +2140,7 @@ body:has(#bg-preview[open]) :is(#app, .toast-stack, .desk-tip) { visibility: hid
     try {
       window.localStorage.setItem('pancloud-studio-theme', state.theme);
       window.localStorage.setItem('pancloud-ui-theme', state.theme);
-      window.localStorage.setItem('claude-agent-theme', state.theme);
+      window.localStorage.setItem('code-agent-theme', state.theme);
       window.localStorage.setItem('pancloud-studio-lang', state.lang || 'zh-CN');
       var saveObj = {
         theme: state.theme, lang: state.lang || 'zh-CN', density: state.density, radius: state.radius, fontSize: state.fontSize,

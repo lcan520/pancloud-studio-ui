@@ -64,7 +64,7 @@
   white-space: nowrap;
 }
 
-.titlebar :is(.theme-pill, .cross-link, .avatar-pill, .lang-pill, .pill-select, .run-widget, .run-target, .branch-widget, .claude-ws, .ws-widget) {
+.titlebar :is(.theme-pill, .cross-link, .avatar-pill, .lang-pill, .pill-select, .run-widget, .run-target, .branch-widget, .agent-ws, .ws-widget) {
   border-radius: var(--r-md);
   height: var(--control-h);
   font-size: var(--type-small);
@@ -72,12 +72,12 @@
   border-color: transparent;
   color: var(--ink-2);
 }
-.titlebar :is(.theme-pill, .cross-link, .avatar-pill, .lang-pill, .pill-select, .branch-widget, .claude-ws, .ws-widget):is(:hover, [aria-expanded="true"]) {
+.titlebar :is(.theme-pill, .cross-link, .avatar-pill, .lang-pill, .pill-select, .branch-widget, .agent-ws, .ws-widget):is(:hover, [aria-expanded="true"]) {
   color: var(--ink-1);
   background: var(--bg-elev);
   border-color: transparent;
 }
-.titlebar .ws-copy strong, .titlebar .claude-ws strong { font-weight: 550; }
+.titlebar .ws-copy strong, .titlebar .agent-ws strong { font-weight: 550; }
 .titlebar .ws-copy small, .titlebar .wt-tag, .titlebar .branch-widget > .icon:first-child { display: none; }
 .titlebar .branch-pill { height: var(--control-h); border: none; border-radius: var(--r-md); }
 .titlebar .cross-link .icon, .titlebar .lang-pill svg.lg-ico { width: 16px; height: 16px; color: currentColor; }
@@ -303,7 +303,7 @@
     justify-content: center;
     gap: 5px;
   }
-  .titlebar :is(.ws-widget, .branch-widget, .claude-ws, .pill-select, .cross-link, .lang-pill, .theme-pill) {
+  .titlebar :is(.ws-widget, .branch-widget, .agent-ws, .pill-select, .cross-link, .lang-pill, .theme-pill) {
     padding-inline: 7px;
     white-space: nowrap;
     box-shadow: none;
@@ -317,8 +317,8 @@
   .titlebar .workspace-name { margin-inline: 1px 2px; padding-right: 12px; }
   .titlebar .project-name { margin: 0; padding-inline: 11px 0; white-space: nowrap; }
   .titlebar .context-icon { display: block; flex: none; width: 15px; height: 15px; color: var(--ink-3); }
-  .titlebar :is(.claude-ws,.ws-widget) .context-icon { color: var(--primary-hi); }
-  .titlebar :is(.ws-copy, .branch-pill, .pill-select, .claude-ws, .ws-widget) { min-width: 0; }
+  .titlebar :is(.agent-ws,.ws-widget) .context-icon { color: var(--primary-hi); }
+  .titlebar :is(.ws-copy, .branch-pill, .pill-select, .agent-ws, .ws-widget) { min-width: 0; }
   .titlebar :is(.ws-copy strong, #repo-name, #branch-name, #model-label, #perm-mode-label, #tb-sync-text) {
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
   }
@@ -487,7 +487,7 @@
   .mob-icon-btn .icon, .titlebar .lang-pill svg.lg-ico { width: 20px; height: 20px; }
   .titlebar .lang-pill .lg-lbl, .titlebar .lang-pill .lg-chev { display: none; }
   .titlebar .ws-widget, .titlebar .branch-widget { padding-inline: 4px; }
-  .titlebar .ws-copy strong, .titlebar .claude-ws strong { font-size: var(--type-small); max-width: none; }
+  .titlebar .ws-copy strong, .titlebar .agent-ws strong { font-size: var(--type-small); max-width: none; }
   .titlebar .brand-copy strong { font-size: var(--type-heading); }
   .titlebar #model-btn { height: var(--touch-h); padding: 0 5px; font-size: var(--type-caption); }
   .workbench, .settings-app .workbench { padding: 0; position: static; z-index: auto; }

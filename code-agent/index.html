@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Claude Code Agent · PanCloud Studio</title>
-<meta name="description" content="Claude Code Agent · 编程任务、代码审阅与工具权限交互原型">
+<title>Code Agent · PanCloud Studio</title>
+<meta name="description" content="Code Agent · 编程任务、代码审阅与工具权限交互原型">
 <link rel="icon" href="../assets/pancloud.svg">
 <script src="../studio.js"></script>
 <link rel="stylesheet" href="../studio.css">
@@ -37,20 +37,20 @@ html, body { height: 100%; overflow: hidden; }
 .tool-card, .session-item, .mcp-card { position: relative; overflow: hidden; }
 /* ---------- 1. Native Desktop Title Bar ---------- */
 
-.claude-ws {
+.agent-ws {
   display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 9px 0 6px;
   border-radius: var(--r-sm); transition: background 0.12s;
 }
-.claude-ws:hover, .claude-ws[aria-expanded="true"] { background: var(--bg-elev); }
-.claude-mark {
+.agent-ws:hover, .agent-ws[aria-expanded="true"] { background: var(--bg-elev); }
+.agent-mark {
   width: 22px; height: 22px; border-radius: 6px; flex: none;
   display: grid; place-items: center;
   background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent);
 }
-.claude-mark svg { width: 14px; height: 14px; }
-.claude-ws strong { font-size: var(--type-body); font-weight: 600; color: var(--ink-1); white-space: nowrap; }
-.claude-ws small { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--ink-4); white-space: nowrap; }
-.claude-ws .chev { width: 12px; height: 12px; color: var(--ink-4); }
+.agent-mark svg { width: 14px; height: 14px; }
+.agent-ws strong { font-size: var(--type-body); font-weight: 600; color: var(--ink-1); white-space: nowrap; }
+.agent-ws small { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--ink-4); white-space: nowrap; }
+.agent-ws .chev { width: 12px; height: 12px; color: var(--ink-4); }
 
 .branch-pill {
   display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px; flex: none; white-space: nowrap;
@@ -489,7 +489,7 @@ html, body { height: 100%; overflow: hidden; }
 .perm-risk { font-size: var(--type-caption); color: var(--ink-3); }
 .perm-btns { display: flex; align-items: center; gap: 6px; }
 
-/* ---------- Claude Code Multi-Line Composer Dock ---------- */
+/* ---------- Code Agent Multi-Line Composer Dock ---------- */
 .composer-wrap {
   flex: none; padding: var(--density-gap) calc(var(--density-pad) + 4px);
   background: var(--bg-island); position: relative;
@@ -789,9 +789,9 @@ html, body { height: 100%; overflow: hidden; }
   .branch-pill, .tb-center, #perm-mode-btn, .cross-link { display: none !important; }
 
   /* 1. Compact Native Mobile Glass Top App Bar */
-  .claude-ws { height: 30px; padding: 0 4px 0 2px; gap: 5px; min-width: 0; }
-  .claude-ws small, .claude-ws .chev { display: none; }
-  .claude-ws strong { font-size: var(--type-small); max-width: 132px; overflow: hidden; text-overflow: ellipsis; }
+  .agent-ws { height: 30px; padding: 0 4px 0 2px; gap: 5px; min-width: 0; }
+  .agent-ws small, .agent-ws .chev { display: none; }
+  .agent-ws strong { font-size: var(--type-small); max-width: 132px; overflow: hidden; text-overflow: ellipsis; }
   #model-btn { height: 28px; padding: 0 6px; gap: 4px; font-size: var(--type-caption); }
   #model-btn .chev, .model-tier { display: none; }
   #model-label { max-width: 84px; overflow: hidden; text-overflow: ellipsis; }
@@ -934,7 +934,7 @@ html, body { height: 100%; overflow: hidden; }
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="i-claude" viewBox="0 0 24 24">
+  <symbol id="i-agent" viewBox="0 0 24 24">
     <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke-width="2.1"/>
   </symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></symbol>
@@ -970,11 +970,11 @@ html, body { height: 100%; overflow: hidden; }
   <header class="titlebar">
     <div class="tb-left">
       <a class="studio-home" href="../index.html" target="_top" title="返回原型工作台" aria-label="返回原型工作台"></a>
-      <span class="workspace-name">Claude Code Agent</span>
+      <span class="workspace-name">Code Agent</span>
       <button class="mob-icon-btn" id="mob-left-btn" type="button" aria-label="打开目录">
         <svg class="icon"><use href="#i-menu"/></svg>
       </button>
-      <button class="claude-ws" id="repo-btn" type="button" aria-label="切换代码仓库" aria-haspopup="true" aria-expanded="false">
+      <button class="agent-ws" id="repo-btn" type="button" aria-label="切换代码仓库" aria-haspopup="true" aria-expanded="false">
         <svg class="icon context-icon" aria-hidden="true"><use href="#i-folder"/></svg>
         <strong id="repo-name" title="pancloud-scheduler">pancloud-scheduler</strong>
         <svg class="icon chev"><use href="#i-chevron-down"/></svg>
@@ -1077,7 +1077,7 @@ html, body { height: 100%; overflow: hidden; }
       </div>
 
       <div class="ws-env-card">
-        <div class="ws-env-row"><span>工作区规则</span><b>CLAUDE.md · 已加载</b></div>
+        <div class="ws-env-row"><span>工作区规则</span><b>AGENTS.md · 已加载</b></div>
         <div class="ws-mcp-pills">
           <span class="ws-mcp-pill"><i></i>pancloud-ops</span>
           <span class="ws-mcp-pill"><i></i>git-worktree</span>
@@ -1114,7 +1114,7 @@ html, body { height: 100%; overflow: hidden; }
           <div class="stream-inner" id="stream-inner"></div>
         </div>
 
-        <!-- Claude Code Multi-Line Composer -->
+        <!-- Code Agent Multi-Line Composer -->
         <div class="composer-wrap">
           <div class="slash-menu" id="slash-menu"></div>
           <div class="composer-box">
@@ -1203,7 +1203,7 @@ html, body { height: 100%; overflow: hidden; }
        ====================================================================== -->
   <footer class="statusbar">
     <div class="sb-grp">
-      <span class="mono" style="color:var(--accent-hi);font-weight:600">Claude Code v2.1</span>
+      <span class="mono" style="color:var(--accent-hi);font-weight:600">Code Agent v2.1</span>
       <span>·</span>
       <span class="mono" id="sb-branch">feat/gpu-autoscaler</span>
       <span class="diff-stat mono"><span class="add" id="sb-add">+142</span><span class="del" id="sb-del">-38</span></span>
@@ -1339,7 +1339,7 @@ html, body { height: 100%; overflow: hidden; }
   ];
 
   var REPO_FILES = [
-    { path: 'CLAUDE.md', flag: '' },
+    { path: 'AGENTS.md', flag: '' },
     { path: 'package.json', flag: '' },
     { path: 'src/scheduler/rebalancer.ts', flag: 'M' },
     { path: 'src/scheduler/gpu_pool.ts', flag: 'M' },
@@ -1462,7 +1462,7 @@ html, body { height: 100%; overflow: hidden; }
   var state = {
     sessionId: 'sess-1', leftTab: 'sessions', rightTab: 'diff', activeDiffIdx: 0,
     model: 'Sonnet 4.6 · High', permMode: 'Ask on Bash',
-    thinkingOn: true, contextChips: ['src/scheduler/rebalancer.ts', 'CLAUDE.md'],
+    thinkingOn: true, contextChips: ['src/scheduler/rebalancer.ts', 'AGENTS.md'],
     shellOpen: false
   };
 
@@ -1593,7 +1593,7 @@ html, body { height: 100%; overflow: hidden; }
       }
 
       return '<article class="agent-turn">' +
-        '<div class="agent-badge-row"><span class="agent-spark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><use href="#i-claude"/></svg></span><strong>Claude Code</strong><span class="mono" style="font-size:10.5px;color:var(--ink-4)">' + state.model + ' · ' + t.time + '</span></div>' +
+        '<div class="agent-badge-row"><span class="agent-spark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><use href="#i-agent"/></svg></span><strong>Code Agent</strong><span class="mono" style="font-size:10.5px;color:var(--ink-4)">' + state.model + ' · ' + t.time + '</span></div>' +
         spineHtml +
         (t.prose ? '<div class="agent-prose">' + t.prose + '</div>' : '') +
         permHtml + '</article>';
@@ -1727,7 +1727,7 @@ html, body { height: 100%; overflow: hidden; }
     $('toast-stack').innerHTML = '';
     var sess = curSession();
     sess.turns.push({ role: 'user', time: '刚刚', html: text.replace(/</g, '&lt;') });
-    sess.status = 'busy'; sess.statusLabel = 'Claude 思考中…';
+    sess.status = 'busy'; sess.statusLabel = 'Agent 思考中…';
     renderAll();
     $('stream-scroll').scrollTop = $('stream-scroll').scrollHeight;
 

@@ -1,7 +1,7 @@
 /* ============================================================================
    PANCLOUD Studio · Shared Desktop Wallpaper & Frosted Glass Islands Engine
    Zero-dependency, file:// compatible, 8 built-in artistic presets + Local Upload/URL
-   Syncs live across Settings Studio, PanCloud Console & Claude Code Agent
+   Syncs live across Settings Studio, PanCloud Console & Code Agent
    ============================================================================ */
 (function () {
   var PREF_KEY = 'pancloud-studio-prefs';
@@ -262,7 +262,7 @@
       'html[data-bg-active="on"] .c-pill:not(.is-on),' +
       'html[data-bg-active="on"] .cross-link,' +
       'html[data-bg-active="on"] .kbd,' +
-      'html[data-bg-active="on"] .btn:not(.primary):not(.accent):not(.danger):not(.ok):not(.ghost):not(.warn-ghost):not(.claude-cta),' +
+      'html[data-bg-active="on"] .btn:not(.primary):not(.accent):not(.danger):not(.ok):not(.ghost):not(.warn-ghost):not(.agent-cta),' +
       'html[data-bg-active="on"] .icon-btn{' +
       'background:color-mix(in srgb,var(--bg-island-alt) var(--bg-ui-pct,86%),transparent)!important;}' +
 

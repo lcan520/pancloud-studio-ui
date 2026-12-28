@@ -21,7 +21,7 @@ python3 -m http.server 3000 --bind 127.0.0.1
 | [原型工作台](./index.html#workspace) | 从项目树或常用页面直达子页面，按名称搜索，切换网格和列表 |
 | [设计规范](./index.html#design) | 查看实时色板、文字层级、间距、圆角和控件尺寸，复制单个色值或整套 CSS 变量 |
 | [磐云控制台](./pancloud-console/index.html#overview) | [20 个视图](./pancloud-console/README.md)，包含资源总览、实时监控、实例对比、告警回放、成本分析、运维工具和账号管理 |
-| [Claude Code Agent](./claude-code-agent/index.html#diff) | 会话、文件引用、命令审批、代码差异审阅、执行计划与 MCP 工具 |
+| [Code Agent](./code-agent/index.html#diff) | 会话、文件引用、命令审批、代码差异审阅、执行计划与 MCP 工具 |
 | [偏好设置](./settings/index.html#appearance) | 8 个设置面板，可同时预览控制台和 Agent 的外观 |
 | [移动体验台](./mobile/index.html) | 单屏预览、三屏对比与全屏画布，支持 375 × 812、390 × 844、430 × 932 |
 
@@ -35,7 +35,7 @@ python3 -m http.server 3000 --bind 127.0.0.1
 - [个人中心](./pancloud-console/index.html#profile)　点击控制台右上角头像进入。修改显示名称、头像颜色、通知偏好，或在[账号安全](./pancloud-console/index.html#security)管理模拟登录设备和二步验证。
 - [日志检索](./pancloud-console/index.html#logs)　选择时间范围和日志等级，点选时间柱，在右侧查看调用链。点「提交工单」可带入服务名、追踪 ID 和日志原文。
 - [工单中心](./pancloud-console/index.html#tickets)　选择待审批工单，填写意见后通过或驳回。处理中的工单可添加备注、关闭和重新打开。打开[配额与审计](./pancloud-console/index.html#audit)并选择新事件，可以回到对应资源。
-- [变更审阅](./claude-code-agent/index.html#diff)　在右侧点「提交变更」，点击文件名预览差异，勾选要提交的文件并填写说明。取消后保留草稿，确认后可以在「提交记录」展开每个文件。快捷键为 `Ctrl + Enter` 或 `⌘ + Enter`。
+- [变更审阅](./code-agent/index.html#diff)　在右侧点「提交变更」，点击文件名预览差异，勾选要提交的文件并填写说明。取消后保留草稿，确认后可以在「提交记录」展开每个文件。快捷键为 `Ctrl + Enter` 或 `⌘ + Enter`。
 
 以上操作只修改内存里的示例数据。同一控制台标签页内各地域和环境共用账号资料，实例、告警、排查标记、工单和审计记录按地域和环境区分。邀请、角色与安全设置只用于演示。Agent 按会话区分草稿和提交历史。刷新页面后这些记录恢复到初始状态，外观偏好仍保留。
 
@@ -82,7 +82,7 @@ python3 -m http.server 3000 --bind 127.0.0.1
 
 - 提供紧凑、标准、舒展三档密度，以及圆角、字号、等宽字体和减少动效选项。
 - 首页应用插图响应鼠标悬停和键盘聚焦。标签切换、趋势图更新和添加排查标记时有短暂的过渡。系统开启「减少动态效果」或在[偏好设置](./settings/index.html#appearance)中启用「减弱过渡动效」后，界面跳过这些动画，手动播放告警时按采样点逐步显示。直接通过 `file://` 打开时首页使用静态插图。
-- 五套深色主题为 Islands Dark、Claude Obsidian、Tokyo Night、Nord Frost、Catppuccin Mocha。三套浅色主题为 Islands Light、Warm Paper、Everforest Paper。
+- 五套深色主题为 Islands Dark、Warm Obsidian、Tokyo Night、Nord Frost、Catppuccin Mocha。三套浅色主题为 Islands Light、Warm Paper、Everforest Paper。
 - [背景设置](./settings/index.html#background) 提供 [8 张风景壁纸](./wallpapers/)、8 套渐变和本地图片或 MP4 / WebM 视频。可调节透明度、磨砂模糊和遮罩，效果由 [background-fx.js](./background-fx.js) 实现。
 - 在[动态风景壁纸](./settings/index.html#background)中点「全屏预览」，使用左右箭头或方向键切换 8 张插画。预览会临时移除背景模糊和遮罩，保留已选的动效速度。按 `Esc` 或点击关闭恢复原背景，选「应用壁纸」才会保存并同步到工作台。直接点击缩略图也可应用。壁纸由本地 JPG 和运行时动画组成，关闭动态光影或启用减少动效即可查看静态版。
 - [节日主题](./settings/index.html#festival) 默认关闭。画廊中有 [10 幅节日插画](./assets/festivals/)，鼠标悬停或键盘聚焦即可试看，点击后固定使用。放大预览时按左右方向键翻页，按 `Esc` 退出。动效仅在插画内播放，支持静景、微动、灵动三档。节日配色与标题栏徽标可分别关闭。

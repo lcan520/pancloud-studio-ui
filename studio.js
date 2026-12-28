@@ -10,7 +10,7 @@
   const themes = [
     { id: 'dark', scheme: 'dark', name: 'Islands Dark', short: 'Islands Dark', desc: '深空灰 · 钴蓝',
       sw: ['#24262B', '#1F2126', '#336CE3', '#699EFF'], muted: '#A9B0BE', code: ['#E89679', '#6B9DF8', '#7CD9A5'] },
-    { id: 'obsidian', scheme: 'dark', name: 'Claude Obsidian', short: 'Obsidian', desc: '暖调黑曜石 · 陶土橙',
+    { id: 'obsidian', scheme: 'dark', name: 'Warm Obsidian', short: 'Obsidian', desc: '暖调黑曜石 · 陶土橙',
       sw: ['#151412', '#21201C', '#D97757', '#58B97F'], muted: '#ADA698', code: ['#E89679', '#82B2F5', '#8CD39F'] },
     { id: 'tokyo', scheme: 'dark', name: 'Tokyo Night', short: 'Tokyo Night', desc: '东京夜色 · 靛蓝霓虹',
       sw: ['#11131E', '#1A1E2E', '#7AA2F7', '#73DACA'], muted: '#98A5CE', code: ['#BB9AF7', '#7AA2F7', '#9ECE6A'] },
@@ -40,7 +40,7 @@
   }
 
   function savedTheme() {
-    const id = read(themeKey) || read('pancloud-ui-theme') || read('claude-agent-theme');
+    const id = read(themeKey) || read('pancloud-ui-theme') || read('code-agent-theme');
     return themeMap[id] ? id : fallbackTheme;
   }
 
@@ -60,7 +60,7 @@
       try {
         localStorage.setItem(themeKey, theme.id);
         localStorage.setItem('pancloud-ui-theme', theme.id);
-        localStorage.setItem('claude-agent-theme', theme.id);
+        localStorage.setItem('code-agent-theme', theme.id);
       } catch { /* The selected theme still works for this document. */ }
     }
     if (changed) window.dispatchEvent(new Event('studio-theme'));

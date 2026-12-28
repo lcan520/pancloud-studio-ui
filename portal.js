@@ -20,7 +20,7 @@
   const dialog = byId('shortcut-dialog');
   const keywords = [
     'cloud pancloud cpu gpu monitor alerts cost resources 告警 监控 实例 资源 成本 日志 检索 存储 快照 网络 负载 镜像 仓库 任务 调度 自动化 运维 配额 审计 工单 审批 logs storage network images scheduler automation audit tickets 终端',
-    'ai claude agent diff 编程 代码 bash mcp 任务 智能体',
+    'ai code agent diff 编程 代码 bash mcp 任务 智能体',
     'settings preferences themes appearance typography shortcuts wallpaper 主题 外观 壁纸 排版 语言 设置 快捷键',
     'mobile preview phone 手机 预览 三屏 体验台 移动端'
   ];

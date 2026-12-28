@@ -299,7 +299,7 @@ html[data-bg-active="on"] :is(.titlebar.mob-stage-bar, .mob-side-card) {
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
-  <symbol id="i-claude" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke-width="2.1"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke-width="2.1"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 5.5h3M11.5 18.5h1"/></symbol>
   <symbol id="i-cols" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="16" rx="1.2"/><rect x="16" y="4" width="5" height="16" rx="1.2"/></symbol>
@@ -363,11 +363,11 @@ html[data-bg-active="on"] :is(.titlebar.mob-stage-bar, .mob-side-card) {
         </div>
       </div>
       <div class="phone-slot wall-slot">
-        <div class="phone-label"><span>Claude Code Agent</span><small>390×844</small></div>
+        <div class="phone-label"><span>Code Agent</span><small>390×844</small></div>
         <div class="phone-frame">
           <div class="phone-screen">
             <div class="ios-bar" data-no-i18n="true"><span>10:45</span><div class="dynamic-island"><span class="di-lens"></span></div><div class="ios-icons"><span>5G</span><span class="ios-bat"><i></i></span></div></div>
-            <iframe class="phone-iframe" name="studio-preview-agent" data-wall-src="../claude-code-agent/index.html" title="Claude Code Agent Mobile"></iframe>
+            <iframe class="phone-iframe" name="studio-preview-agent" data-wall-src="../code-agent/index.html" title="Code Agent Mobile"></iframe>
             <div class="ios-home"><i></i></div>
           </div>
         </div>
@@ -397,8 +397,8 @@ html[data-bg-active="on"] :is(.titlebar.mob-stage-bar, .mob-side-card) {
             <span class="aj-short">控制台</span>
           </button>
           <button class="app-jump" type="button" data-app="agent">
-            <span aria-hidden="true" class="aj-ico"><svg class="icon"><use href="#i-claude"/></svg></span>
-            <span class="aj-copy"><strong>Claude Code Agent</strong><span>Sonnet 4.6 · 3 处变更待审</span></span>
+            <span aria-hidden="true" class="aj-ico"><svg class="icon"><use href="#i-agent"/></svg></span>
+            <span class="aj-copy"><strong>Code Agent</strong><span>Sonnet 4.6 · 3 处变更待审</span></span>
             <span class="aj-short">Agent</span>
           </button>
           <button class="app-jump" type="button" data-app="settings">
@@ -439,7 +439,7 @@ html[data-bg-active="on"] :is(.titlebar.mob-stage-bar, .mob-side-card) {
   var $ = function (id) { return document.getElementById(id); };
   var APP_URLS = {
     pancloud: '../pancloud-console/index.html',
-    agent:    '../claude-code-agent/index.html',
+    agent:    '../code-agent/index.html',
     settings: '../settings/index.html'
   };
   var DEVICES = {
